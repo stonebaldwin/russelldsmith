@@ -53,7 +53,7 @@ const KEYWORDS: Record<string, string[]> = {
 
 /** Per-page heading for the video section (falls back to the page title). */
 const VIDEO_HEADINGS: Record<string, string> = {
-  "investment-property-loans": "Watch: Russell's real estate investor series",
+  "investment-property-loans": "Watch: Russell’s real estate investor series",
 };
 
 export default async function LandingPage({
@@ -71,7 +71,7 @@ export default async function LandingPage({
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
@@ -79,48 +79,37 @@ export default async function LandingPage({
         ])}
       />
 
-      <header className="max-w-3xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          {page.title}
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-ink-soft">{page.description}</p>
-        <div className="mt-6">
-          <ApplyLink className="inline-flex rounded-md bg-accent-2 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-2-hover">
-            {CTA.label}
-          </ApplyLink>
-        </div>
-      </header>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
+        <header className="max-w-2xl">
+          <h1 className="h-page">{page.title}</h1>
+          <p className="lead mt-4">{page.description}</p>
+          <ApplyLink className="btn btn-primary mt-7">{CTA.label}</ApplyLink>
+        </header>
+        {page.calculators?.length ? (
+          <CalculatorLinks slugs={page.calculators} className="lg:pt-2" />
+        ) : null}
+      </div>
 
       {/* Natural aspect, width-constrained: these are real photos where the
           subject (a banner, a sign) is often the point, and a fixed-ratio crop
           slices the very thing worth showing. */}
       {page.hero ? (
-        <figure className="mt-8 max-w-3xl">
+        <figure className="mt-10 max-w-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
-          <img
-            src={page.hero.src}
-            alt={page.hero.alt}
-            className="w-full rounded-xl border border-line"
-          />
+          <img src={page.hero.src} alt={page.hero.alt} className="w-full rounded-sm" />
           {page.hero.caption ? (
             <figcaption className="mt-2 text-sm text-muted">{page.hero.caption}</figcaption>
           ) : null}
         </figure>
       ) : null}
 
-      {page.calculators?.length ? (
-        <div className="mt-8">
-          <CalculatorLinks slugs={page.calculators} />
-        </div>
-      ) : null}
-
       {page.slug === "va-funding-fee-tables" ? (
-        <div className="mt-10">
+        <div className="mt-12">
           <VAFundingFeeTable />
         </div>
       ) : null}
 
-      {/* Video ahead of the article rail — it's Russell's newest content. */}
+      {/* Video ahead of the article rail: it's Russell's newest content. */}
       <TopicVideos
         className="mt-16"
         topic={page.slug}
@@ -137,9 +126,7 @@ export default async function LandingPage({
         </div>
       ) : null}
 
-      <div className="mt-16">
-        <CtaBlock />
-      </div>
+      <CtaBlock className="mt-16" />
     </div>
   );
 }

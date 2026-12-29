@@ -142,7 +142,7 @@ export function VaLoanCalculator() {
               label="Finance the funding fee into the loan"
               checked={v.financeFee}
               onChange={(financeFee) => set("financeFee", financeFee)}
-              hint="The usual choice — otherwise it's due in cash at closing."
+              hint="The usual choice. Otherwise it's due in cash at closing."
             />
           </div>
 
@@ -161,7 +161,7 @@ export function VaLoanCalculator() {
               label="Closing costs (% of price)"
               value={v.closingPct}
               onChange={(closingPct) => set("closingPct", closingPct)}
-              hint={`${usd(closingCosts)} — used for cash to close`}
+              hint={`${usd(closingCosts)}, used for cash to close`}
             />
           </Advanced>
         </>
@@ -173,7 +173,7 @@ export function VaLoanCalculator() {
           sub={`${usd(result.loanAmount)} loan · ${usd(down)} down${
             v.downPct === 0 ? " · $0-down VA" : ` · ${pct(result.ltv)} LTV`
           }`}
-          note="VA loans carry no monthly mortgage insurance — the one-time funding fee takes its place."
+          note="VA loans carry no monthly mortgage insurance. The one-time funding fee takes its place."
         >
           <ResultRow label="Principal & interest" value={usdCents(result.principalAndInterest)} />
           <ResultRow label="Property tax" value={usdCents(result.propertyTax)} />
@@ -189,14 +189,15 @@ export function VaLoanCalculator() {
             description="A one-time fee that funds the VA loan program. It scales down with a larger down payment, and goes up on a second or later use of your entitlement."
           >
             <DataTable
-              head={["", "Amount"]}
+              label="Funding fee and loan amount"
+              head={["Item", "Amount"]}
               rows={[
                 ["Base loan amount", usd(result.baseLoan)],
                 [
                   v.exempt
                     ? "Funding fee (exempt)"
                     : `Funding fee (${pct(result.upfrontFeePct, 2)})`,
-                  v.exempt ? "$0 — exempt" : usd(result.upfrontFee),
+                  v.exempt ? "$0" : usd(result.upfrontFee),
                 ],
                 ...(v.exempt
                   ? [
@@ -221,7 +222,9 @@ export function VaLoanCalculator() {
             description="VA limits which closing costs a veteran can pay, and the seller is allowed to cover more. Treat this as an upper bound."
           >
             <DataTable
-              head={["", "Amount"]}
+              label="Cash to close"
+              total="Estimated cash to close"
+              head={["Item", "Amount"]}
               rows={[
                 ["Down payment", usd(down)],
                 ...(v.financeFee ? [] : [["Funding fee (paid in cash)", usd(result.upfrontFee)]]),
@@ -238,8 +241,8 @@ export function VaLoanCalculator() {
       footnote={
         <>
           Estimates only, not a commitment to lend. Funding fee percentages reflect the schedule
-          effective April 7, 2023 — see the{" "}
-          <Link href="/va-funding-fee-tables/" className="font-medium text-accent-2 hover:underline">
+          effective April 7, 2023. See the{" "}
+          <Link href="/va-funding-fee-tables/" className="link">
             full funding fee tables
           </Link>
           . Confirm your entitlement and exemption status with the VA.

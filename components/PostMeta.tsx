@@ -1,19 +1,26 @@
 import { cn } from "@/lib/cn";
-import { formatDate, isoDate } from "@/lib/format";
+import { formatDate, formatMonthYear, isoDate } from "@/lib/format";
+import type { Post } from "@/lib/content";
 
-export function PostMeta({
-  date,
-  readingTimeMinutes,
+/** "Reviewed December 29, 2026", or when it was written if nobody has reviewed it. */
+export function ReviewDate({
+  post,
   className,
 }: {
-  date: string;
-  readingTimeMinutes?: number;
+  post: Pick<Post, "date" | "reviewed">;
   className?: string;
 }) {
   return (
     <p className={cn("text-sm text-muted", className)}>
-      <time dateTime={isoDate(date)}>{formatDate(date)}</time>
-      {readingTimeMinutes ? <span> · {readingTimeMinutes} min read</span> : null}
+      {post.reviewed ? (
+        <>
+          Reviewed <time dateTime={isoDate(post.reviewed)}>{formatDate(post.reviewed)}</time>
+        </>
+      ) : (
+        <>
+          Written in <time dateTime={isoDate(post.date)}>{formatMonthYear(post.date)}</time>
+        </>
+      )}
     </p>
   );
 }

@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CALCULATORS, calculatorPath, getCalculator } from "@/lib/calculators";
-import { CTA } from "@/lib/site";
 import { getPostsMatching } from "@/lib/content";
-import { CalculatorCards } from "@/components/CalculatorCards";
+import { CalculatorList } from "@/components/CalculatorCards";
 import { renderCalculator } from "@/components/calc/renderCalculator";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
-import { ApplyLink } from "@/components/ApplyLink";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, absoluteUrl } from "@/lib/seo";
 
@@ -39,7 +37,7 @@ export default function CalculatorsHub() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
@@ -61,42 +59,31 @@ export default function CalculatorsHub() {
       />
 
       <header className="max-w-3xl">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          Mortgage Calculators
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-ink-soft">
-          Run your own numbers before you talk to anyone. Seven calculators covering the questions
-          buyers, sellers, and investors ask most — payment, affordability, VA, refinance, rent vs.
-          buy, rental cash flow, and seller proceeds. All free, no signup, no SSN.
+        <h1 className="h-page">Mortgage Calculators</h1>
+        <p className="lead mt-4">
+          Run your own numbers before you talk to anyone. Seven calculators cover the questions
+          buyers, sellers and investors ask most. They&rsquo;re free, with nothing to sign up for.
         </p>
-        <div className="mt-6">
-          <ApplyLink className="inline-flex rounded-md bg-accent-2 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-2-hover">
-            {CTA.label}
-          </ApplyLink>
-        </div>
       </header>
 
-      <section className="mt-12">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-accent/15 pb-2.5">
-          <h2 className="font-serif text-2xl font-medium text-accent">
-            Estimate your monthly payment
-          </h2>
-          <Link
-            href={calculatorPath(primary.slug)}
-            className="text-sm font-medium text-accent-2 hover:underline"
-          >
-            Open on its own page →
+      <section className="mt-12" aria-labelledby="payment-h">
+        <h2 id="payment-h" className="h-section">
+          What will my monthly payment be?
+        </h2>
+        <div className="mt-7">{renderCalculator(primary.slug)}</div>
+        <p className="mt-6">
+          <Link href={calculatorPath(primary.slug)} className="link">
+            Open this calculator on its own page
           </Link>
-        </div>
-        <div className="mt-6">{renderCalculator(primary.slug)}</div>
+        </p>
       </section>
 
-      <section className="mt-16">
-        <h2 className="border-b-2 border-accent/15 pb-2.5 font-serif text-2xl font-medium text-accent">
-          The rest of the suite
+      <section className="mt-16" aria-labelledby="more-h">
+        <h2 id="more-h" className="h-section">
+          Other questions you can answer here
         </h2>
         <div className="mt-6">
-          <CalculatorCards exclude={primary.slug} />
+          <CalculatorList exclude={primary.slug} />
         </div>
       </section>
 
@@ -106,12 +93,11 @@ export default function CalculatorsHub() {
         </div>
       ) : null}
 
-      <div className="mt-16">
-        <CtaBlock
-          title="Numbers look close? Let's make them real."
-          body="Send Russell your scenario and get a straight answer on what you actually qualify for."
-        />
-      </div>
+      <CtaBlock
+        className="mt-16"
+        title="Want someone to check your numbers?"
+        body="Send Russell your scenario and he will tell you which programs fit it."
+      />
     </div>
   );
 }

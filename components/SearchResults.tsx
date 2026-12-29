@@ -22,15 +22,15 @@ export function SearchResults() {
   const results = searchDocs(docs, q, 60);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-3xl font-medium text-accent sm:text-4xl">Search guides</h1>
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+      <h1 className="h-page">Search guides</h1>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           const v = (inputRef.current?.value ?? "").trim();
           router.push(`/search?q=${encodeURIComponent(v)}`);
         }}
-        className="mt-5 flex gap-2"
+        className="mt-6 flex items-stretch gap-3"
         role="search"
       >
         <input
@@ -39,38 +39,37 @@ export function SearchResults() {
           defaultValue={q}
           placeholder="Search VA, USDA, FHA, credit…"
           aria-label="Search guides"
-          className="w-full rounded-md border border-line-strong bg-surface px-4 py-2.5 text-ink outline-none focus:border-accent-2"
+          className="field mt-0!"
         />
         <button
           type="submit"
-          className="shrink-0 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-2-hover"
+          className="btn btn-primary shrink-0 cursor-pointer"
         >
           Search
         </button>
       </form>
 
       {q ? (
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-8 text-base text-muted" role="status">
           {results.length} result{results.length === 1 ? "" : "s"} for &ldquo;{q}&rdquo;
         </p>
       ) : (
-        <p className="mt-6 text-muted">Type a search above to find a guide.</p>
+        <p className="mt-8 text-lg text-ink-soft">Type a search above to find a guide.</p>
       )}
 
-      <ul className="mt-2 divide-y divide-line">
+      <ul className="mt-3 divide-y divide-line">
         {results.map((r) => (
           <li key={r.u} className="py-4">
-            <Link href={r.u} className="group block">
-              <h2 className="font-serif text-lg font-medium text-ink group-hover:text-accent">
+            <h2 className="font-serif text-xl leading-snug font-semibold">
+              <Link
+                href={r.u}
+                className="text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep hover:decoration-2"
+              >
                 {r.t}
-              </h2>
-              {r.d ? <p className="mt-1 line-clamp-2 text-sm text-muted">{r.d}</p> : null}
-              {r.c[0] ? (
-                <p className="mt-1 text-xs font-medium tracking-wide text-accent uppercase">
-                  {r.c[0]}
-                </p>
-              ) : null}
-            </Link>
+              </Link>
+            </h2>
+            {r.d ? <p className="mt-1.5 line-clamp-2 text-base text-ink-soft">{r.d}</p> : null}
+            {r.c[0] ? <p className="mt-1 text-sm text-muted">{r.c[0]}</p> : null}
           </li>
         ))}
       </ul>

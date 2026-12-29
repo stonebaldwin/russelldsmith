@@ -35,6 +35,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
   const [dragOver, setDragOver] = useState(false);
   const [uploadingBody, setUploadingBody] = useState(false);
   const [localSavedAt, setLocalSavedAt] = useState<string | null>(null);
+  const [restores, setRestores] = useState(0); // remounts fields that hold their own text
   const [recovery, setRecovery] = useState<{ fm: PostFrontmatter; body: string; at: number } | null>(null);
 
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -265,6 +266,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
               onClick={() => {
                 setFm(recovery.fm);
                 setBody(recovery.body);
+                setRestores((n) => n + 1);
                 setDirty(true);
                 setRecovery(null);
               }}
@@ -418,6 +420,36 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
                   </label>
                 </div>
               </Panel>
+              <Panel title="Review">
+                <p className="mb-3 text-xs text-muted">
+                  Set the review date only after reading the whole post and checking its facts. It
+                  replaces the older-article notice and turns on the key takeaways.
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="text-xs text-muted">
+                    Reviewed
+                    <input type="date" value={fm.reviewed ?? ""} onChange={(e) => update({ reviewed: e.target.value || undefined })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                  </label>
+                  <label className="text-xs text-muted">
+                    Next review due
+                    <input type="date" value={fm.reviewBy ?? ""} onChange={(e) => update({ reviewBy: e.target.value || undefined })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                  </label>
+                </div>
+                <LineList
+                  key={`takeaways-${restores}`}
+                  label="Key takeaways, one per line"
+                  rows={5}
+                  value={fm.keyTakeaways ?? []}
+                  onChange={(v) => update({ keyTakeaways: v })}
+                />
+                <LineList
+                  key={`sources-${restores}`}
+                  label="Sources, one per line: Label | https://… | YYYY-MM-DD"
+                  rows={3}
+                  value={fm.sources ?? []}
+                  onChange={(v) => update({ sources: v })}
+                />
+              </Panel>
             </>
           ) : (
             <>
@@ -475,6 +507,35 @@ function ViewToggle({ view, setView }: { view: ViewMode; setView: (v: ViewMode) 
         </button>
       ))}
     </div>
+  );
+}
+
+/** Textarea for a list field. Keeps its own text so typing a new line works. */
+function LineList({
+  label,
+  rows,
+  value,
+  onChange,
+}: {
+  label: string;
+  rows: number;
+  value: string[];
+  onChange: (v: string[]) => void;
+}) {
+  const [text, setText] = useState(value.join("\n"));
+  return (
+    <label className="mt-3 block text-xs text-muted">
+      {label}
+      <textarea
+        rows={rows}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          onChange(e.target.value.split("\n").map((l) => l.trim()).filter(Boolean));
+        }}
+        className="mt-1 w-full resize-y rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent"
+      />
+    </label>
   );
 }
 

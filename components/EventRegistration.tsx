@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/cn";
 import { CONTACT } from "@/lib/site";
 import { EVENTS_FORM_ENDPOINT, formatEventDate, type SiteEvent } from "@/lib/events";
 
@@ -16,9 +15,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Field = "event" | "firstName" | "lastName" | "email" | "role" | "attending";
 type Errors = Partial<Record<Field, string>>;
 
-const INPUT =
-  "mt-1.5 block w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
-const LABEL = "text-sm font-semibold text-ink";
+const LABEL = "field-label";
 const OPT = <span className="font-normal text-muted">(optional)</span>;
 const REQ = <span className="font-normal text-muted">(required)</span>;
 
@@ -83,10 +80,10 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
   if (status === "done" && registered) {
     return (
-      <div role="status" className="rounded-xl border border-line bg-accent-pale p-6 sm:p-8">
-        <h3 className="font-serif text-2xl font-semibold text-accent">You&rsquo;re on the list</h3>
+      <div role="status" className="rounded-sm bg-accent-light p-6 sm:p-8">
+        <h3 className="h-sub">You&rsquo;re on the list</h3>
         <p className="mt-2 text-lg text-ink">
-          {registered.title} &mdash; {formatEventDate(registered.date)}, {registered.city}
+          {registered.title}, {formatEventDate(registered.date)}, {registered.city}
         </p>
         <p className="mt-3 text-ink-soft">
           Russell will email you {registered.time && registered.venue ? "a reminder" : "the time and venue"} before
@@ -98,7 +95,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
   const fieldError = (name: Field) =>
     errors[name] ? (
-      <p id={`ev-${name}-error`} className="mt-1 text-sm text-red-700">
+      <p id={`ev-${name}-error`} className="mt-1 text-base font-medium text-danger">
         {errors[name]}
       </p>
     ) : null;
@@ -108,13 +105,13 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative rounded-xl border border-line bg-surface p-6 sm:p-8">
+    <form noValidate onSubmit={onSubmit} className="relative">
       {status === "error" && (
-        <div role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-ink">
-          <p className="font-semibold">Sorry &mdash; your registration didn&rsquo;t go through.</p>
-          <p className="mt-1 text-sm text-ink-soft">
+        <div role="alert" className="mb-7 rounded-sm border border-danger p-5 text-ink">
+          <p className="font-semibold">Sorry, your registration didn&rsquo;t go through.</p>
+          <p className="mt-1 text-base text-ink-soft">
             Please try again, or call or text Russell at{" "}
-            <a href={CONTACT.phoneHref} className="font-semibold text-accent-2 hover:underline">
+            <a href={CONTACT.phoneHref} className="link">
               {CONTACT.phone}
             </a>{" "}
             to save your spot.
@@ -129,10 +126,10 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         {events.length === 1 ? (
-          <div className="sm:col-span-2 rounded-lg bg-accent-pale/60 px-4 py-3">
-            <p className="text-sm font-semibold text-ink">Registering for</p>
+          <div className="border-y border-line py-3.5 sm:col-span-2">
+            <p className="field-label">Registering for</p>
             <p className="mt-0.5 text-ink-soft">
-              {events[0].title} &mdash; {formatEventDate(events[0].date)}, {events[0].city}
+              {events[0].title}, {formatEventDate(events[0].date)}, {events[0].city}
             </p>
           </div>
         ) : (
@@ -145,7 +142,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
             name="event"
             value={eventSlug}
             onChange={(e) => setEventSlug(e.target.value)}
-            className={INPUT}
+            className="field"
             {...aria("event")}
           >
             {events.length > 1 && (
@@ -166,34 +163,34 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
           <label htmlFor="ev-first" className={LABEL}>
             First name {REQ}
           </label>
-          <input id="ev-first" name="firstName" autoComplete="given-name" required className={INPUT} {...aria("firstName")} />
+          <input id="ev-first" name="firstName" autoComplete="given-name" required className="field" {...aria("firstName")} />
           {fieldError("firstName")}
         </div>
         <div>
           <label htmlFor="ev-last" className={LABEL}>
             Last name {REQ}
           </label>
-          <input id="ev-last" name="lastName" autoComplete="family-name" required className={INPUT} {...aria("lastName")} />
+          <input id="ev-last" name="lastName" autoComplete="family-name" required className="field" {...aria("lastName")} />
           {fieldError("lastName")}
         </div>
         <div>
           <label htmlFor="ev-email" className={LABEL}>
             Email {REQ}
           </label>
-          <input id="ev-email" name="email" type="email" autoComplete="email" inputMode="email" required className={INPUT} {...aria("email")} />
+          <input id="ev-email" name="email" type="email" autoComplete="email" inputMode="email" required className="field" {...aria("email")} />
           {fieldError("email")}
         </div>
         <div>
           <label htmlFor="ev-phone" className={LABEL}>
             Phone {OPT}
           </label>
-          <input id="ev-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" className={INPUT} />
+          <input id="ev-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" className="field" />
         </div>
         <div>
           <label htmlFor="ev-role" className={LABEL}>
             I am a&hellip; {REQ}
           </label>
-          <select id="ev-role" name="role" required defaultValue="" className={INPUT} {...aria("role")}>
+          <select id="ev-role" name="role" required defaultValue="" className="field" {...aria("role")}>
             <option value="" disabled>
               Choose one
             </option>
@@ -209,7 +206,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
           <label htmlFor="ev-company" className={LABEL}>
             Company {OPT}
           </label>
-          <input id="ev-company" name="company" autoComplete="organization" className={INPUT} />
+          <input id="ev-company" name="company" autoComplete="organization" className="field" />
         </div>
 
         <fieldset className="sm:col-span-2" {...aria("attending")}>
@@ -217,13 +214,13 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             {[
               { v: "yes", label: "Yes, save me a seat" },
-              { v: "maybe", label: "Interested — send me the details" },
+              { v: "maybe", label: "Interested, send me the details" },
             ].map((o) => (
               <label
                 key={o.v}
-                className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-ink has-[:checked]:border-accent has-[:checked]:bg-accent-pale"
+                className="flex cursor-pointer items-center gap-3 rounded-sm border border-line-strong px-4 py-3 text-ink has-[:checked]:border-accent has-[:checked]:bg-accent-pale"
               >
-                <input type="radio" name="attending" value={o.v} className="h-4 w-4 accent-[var(--accent)]" />
+                <input type="radio" name="attending" value={o.v} className="h-5 w-5 accent-accent" />
                 <span>{o.label}</span>
               </label>
             ))}
@@ -235,22 +232,22 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
           <label htmlFor="ev-guests" className={LABEL}>
             Guests you&rsquo;re bringing {OPT}
           </label>
-          <input id="ev-guests" name="guests" type="number" min={0} max={20} defaultValue={0} inputMode="numeric" className={INPUT} />
+          <input id="ev-guests" name="guests" type="number" min={0} max={20} defaultValue={0} inputMode="numeric" className="field" />
         </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="ev-referrals" className={LABEL}>
             Know other investors or builders who&rsquo;d want to come? {OPT}
           </label>
-          <p className="mt-0.5 text-sm text-muted">
+          <p className="mt-0.5 text-base text-muted">
             Add their names and an email or phone, and Russell will personally invite them.
           </p>
           <textarea
             id="ev-referrals"
             name="referrals"
             rows={3}
-            placeholder={"Jane Doe — jane@example.com\nJohn Smith — (910) 555-0123"}
-            className={INPUT}
+            placeholder={"Jane Doe, jane@example.com\nJohn Smith, (910) 555-0123"}
+            className="field"
           />
         </div>
         <div className="sm:col-span-2">
@@ -262,16 +259,14 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
             name="notes"
             rows={3}
             placeholder="e.g. A BRRRR deal my bank passed on, or two spec homes on lots I own"
-            className={INPUT}
+            className="field"
           />
         </div>
       </div>
       <button
         type="submit"
         disabled={status === "sending"}
-        className={cn(
-          "mt-6 inline-flex w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-2-hover disabled:opacity-70 sm:w-auto",
-        )}
+        className="btn btn-primary mt-7 w-full cursor-pointer disabled:cursor-default sm:w-auto"
       >
         {status === "sending" ? "Registering…" : "Register"}
       </button>

@@ -1,15 +1,12 @@
 import { cn } from "@/lib/cn";
-import { categoryLabel } from "@/lib/content";
 
 /**
- * Post thumbnail with graceful fallback. Uses a plain <img> in a fixed
- * aspect-ratio box (no layout shift) — images are pre-sized from the source and
- * served with immutable cache headers, so this stays fast and fully static.
+ * Post thumbnail in a fixed aspect-ratio box, so nothing shifts as it loads.
+ * Plain <img>: the files are pre-sized and served with immutable cache headers.
  */
 export function Thumb({
   src,
   alt,
-  category,
   ratio = "16/10",
   className,
   sizes,
@@ -17,17 +14,13 @@ export function Thumb({
 }: {
   src?: string;
   alt: string;
-  category?: string;
   ratio?: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
 }) {
   return (
-    <div
-      className={cn("relative overflow-hidden bg-line-strong", className)}
-      style={{ aspectRatio: ratio }}
-    >
+    <div className={cn("overflow-hidden bg-accent-light", className)} style={{ aspectRatio: ratio }}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- static local images, no next/image optimizer dependency at launch
         <img
@@ -39,13 +32,7 @@ export function Thumb({
           fetchPriority={priority ? "high" : "auto"}
           className="h-full w-full object-cover"
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent to-accent-deep">
-          <span className="px-4 text-center font-serif text-lg font-medium text-white/85">
-            {category ? categoryLabel(category) : "Russell Smith"}
-          </span>
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -73,7 +73,7 @@ export function SellerNetCalculator() {
               label="Mortgage payoff"
               value={v.balance}
               onChange={(balance) => set("balance", balance)}
-              hint="Your payoff figure, not the last statement balance — it includes interest to the closing date."
+              hint="Your payoff figure, not the last statement balance. It includes interest to the closing date."
             />
           </FieldGroup>
 
@@ -94,13 +94,13 @@ export function SellerNetCalculator() {
               label="Closing costs"
               value={v.closing}
               onChange={(closing) => set("closing", closing)}
-              hint={`Attorney, title, recording — ${usd((v.price * v.closing) / 100)}`}
+              hint={`Attorney, title, recording: ${usd((v.price * v.closing) / 100)}`}
             />
             <PercentField
               label="Seller concessions"
               value={v.concessions}
               onChange={(concessions) => set("concessions", concessions)}
-              hint={`Credits toward the buyer's costs — ${usd((v.price * v.concessions) / 100)}`}
+              hint={`Credits toward the buyer's costs: ${usd((v.price * v.concessions) / 100)}`}
             />
           </FieldGroup>
 
@@ -132,7 +132,7 @@ export function SellerNetCalculator() {
         <ResultCard
           label="Estimated net proceeds"
           value={usd(s.netProceeds)}
-          sub={`From a ${usd(s.salePrice)} sale — ${pct(s.proceedsPctOfSale)} of the price`}
+          sub={`From a ${usd(s.salePrice)} sale, ${pct(s.proceedsPctOfSale)} of the price`}
           note="Capital gains tax isn't included. Most sellers of a primary residence owe none, but a former rental or a large gain is a conversation for your CPA."
         >
           <ResultRow label="Sale price" value={usd(s.salePrice)} />
@@ -146,7 +146,7 @@ export function SellerNetCalculator() {
       }
       details={
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
             <StatTile label="Gross equity" value={usd(s.grossEquity)} hint="Price less the payoff" />
             <StatTile
               label="Total costs"
@@ -163,7 +163,9 @@ export function SellerNetCalculator() {
 
           <DetailSection title="Where the money goes">
             <DataTable
-              head={["", "Amount"]}
+              label="Where the money goes"
+              total="Estimated net proceeds"
+              head={["Item", "Amount"]}
               rows={[
                 ["Sale price", usd(s.salePrice)],
                 ...(v.balance > 0 ? [["Mortgage payoff", `−${usd(v.balance)}`]] : []),
@@ -180,17 +182,18 @@ export function SellerNetCalculator() {
           </DetailSection>
 
           <DetailSection
-            title="If it sells for more — or less"
+            title="If it sells for more or less"
             description="What a different sale price does to your bottom line, with the same costs applied."
           >
             <DataTable
+              label="Net proceeds at other sale prices"
               head={["Sale price", "Change", "Net proceeds", "vs. your estimate"]}
               rows={scenarios.map((sc) => [
                 usd(sc.salePrice),
                 sc.deltaPct === 0 ? "your estimate" : `${sc.deltaPct > 0 ? "+" : ""}${sc.deltaPct}%`,
                 usd(sc.netProceeds),
                 sc.deltaPct === 0
-                  ? "—"
+                  ? "same"
                   : `${sc.netProceeds - s.netProceeds > 0 ? "+" : "−"}${usd(
                       Math.abs(sc.netProceeds - s.netProceeds),
                     )}`,
@@ -202,7 +205,7 @@ export function SellerNetCalculator() {
       footnote={
         <>
           Estimates only. Prorated property tax, HOA dues, unpaid assessments, home warranty and any
-          repair credits negotiated after inspection will all move the final number — your closing
+          repair credits negotiated after inspection will all move the final number. Your closing
           attorney&rsquo;s settlement statement is the one that counts.
         </>
       }

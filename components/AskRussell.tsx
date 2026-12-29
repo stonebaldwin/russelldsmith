@@ -13,6 +13,7 @@ import {
   youTubeId,
   type Recording,
 } from "@/lib/ask-russell";
+import { PlayLabel } from "./PlayLabel";
 
 /**
  * Client pieces of /ask-russell/. The next-session date is computed in the
@@ -48,13 +49,10 @@ export function NextSessionText({ className }: { className?: string }) {
   );
 }
 
-const BTN =
-  "inline-flex items-center justify-center rounded-lg px-5 py-3 text-base font-semibold transition-colors";
-
 export function JoinButton({ className }: { className?: string }) {
   if (!hasJoinUrl()) {
     return (
-      <span aria-disabled="true" className={cn(BTN, "cursor-default opacity-70", className)}>
+      <span aria-disabled="true" className={cn("btn cursor-default", className)}>
         Join link coming soon
       </span>
     );
@@ -64,9 +62,9 @@ export function JoinButton({ className }: { className?: string }) {
       href={ASK_RUSSELL.TEAMS_JOIN_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn(BTN, className)}
+      className={cn("btn", className)}
     >
-      Join the Meeting
+      Join the meeting
     </a>
   );
 }
@@ -84,35 +82,23 @@ function downloadIcs() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Google / Outlook / Apple — the weekly series, all from the one config. */
-export function CalendarOptions({
-  compact = false,
-  tone = "light",
-}: {
-  compact?: boolean;
-  tone?: "light" | "dark";
-}) {
+/** Google, Outlook and Apple: the weekly series, all from the one config. */
+export function CalendarOptions() {
   const session = useSession();
-  const item =
-    tone === "dark"
-      ? "border-white/25 text-white hover:border-white/60 hover:bg-white/5"
-      : "border-line-strong bg-surface text-ink hover:border-accent hover:text-accent";
-  const size = compact ? "px-4 py-2 text-sm" : "px-5 py-3 text-base";
-  const cls = cn("inline-flex items-center justify-center gap-2 rounded-lg border font-semibold transition-colors", size, item);
   return (
-    <div className={compact ? "flex flex-wrap gap-3" : "grid gap-3 sm:grid-cols-3"}>
+    <div className="flex flex-wrap gap-3">
       <a
         href={session ? googleCalendarUrl(session) : undefined}
         target="_blank"
         rel="noopener noreferrer"
-        className={cls}
+        className="btn btn-outline"
       >
         Google Calendar
       </a>
-      <button type="button" onClick={downloadIcs} className={cls}>
+      <button type="button" onClick={downloadIcs} className="btn btn-outline cursor-pointer">
         Outlook (.ics)
       </button>
-      <button type="button" onClick={downloadIcs} className={cls}>
+      <button type="button" onClick={downloadIcs} className="btn btn-outline cursor-pointer">
         Apple Calendar (.ics)
       </button>
     </div>
@@ -127,9 +113,6 @@ const ROLES = ["Banker", "Realtor", "Investor", "CPA", "Other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "role", string>>;
-
-const INPUT =
-  "mt-1.5 block w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
 
 export function RegistrationForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -181,8 +164,8 @@ export function RegistrationForm() {
 
   if (status === "done") {
     return (
-      <div role="status" className="rounded-xl border border-line bg-accent-pale p-6 sm:p-8">
-        <h3 className="font-serif text-2xl font-semibold text-accent">You&rsquo;re registered for Ask Russell</h3>
+      <div role="status" className="rounded-sm bg-accent-light p-6 sm:p-8">
+        <h3 className="h-sub">You&rsquo;re registered for Ask Russell</h3>
         <p className="mt-2 text-lg text-ink">
           Next session: <NextSessionText className="font-semibold" />
         </p>
@@ -190,7 +173,7 @@ export function RegistrationForm() {
           Save this page and add the weekly series to your calendar now so it&rsquo;s there every week.
         </p>
         <div className="mt-5">
-          <JoinButton className="bg-accent text-white hover:bg-accent-2-hover" />
+          <JoinButton className="btn-primary" />
         </div>
         <div className="mt-5">
           <CalendarOptions />
@@ -201,7 +184,7 @@ export function RegistrationForm() {
 
   const fieldError = (name: keyof Errors) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="mt-1 text-sm text-red-700">
+      <p id={`${name}-error`} className="mt-1 text-base font-medium text-danger">
         {errors[name]}
       </p>
     ) : null;
@@ -211,16 +194,16 @@ export function RegistrationForm() {
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative rounded-xl border border-line bg-surface p-6 sm:p-8">
+    <form noValidate onSubmit={onSubmit} className="relative">
       {status === "error" && (
-        <div role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-ink">
-          <p className="font-semibold">Sorry — your registration didn&rsquo;t go through.</p>
-          <p className="mt-1 text-sm text-ink-soft">
-            No problem: you don&rsquo;t need to register to attend. Just join live at{" "}
+        <div role="alert" className="mb-7 rounded-sm border border-danger p-5 text-ink">
+          <p className="font-semibold">Sorry, your registration didn&rsquo;t go through.</p>
+          <p className="mt-1 text-base text-ink-soft">
+            You don&rsquo;t need to register to attend. The next session is{" "}
             <NextSessionText />.
           </p>
           <div className="mt-3">
-            <JoinButton className="bg-accent px-4 py-2 text-sm text-white hover:bg-accent-2-hover" />
+            <JoinButton className="btn-primary" />
           </div>
         </div>
       )}
@@ -231,31 +214,31 @@ export function RegistrationForm() {
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="ar-first" className="text-sm font-semibold text-ink">
-            First name <span className="text-muted font-normal">(required)</span>
+          <label htmlFor="ar-first" className="field-label">
+            First name <span className="font-normal text-muted">(required)</span>
           </label>
-          <input id="ar-first" name="firstName" autoComplete="given-name" required className={INPUT} {...aria("firstName")} />
+          <input id="ar-first" name="firstName" autoComplete="given-name" required className="field" {...aria("firstName")} />
           {fieldError("firstName")}
         </div>
         <div>
-          <label htmlFor="ar-last" className="text-sm font-semibold text-ink">
-            Last name <span className="text-muted font-normal">(required)</span>
+          <label htmlFor="ar-last" className="field-label">
+            Last name <span className="font-normal text-muted">(required)</span>
           </label>
-          <input id="ar-last" name="lastName" autoComplete="family-name" required className={INPUT} {...aria("lastName")} />
+          <input id="ar-last" name="lastName" autoComplete="family-name" required className="field" {...aria("lastName")} />
           {fieldError("lastName")}
         </div>
         <div>
-          <label htmlFor="ar-email" className="text-sm font-semibold text-ink">
-            Email <span className="text-muted font-normal">(required)</span>
+          <label htmlFor="ar-email" className="field-label">
+            Email <span className="font-normal text-muted">(required)</span>
           </label>
-          <input id="ar-email" name="email" type="email" autoComplete="email" inputMode="email" required className={INPUT} {...aria("email")} />
+          <input id="ar-email" name="email" type="email" autoComplete="email" inputMode="email" required className="field" {...aria("email")} />
           {fieldError("email")}
         </div>
         <div>
-          <label htmlFor="ar-role" className="text-sm font-semibold text-ink">
-            I am a&hellip; <span className="text-muted font-normal">(required)</span>
+          <label htmlFor="ar-role" className="field-label">
+            I am a&hellip; <span className="font-normal text-muted">(required)</span>
           </label>
-          <select id="ar-role" name="role" required defaultValue="" className={INPUT} {...aria("role")}>
+          <select id="ar-role" name="role" required defaultValue="" className="field" {...aria("role")}>
             <option value="" disabled>
               Choose one
             </option>
@@ -268,21 +251,21 @@ export function RegistrationForm() {
           {fieldError("role")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ar-company" className="text-sm font-semibold text-ink">
-            Company <span className="text-muted font-normal">(optional)</span>
+          <label htmlFor="ar-company" className="field-label">
+            Company <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input id="ar-company" name="company" autoComplete="organization" className={INPUT} />
+          <input id="ar-company" name="company" autoComplete="organization" className="field" />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ar-question" className="text-sm font-semibold text-ink">
-            Your question for Russell <span className="text-muted font-normal">(optional)</span>
+          <label htmlFor="ar-question" className="field-label">
+            Your question for Russell <span className="font-normal text-muted">(optional)</span>
           </label>
           <textarea
             id="ar-question"
             name="question"
             rows={4}
-            placeholder="Describe the scenario — no names or personal details needed."
-            className={INPUT}
+            placeholder="Describe the scenario. No names or personal details needed."
+            className="field"
           />
         </div>
         <div className="sm:col-span-2">
@@ -291,7 +274,7 @@ export function RegistrationForm() {
               type="checkbox"
               name="reminders"
               defaultChecked
-              className="mt-1 h-4 w-4 shrink-0 rounded border-line-strong accent-[var(--accent)]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
             />
             <span>Email me reminders about Ask Russell sessions</span>
           </label>
@@ -300,7 +283,7 @@ export function RegistrationForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className={cn(BTN, "mt-6 w-full bg-accent text-white hover:bg-accent-2-hover disabled:opacity-70 sm:w-auto")}
+        className="btn btn-primary mt-7 w-full cursor-pointer disabled:cursor-default sm:w-auto"
       >
         {status === "sending" ? "Registering…" : "Register"}
       </button>
@@ -321,7 +304,7 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
 
   if (id) {
     return (
-      <div className="relative aspect-video overflow-hidden rounded-lg border border-line bg-black">
+      <div className="relative aspect-video overflow-hidden rounded-sm bg-black">
         {started ? (
           <iframe
             className="absolute inset-0 h-full w-full"
@@ -335,16 +318,11 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
             type="button"
             onClick={() => setStarted(true)}
             aria-label={`Play recording: ${title}`}
-            className="group absolute inset-0 h-full w-full"
+            className="group absolute inset-0 h-full w-full cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}
             <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-            <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
-            <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0000] shadow-lg transition-transform group-hover:scale-110">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
+            <PlayLabel>Play recording</PlayLabel>
           </button>
         )}
       </div>
@@ -353,15 +331,15 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
 
   if (/\.(mp4|webm|m4v)(\?|$)/i.test(url)) {
     return (
-      <video controls preload="none" className="aspect-video w-full rounded-lg border border-line bg-black">
+      <video controls preload="none" className="aspect-video w-full rounded-sm bg-black">
         <source src={url} />
       </video>
     );
   }
 
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-2 hover:underline">
-      Watch the recording &rarr;
+    <a href={url} target="_blank" rel="noopener noreferrer" className="link font-medium">
+      Watch the recording
     </a>
   );
 }
@@ -375,12 +353,12 @@ export function RecordingCard({ recording }: { recording: Recording }) {
     year: "numeric",
   }).format(Date.UTC(y, m - 1, d));
   return (
-    <article className="rounded-xl border border-line bg-surface p-5">
+    <article>
       <RecordingVideo url={recording.videoUrl} title={recording.title} />
-      <p className="mt-4 text-sm font-medium text-muted">
+      <p className="mt-4 text-base text-muted">
         <time dateTime={recording.date}>{dateLabel}</time>
       </p>
-      <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{recording.title}</h3>
+      <h3 className="h-sub mt-1">{recording.title}</h3>
       {recording.questionsCovered.length > 0 && (
         <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft">
           {recording.questionsCovered.map((q) => (
@@ -393,9 +371,9 @@ export function RecordingCard({ recording }: { recording: Recording }) {
           href={recording.notesUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm font-semibold text-accent-2 hover:underline"
+          className="link mt-3 inline-block"
         >
-          Session notes &rarr;
+          Session notes
         </a>
       )}
     </article>

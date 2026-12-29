@@ -2,12 +2,18 @@
    globals.css are still in scope; this just sets the app canvas + small niceties. */
 .admin-root {
   min-height: 100vh;
-  background: #f4f6fb;
+  background: var(--accent-pale);
   color: var(--ink);
+  /* The public site floors small text at 15px (app/globals.css). The editor is a
+     dense tool, so it keeps Tailwind's default small steps. */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
 }
 
 /* Reuse the article typography for the live editor preview. */
-.admin-preview {
+.article-body.admin-preview {
   font-size: 1rem;
 }
 
@@ -17,13 +23,13 @@
   height: 10px;
 }
 .admin-scroll::-webkit-scrollbar-thumb {
-  background: #ccd5e2;
+  background: var(--line);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 .admin-scroll::-webkit-scrollbar-thumb:hover {
-  background: #aeb9cc;
+  background: var(--line-strong);
   background-clip: content-box;
 }
 

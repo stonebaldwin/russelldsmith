@@ -94,7 +94,7 @@ export function AffordabilityCalculator() {
               label="Other monthly debts"
               value={v.debts}
               onChange={(debts) => set("debts", debts)}
-              hint="Car, student loan and credit card minimums — not utilities or groceries."
+              hint="Car, student loan and credit card minimums. Leave out utilities and groceries."
             />
           </FieldGroup>
 
@@ -186,7 +186,7 @@ export function AffordabilityCalculator() {
       details={
         <>
           <DetailSection title="How the two ratios compare">
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
               <StatTile
                 label="Housing ratio cap"
                 value={usd(result.maxHousingPayment)}
@@ -202,7 +202,7 @@ export function AffordabilityCalculator() {
               <StatTile
                 label="Payment we solved for"
                 value={usd(result.maxPayment)}
-                hint="The lower of the two — that's your ceiling"
+                hint="The lower of the two, which is your ceiling"
               />
             </div>
           </DetailSection>
@@ -212,7 +212,9 @@ export function AffordabilityCalculator() {
             description="What you'd need at the closing table at the top of your range. Down payment assistance and seller-paid costs can cut this substantially."
           >
             <DataTable
-              head={["", "Amount"]}
+              label="Cash to close"
+              total="Estimated cash to close"
+              head={["Item", "Amount"]}
               rows={[
                 ["Purchase price", usd(result.maxPrice)],
                 [`Down payment (${pct(v.downPct)})`, usd(result.downPayment)],
@@ -227,9 +229,9 @@ export function AffordabilityCalculator() {
       footnote={
         <>
           Estimates only, not a pre-approval or a commitment to lend. Real qualifying depends on
-          credit, documented income, assets, reserves and the specific program — a pre-approval is
+          credit, documented income, assets, reserves and the specific program. A pre-approval is
           the only way to know your true ceiling.{" "}
-          <Link href="/down-payment-assistance/" className="font-medium text-accent-2 hover:underline">
+          <Link href="/down-payment-assistance/" className="link">
             Down payment assistance
           </Link>{" "}
           may change the picture.

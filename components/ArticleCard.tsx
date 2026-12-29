@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Post } from "@/lib/content";
 import { Thumb } from "./Thumb";
-import { PostMeta } from "./PostMeta";
+import { ReviewDate } from "./PostMeta";
 
 export function ArticleCard({
   post,
@@ -13,28 +13,22 @@ export function ArticleCard({
   sizes?: string;
 }) {
   return (
-    <article className="group flex flex-col">
+    <article className="flex flex-col">
       <Link href={post.url} tabIndex={-1} aria-hidden="true" className="block">
-        <Thumb
-          src={post.hero}
-          alt={post.heroAlt || post.title}
-          category={post.categories[0]}
-          className="rounded-lg"
-          sizes={sizes}
-          priority={priority}
-        />
+        <Thumb src={post.hero} alt="" sizes={sizes} priority={priority} className="rounded-sm" />
       </Link>
-      <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="font-serif text-lg leading-snug font-semibold text-ink">
-          <Link href={post.url} className="transition-colors hover:text-accent">
-            {post.title}
-          </Link>
-        </h3>
-        {post.description ? (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">{post.description}</p>
-        ) : null}
-        <PostMeta date={post.date} readingTimeMinutes={post.readingTimeMinutes} className="mt-2" />
-      </div>
+      <h3 className="mt-4 font-serif text-xl leading-snug font-semibold text-accent-deep">
+        <Link
+          href={post.url}
+          className="decoration-1 underline-offset-4 hover:text-accent-2 hover:underline"
+        >
+          {post.title}
+        </Link>
+      </h3>
+      {post.description ? (
+        <p className="mt-2 line-clamp-2 text-base text-ink-soft">{post.description}</p>
+      ) : null}
+      <ReviewDate post={post} className="mt-2" />
     </article>
   );
 }

@@ -147,25 +147,20 @@ export const CORE_ROUTES = ["/", "/blog/", "/about/", "/contact/"];
 /** Posts per page on the /blog index. */
 export const POSTS_PER_PAGE = 24;
 
+/** Loan program pages, shown under "Loan programs" in the header and in the footer. */
+export const LOAN_NAV: { label: string; href: string }[] = LANDING_PAGES.filter(
+  (p) => p.kind === "loan",
+).map((p) => ({ label: p.title, href: `/${p.slug}/` }));
+
 /**
- * Primary top nav (label + href). Eight items only fit on one line at the lg
- * breakpoint (976px of usable header width) if the labels stay tight — hence
- * bare "VA / USDA / FHA" rather than "VA Loans", and "First-Time" rather than
- * "First-Time Buyers". Measured at lg: ~941px of the 976 available, with the
- * tighter `gap-3` SiteHeader applies below xl. A ninth item, or a longer label,
- * will wrap the nav — check it at a 1024px viewport before adding either.
+ * Primary nav, after the "Loan programs" menu. Six items in total is the limit:
+ * more than that crowds the bar at the lg breakpoint (1024px).
  */
-/** `wideOnly` items show in the desktop bar only from xl up (the bar is full at
- *  lg); they're always in the mobile menu. */
-export const PRIMARY_NAV: { label: string; href: string; wideOnly?: boolean }[] = [
-  { label: "VA", href: "/va-loans/" },
-  { label: "USDA", href: "/usda-loans/" },
-  { label: "FHA", href: "/fha-loans/" },
-  { label: "First-Time", href: "/blog/category/1st-time-buyers/" },
-  { label: "Investors", href: "/investment-property-loans/" },
+export const PRIMARY_NAV: { label: string; href: string }[] = [
+  { label: "First home", href: "/blog/category/1st-time-buyers/" },
   { label: "Calculators", href: "/mortgage-calculators/" },
   { label: "Guides", href: "/blog/" },
-  { label: "Ask Russell", href: "/ask-russell/", wideOnly: true },
+  { label: "Ask Russell", href: "/ask-russell/" },
   { label: "About", href: "/about/" },
 ];
 

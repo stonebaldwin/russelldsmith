@@ -123,7 +123,7 @@ export function computePayment(input: PaymentInputs): PaymentResult {
         input.termYears,
         CONVENTIONAL_PMI.autoTerminationLtv,
       );
-      miNote = `PMI comes off automatically at ${CONVENTIONAL_PMI.autoTerminationLtv}% loan-to-value — you can ask for it at 80%.`;
+      miNote = `PMI comes off automatically at ${CONVENTIONAL_PMI.autoTerminationLtv}% loan-to-value. You can ask for it at 80%.`;
     }
   } else if (input.program === "fha") {
     // Annual MIP is quoted against the base LTV, then charged on the balance.
@@ -137,7 +137,7 @@ export function computePayment(input: PaymentInputs): PaymentResult {
       miNote = `With 10% or more down, FHA mortgage insurance runs ${FHA_MIP.yearsIfLtvAtOrBelow90} years.`;
     } else {
       miNote =
-        "With less than 10% down, FHA mortgage insurance stays for the life of the loan — refinancing out is the usual exit.";
+        "With less than 10% down, FHA mortgage insurance stays for the life of the loan. Refinancing out is the usual exit.";
     }
   } else {
     miNote = "VA loans carry no monthly mortgage insurance.";

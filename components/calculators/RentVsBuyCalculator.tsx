@@ -98,7 +98,7 @@ export function RentVsBuyCalculator() {
             max={30}
             step={1}
             suffix="yrs"
-            hint="The single biggest lever — buying needs time to beat the cost of getting in and out."
+            hint="This changes the answer more than anything else. Buying needs time to beat the cost of getting in and out."
           />
 
           <FieldGroup title="Renting">
@@ -216,7 +216,7 @@ export function RentVsBuyCalculator() {
               ? `Buying pulls ahead after ${crossover}. Sell sooner than that and renting would have won.`
               : `Buying doesn't pull ahead inside ${v.years} year${
                   v.years === 1 ? "" : "s"
-                } on these assumptions — try a longer stay or a different appreciation rate.`
+                } on these assumptions. Try a longer stay or a different appreciation rate.`
           }
         >
           <ResultRow label="Net cost of renting" value={usd(r.totalRentCost)} />
@@ -231,8 +231,8 @@ export function RentVsBuyCalculator() {
       }
       details={
         <>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h3 className="font-serif text-xl font-medium text-accent">The detail</h3>
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <h3 className="h-sub">The detail</h3>
             <Tabs
               tabs={[
                 { id: "costs", label: "Cost over time" },
@@ -247,6 +247,7 @@ export function RentVsBuyCalculator() {
           <div className="mt-4">
             {tab === "costs" ? (
               <DataTable
+                label="Cost of buying and renting by year"
                 head={["Year", "Buying (net)", "Renting (net)", "Difference"]}
                 rows={r.years.map((y) => [
                   `Year ${y.year}`,
@@ -256,8 +257,8 @@ export function RentVsBuyCalculator() {
                     key="d"
                     className={
                       y.cumulativeRentCost - y.cumulativeBuyCost > 0
-                        ? "font-semibold text-[#15803d]"
-                        : "font-semibold text-[#b91c1c]"
+                        ? "font-semibold text-accent-2"
+                        : "font-semibold text-danger"
                     }
                   >
                     {y.cumulativeRentCost - y.cumulativeBuyCost > 0 ? "buy " : "rent "}
@@ -269,7 +270,7 @@ export function RentVsBuyCalculator() {
 
             {tab === "equity" ? (
               <>
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
                   <StatTile
                     label="Home value at sale"
                     value={usd(r.finalHomeValue)}
@@ -286,8 +287,9 @@ export function RentVsBuyCalculator() {
                     hint={`Down payment invested at ${pct(v.investReturn)}`}
                   />
                 </div>
-                <div className="mt-4">
+                <div className="mt-10">
                   <DataTable
+                    label="Equity and renter portfolio by year"
                     head={["Year", "Home value", "Loan balance", "Equity", "Renter portfolio"]}
                     rows={r.years.map((y) => [
                       `Year ${y.year}`,
@@ -303,10 +305,11 @@ export function RentVsBuyCalculator() {
 
             {tab === "monthly" ? (
               <DataTable
-                head={["", "Amount"]}
+                label="Month one"
+                head={["Item", "Amount"]}
                 rows={[
                   ["Rent plus renters insurance", usd(r.firstMonthRent)],
-                  ["Owning — payment plus upkeep", usd(r.firstMonthOwnership)],
+                  ["Mortgage payment plus upkeep", usd(r.firstMonthOwnership)],
                   [
                     "Difference in month one",
                     usd(Math.abs(r.firstMonthOwnership - r.firstMonthRent)) +
@@ -326,12 +329,13 @@ export function RentVsBuyCalculator() {
       }
       footnote={
         <>
-          <strong className="text-ink-soft">How this is measured:</strong> both paths are scored the
-          same way — everything you pay out, less what you&rsquo;re holding at the end. The buyer
+          <strong className="font-semibold text-ink">How this is measured.</strong>{" "}
+          Both paths are scored
+          the same way: everything you pay out, less what you&rsquo;re holding at the end. The buyer
           ends with the sale proceeds; the renter keeps the down payment invested and also invests
           the difference in any month owning costs more, so neither side gets credit for simply
           spending less. Estimates only, and the answer moves a lot with appreciation and investment
-          return — not tax or investment advice.
+          return. This is not tax or investment advice.
         </>
       }
     />

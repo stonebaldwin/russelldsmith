@@ -1,5 +1,7 @@
 /** Russell's rating + testimonials, harvested from Experience.com + his old site. */
 
+// TODO(verification): the value and count are hard-coded. Compare them with the
+// Experience.com page before relaunch and after that whenever this file changes.
 export const RATING = {
   value: 4.97,
   count: 1638,
@@ -41,3 +43,6 @@ export const TESTIMONIALS: Testimonial[] = [
     body: "It has been such a pleasure working with Russell Smith. He is knowledgeable, professional, prompt, and goes out of his way to handle any issue that arises. He and his team took so much stress off of me during the entire process.",
   },
 ];
+
+/** The one client quote on the homepage, and the one in its structured data. */
+export const HOME_TESTIMONIAL: Testimonial = TESTIMONIALS[3];

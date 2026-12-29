@@ -33,6 +33,7 @@ export function SearchBar() {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) {
@@ -47,7 +48,9 @@ export function SearchBar() {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
     }
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -74,17 +77,18 @@ export function SearchBar() {
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         aria-label="Search guides"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-line/60 hover:text-accent"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm text-ink-soft hover:bg-accent-pale hover:text-accent-deep"
       >
         <SearchIcon />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,30rem)] overflow-hidden rounded-lg border border-line bg-surface shadow-lg">
+        <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,30rem)] overflow-hidden rounded-sm border border-line-strong bg-surface">
           <div className="flex items-center gap-2 border-b border-line px-3">
             <SearchIcon className="shrink-0 text-muted" />
             <input
@@ -106,9 +110,9 @@ export function SearchBar() {
                   setActive((a) => Math.max(a - 1, 0));
                 }
               }}
-              placeholder="Search guides…"
+              placeholder="Search the guides"
               aria-label="Search guides"
-              className="w-full bg-transparent py-3 text-sm text-ink outline-none"
+              className="w-full bg-transparent py-3.5 text-base text-ink outline-none"
             />
           </div>
 
@@ -123,11 +127,11 @@ export function SearchBar() {
                       onMouseEnter={() => setActive(i)}
                       className={cn(
                         "block px-3 py-2",
-                        i === active ? "bg-accent-pale" : "hover:bg-line/40",
+                        i === active ? "bg-accent-pale" : "hover:bg-accent-pale",
                       )}
                     >
-                      <span className="line-clamp-1 text-sm font-medium text-ink">{r.t}</span>
-                      {r.c[0] ? <span className="text-xs text-muted">{r.c[0]}</span> : null}
+                      <span className="line-clamp-1 text-base font-medium text-ink">{r.t}</span>
+                      {r.c[0] ? <span className="text-sm text-muted">{r.c[0]}</span> : null}
                     </Link>
                   </li>
                 ))
@@ -139,9 +143,9 @@ export function SearchBar() {
                   <button
                     type="button"
                     onClick={submit}
-                    className="block w-full px-3 py-2 text-left text-sm font-medium text-accent hover:bg-line/40"
+                    className="block w-full cursor-pointer px-3 py-3 text-left text-base font-medium text-accent-2 underline underline-offset-3 hover:bg-accent-pale"
                   >
-                    See all results for &ldquo;{q}&rdquo; &rarr;
+                    See all results for &ldquo;{q}&rdquo;
                   </button>
                 </li>
               ) : null}

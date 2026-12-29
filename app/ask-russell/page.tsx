@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AUTHOR } from "@/lib/site";
-import { ASK_RUSSELL, slotLabel, sortedRecordings } from "@/lib/ask-russell";
+import { ASK_RUSSELL, EXAMPLE_QUESTIONS, slotLabel, sortedRecordings } from "@/lib/ask-russell";
 import {
   CalendarOptions,
   JoinButton,
@@ -10,8 +10,8 @@ import {
 } from "@/components/AskRussell";
 
 /**
- * /ask-russell — the permanent home of Russell's weekly live Teams Q&A for
- * bankers, Realtors, investors, CPAs and other partners: register, put the
+ * /ask-russell: the permanent home of Russell's weekly live Teams Q&A for
+ * bankers, Realtors, investors, CPAs and other partners. Register, put the
  * weekly series on your calendar, join, and watch past sessions.
  *
  * Everything about the meeting (join link, weekly slot, form endpoint) lives in
@@ -31,29 +31,29 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: "Register once", body: "Tell us who you are — and, if you like, the scenario you want Russell to tackle." },
-  { title: "Add the series to your calendar", body: "One click puts every weekly session on your calendar, with reminders." },
-  { title: "Join live and ask", body: "Bring your question to the call — or submit it on the form ahead of time." },
-];
-
-const EXAMPLE_QUESTIONS = [
-  "How do you count commission or bonus income for a borrower who just changed jobs?",
-  "My self-employed client wrote off most of their income — what are the options?",
-  "VA or FHA: which works better for this buyer, and what will the appraisal flag?",
-  "Can my investor client qualify on rental income instead of personal income?",
-  "Second home or investment property — how does lending treat each one?",
-  "We have a 21-day close. What needs to happen this week to make it?",
+  {
+    title: "Register once",
+    body: "Tell us who you are and, if you like, the scenario you want Russell to tackle.",
+  },
+  {
+    title: "Put the series on your calendar",
+    body: "One entry covers every weekly session, with reminders.",
+  },
+  {
+    title: "Join live and ask",
+    body: "Bring your question to the call, or send it on the form ahead of time.",
+  },
 ];
 
 const FAQ = [
   { q: "Is it free?", a: "Yes. There is no cost to attend or to submit a question." },
   {
     q: "Do I need a Teams account or the app?",
-    a: "No. The join link opens in your web browser — no account or download required.",
+    a: "No. The join link opens in your web browser, with no account or download required.",
   },
   {
     q: "Can I submit a question without attending?",
-    a: "Yes. Add it to the registration form and Russell will cover it on the call; the recording is posted here afterward.",
+    a: "Yes. Add it to the registration form and Russell will cover it on the call. The recording is posted here afterward.",
   },
   {
     q: "Will sessions be recorded?",
@@ -61,139 +61,152 @@ const FAQ = [
   },
 ];
 
-const H2 = "font-serif text-2xl font-medium text-accent sm:text-3xl";
+const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
+const ROW =
+  "grid scroll-mt-20 gap-6 border-t border-line py-12 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-16 lg:py-16";
 
 export default function AskRussellPage() {
   const recordings = sortedRecordings();
 
   return (
     <div id="ask-russell">
-      {/* ---------------- Hero ---------------- */}
-      <section className="bg-[#0e1a2b] text-white">
-        <div className="mx-auto max-w-3xl px-4 py-12 text-center sm:px-6 sm:py-16">
-          <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Ask Russell</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/85">
-            A free weekly live Q&amp;A for bankers, Realtors, investors, CPAs, and other real-estate
-            partners. Bring any mortgage scenario and get a straight answer from {AUTHOR.name},{" "}
-            {AUTHOR.role}.
-          </p>
-          <p className="mt-6 text-sm font-medium text-accent-light">Next session</p>
-          <p className="mt-1 text-xl font-semibold sm:text-2xl">
-            <NextSessionText />
-          </p>
-          <p className="mt-1 text-sm text-white/60">
-            {`${slotLabel()} · ${ASK_RUSSELL.DURATION_MINUTES} minutes · Microsoft Teams`}
-          </p>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <a
-              href="#register"
-              className="rounded-lg bg-white px-5 py-3.5 text-base font-semibold text-[#0e1a2b] transition-colors hover:bg-accent-light"
-            >
-              Register
-            </a>
-            <a
-              href="#calendar"
-              className="rounded-lg border border-white/25 px-5 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
-            >
-              Add to Calendar
-            </a>
-            <JoinButton className="bg-accent py-3.5 text-white hover:bg-accent-2-hover" />
+      <section className="on-dark bg-accent-deep text-white">
+        <div className={`${WRAP} grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16 lg:py-16`}>
+          <div>
+            <h1 className="h-page">Ask Russell</h1>
+            <p className="lead mt-4 max-w-2xl text-accent-light!">
+              A free weekly live Q&amp;A for bankers, Realtors, investors, CPAs and other
+              real-estate partners. Bring any mortgage scenario and get a straight answer from{" "}
+              {AUTHOR.name}, {AUTHOR.role}.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <JoinButton className="btn-on-dark" />
+              <a href="#register" className="btn btn-outline-on-dark">
+                Register
+              </a>
+              <a href="#calendar" className="btn btn-outline-on-dark">
+                Add to your calendar
+              </a>
+            </div>
           </div>
+          <dl className="self-start border-t border-line-dark text-base">
+            <div className="border-b border-line-dark py-3.5">
+              <dt className="text-mist">Next session</dt>
+              <dd className="mt-0.5 text-lg font-semibold">
+                <NextSessionText />
+              </dd>
+            </div>
+            <div className="border-b border-line-dark py-3.5">
+              <dt className="text-mist">Length</dt>
+              <dd className="mt-0.5 text-lg font-semibold">{ASK_RUSSELL.DURATION_MINUTES} minutes</dd>
+            </div>
+            <div className="border-b border-line-dark py-3.5">
+              <dt className="text-mist">Where</dt>
+              <dd className="mt-0.5 text-lg font-semibold">Microsoft Teams, in your browser</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-14">
-        {/* ---------------- How it works ---------------- */}
-        <section aria-labelledby="how">
-          <h2 id="how" className={H2}>How it works</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-xl border border-line bg-surface p-5">
-                <span
-                  aria-hidden="true"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-pale font-semibold text-accent"
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 text-base font-semibold text-ink">{s.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-muted">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="mt-10 text-lg font-semibold text-ink">Who it&rsquo;s for</h3>
-          <p className="mt-2 text-ink-soft">
-            Bankers, Realtors, investors, CPAs, financial advisors, and anyone else who helps clients
-            buy, sell, or finance real estate. If a mortgage question is holding up a deal or a
-            conversation, bring it.
-          </p>
-          <h3 className="mt-6 text-lg font-semibold text-ink">Questions partners bring</h3>
-          <ul className="mt-3 space-y-2">
-            {EXAMPLE_QUESTIONS.map((q) => (
-              <li key={q} className="rounded-lg border-l-4 border-accent-light bg-accent-pale/60 px-4 py-3 text-ink-soft">
-                &ldquo;{q}&rdquo;
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ---------------- Add to calendar ---------------- */}
-        <section id="calendar" aria-labelledby="calendar-h" className="mt-14 scroll-mt-24">
-          <h2 id="calendar-h" className={H2}>Add the weekly series to your calendar</h2>
-          <p className="mt-3 text-ink-soft">
-            One entry covers every session &mdash; {slotLabel()} &mdash; with the join link inside and
-            reminders a day and an hour before.
-          </p>
-          <div className="mt-5">
-            <CalendarOptions />
-          </div>
-        </section>
-
-        {/* ---------------- Registration ---------------- */}
-        <section id="register" aria-labelledby="register-h" className="mt-14 scroll-mt-24">
-          <h2 id="register-h" className={H2}>Register</h2>
-          <p className="mt-3 text-ink-soft">
-            Registration is optional &mdash; the join link above always works &mdash; but it lets
-            Russell know you&rsquo;re coming and gives you a place to send your question in advance.
-          </p>
-          <div className="mt-6">
-            <RegistrationForm />
-          </div>
-        </section>
-
-        {/* ---------------- Recordings ---------------- */}
-        <section aria-labelledby="recordings-h" className="mt-14">
-          <h2 id="recordings-h" className={H2}>Previous sessions</h2>
-          <p className="mt-3 text-sm text-muted">
-            Sessions are recorded and posted here. General education only &mdash; not financial or
-            legal advice for your specific situation.
-          </p>
-          {recordings.length ? (
-            <div className="mt-6 grid gap-6">
-              {recordings.map((r) => (
-                <RecordingCard key={`${r.date}-${r.title}`} recording={r} />
+      <div className={`${WRAP} pb-6`}>
+        <section aria-labelledby="how" className={`${ROW} border-t-0`}>
+          <h2 id="how" className="h-section">
+            How it works
+          </h2>
+          <div>
+            <ol className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+              {STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <h3 className="text-lg font-semibold text-ink">
+                    <span className="num">{i + 1}.</span> {s.title}
+                  </h3>
+                  <p className="mt-1 text-base text-ink-soft">{s.body}</p>
+                </li>
               ))}
-            </div>
-          ) : (
-            <p className="mt-6 rounded-xl border border-dashed border-line-strong bg-accent-pale/50 p-6 text-center text-ink-soft">
-              Session recordings will be posted here &mdash; the series is just getting started.
+            </ol>
+
+            <h3 className="h-sub mt-12">Who it&rsquo;s for</h3>
+            <p className="mt-2 max-w-2xl text-lg text-ink-soft">
+              Bankers, Realtors, investors, CPAs, financial advisors, and anyone else who helps
+              clients buy, sell or finance real estate. If a mortgage question is holding up a deal
+              or a conversation, bring it.
             </p>
-          )}
-          <div className="mt-6">
-            <p className="mb-3 text-sm font-semibold text-ink">Never miss a session:</p>
-            <CalendarOptions compact />
+
+            <h3 className="h-sub mt-12">Questions like these</h3>
+            <ul className="mt-3 border-b border-line">
+              {EXAMPLE_QUESTIONS.map((q) => (
+                <li key={q} className="border-t border-line py-3.5 text-lg text-ink-soft">
+                  {q}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* ---------------- FAQ ---------------- */}
-        <section aria-labelledby="faq-h" className="mt-14">
-          <h2 id="faq-h" className={H2}>FAQ</h2>
-          <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
+        <section id="calendar" aria-labelledby="calendar-h" className={ROW}>
+          <h2 id="calendar-h" className="h-section">
+            Add it to your calendar
+          </h2>
+          <div>
+            <p className="max-w-2xl text-lg text-ink-soft">
+              One entry covers every session, {slotLabel()}, with the join link inside and reminders
+              a day and an hour before.
+            </p>
+            <div className="mt-6">
+              <CalendarOptions />
+            </div>
+          </div>
+        </section>
+
+        <section id="register" aria-labelledby="register-h" className={ROW}>
+          <h2 id="register-h" className="h-section">
+            Register
+          </h2>
+          <div>
+            <p className="max-w-2xl text-lg text-ink-soft">
+              Registration is optional, and the join link above works without it. Registering lets
+              Russell know you&rsquo;re coming and gives you a place to send your question in
+              advance.
+            </p>
+            <div className="mt-7 max-w-2xl">
+              <RegistrationForm />
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="recordings-h" className={ROW}>
+          <h2 id="recordings-h" className="h-section">
+            Previous sessions
+          </h2>
+          <div>
+            {recordings.length ? (
+              <div className="grid gap-12">
+                {recordings.map((r) => (
+                  <RecordingCard key={`${r.date}-${r.title}`} recording={r} />
+                ))}
+              </div>
+            ) : (
+              <p className="max-w-2xl text-lg text-ink-soft">
+                No recordings are posted yet. When one is, it will appear here with the questions it
+                covers.
+              </p>
+            )}
+            <p className="mt-4 max-w-2xl text-base text-muted">
+              Sessions are general education, not financial or legal advice for your specific
+              situation.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-h" className={ROW}>
+          <h2 id="faq-h" className="h-section">
+            Before you join
+          </h2>
+          <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
             {FAQ.map((f) => (
-              <div key={f.q} className="p-5">
-                <dt className="font-semibold text-ink">{f.q}</dt>
-                <dd className="mt-1 text-ink-soft">{f.a}</dd>
+              <div key={f.q}>
+                <dt className="text-lg font-semibold text-ink">{f.q}</dt>
+                <dd className="mt-1 text-base text-ink-soft">{f.a}</dd>
               </div>
             ))}
           </dl>

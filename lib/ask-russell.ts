@@ -55,6 +55,16 @@ export interface Recording {
   notesUrl?: string;
 }
 
+/** Sample questions, shown on /ask-russell/ and the homepage. */
+export const EXAMPLE_QUESTIONS = [
+  "How do you count commission or bonus income for a borrower who just changed jobs?",
+  "My self-employed client wrote off most of their income. What are the options?",
+  "VA or FHA: which works better for this buyer, and what will the appraisal flag?",
+  "Can my investor client qualify on rental income instead of personal income?",
+  "Second home or investment property: how does lending treat each one?",
+  "We have a 21-day close. What needs to happen this week to make it?",
+];
+
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const ICS_DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
 
@@ -116,7 +126,7 @@ export function nextSession(now: number = Date.now()): Session {
   throw new Error("unreachable: a weekday always occurs within 8 days");
 }
 
-/** "Wednesday, November 4, 2026 · 10:00 AM ET" */
+/** "Wednesday, November 4, 2026 at 10:00 AM ET" */
 export function formatSession(start: Date) {
   const { TIMEZONE } = ASK_RUSSELL;
   const date = new Intl.DateTimeFormat("en-US", {
@@ -126,7 +136,7 @@ export function formatSession(start: Date) {
     day: "numeric",
     year: "numeric",
   }).format(start);
-  return `${date} · ${formatTime(start)}`;
+  return `${date} at ${formatTime(start)}`;
 }
 
 function formatTime(start: Date) {
@@ -150,12 +160,15 @@ function zoneAbbrev() {
   return known[tz] ?? tz;
 }
 
-/** "Wednesdays · 10:00 AM ET" — the standing slot, safe to render on the server. */
+/** "Wednesday" */
+export const weekdayName = () => WEEKDAY_NAMES[ASK_RUSSELL.WEEKDAY];
+
+/** "Wednesdays at 10:00 AM ET": the standing slot, safe to render on the server. */
 export function slotLabel() {
   const [hh, mm] = ASK_RUSSELL.TIME.split(":").map(Number);
   const h12 = ((hh + 11) % 12) + 1;
   const time = `${h12}:${String(mm).padStart(2, "0")} ${hh < 12 ? "AM" : "PM"}`;
-  return `${WEEKDAY_NAMES[ASK_RUSSELL.WEEKDAY]}s · ${time} ${zoneAbbrev()}`;
+  return `${weekdayName()}s at ${time} ${zoneAbbrev()}`;
 }
 
 /* ------------------------------------------------------------------ */

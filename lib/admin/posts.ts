@@ -68,29 +68,39 @@ function byDateDesc(a: PostIndexEntry, b: PostIndexEntry) {
 export async function getPost(cfg: AdminConfig, slug: string): Promise<FullPost | null> {
   const file = await getFile(cfg, `${BLOG_DIR}/${slug}.mdx`);
   if (!file) return null;
-  const { frontmatter, body } = parseMdx(file.content);
+  const { frontmatter, extra, body } = parseMdx(file.content);
   return {
-    frontmatter: normalizeFrontmatter(frontmatter, slug),
+    frontmatter: normalizeFrontmatter(frontmatter, extra, slug),
     body,
     sha: file.sha,
   };
 }
 
-function normalizeFrontmatter(fm: Record<string, unknown>, slug: string): PostFrontmatter {
+export function normalizeFrontmatter(
+  fm: Record<string, unknown>,
+  extra: Record<string, string>,
+  slug: string,
+): PostFrontmatter {
   return {
     title: str(fm.title),
     slug: str(fm.slug) || slug,
     description: str(fm.description),
     date: str(fm.date),
     updated: fm.updated ? str(fm.updated) : undefined,
+    reviewed: fm.reviewed ? str(fm.reviewed) : undefined,
+    reviewBy: fm.reviewBy ? str(fm.reviewBy) : undefined,
     categories: arr(fm.categories),
     tags: arr(fm.tags),
+    keyTakeaways: arr(fm.keyTakeaways),
+    sources: arr(fm.sources),
+    supersededBy: fm.supersededBy ? str(fm.supersededBy) : undefined,
     hero: fm.hero ? str(fm.hero) : undefined,
     heroAlt: fm.heroAlt ? str(fm.heroAlt) : undefined,
     canonical: str(fm.canonical) || canonicalFor(slug),
     source_url: fm.source_url ? str(fm.source_url) : undefined,
     recovered: fm.recovered === true || undefined,
     draft: fm.draft === true || undefined,
+    extra: Object.keys(extra).length ? extra : undefined,
   };
 }
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));

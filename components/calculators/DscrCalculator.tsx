@@ -127,7 +127,7 @@ export function DscrCalculator() {
               max={50}
               step={1}
               suffix="%"
-              hint={`${usd((v.value * v.downPct) / 100)} — ${pct(d.ltv)} LTV`}
+              hint={`${usd((v.value * v.downPct) / 100)}, ${pct(d.ltv)} LTV`}
             />
             <PercentField
               label="Interest rate"
@@ -152,7 +152,7 @@ export function DscrCalculator() {
               label="Interest-only payment"
               checked={v.io}
               onChange={(io) => set("io", io)}
-              hint="Common on DSCR programs — it lifts the ratio because the payment is smaller, but the balance never comes down."
+              hint="Common on DSCR programs. The smaller payment lifts the ratio, but the balance does not come down during the interest-only period."
             />
           </div>
 
@@ -205,8 +205,8 @@ export function DscrCalculator() {
         <ResultCard
           label="Debt service coverage ratio"
           value={ratio(d.dscr)}
-          sub={`${d.qualification} — ${usd(d.grossRent)} rent against ${usd(d.pitia)} PITIA`}
-          note={`Lenders divide gross rent by principal, interest, taxes, insurance and HOA. Vacancy, management and repairs don't count against the ratio — but they do come out of your cash flow.`}
+          sub={`${d.qualification}: ${usd(d.grossRent)} rent against ${usd(d.pitia)} PITIA`}
+          note={`Lenders divide gross rent by principal, interest, taxes, insurance and HOA. Vacancy, management and repairs don't count against the ratio, though they do come out of your cash flow.`}
         >
           <ResultRow label="Gross rent" value={usd(d.grossRent)} />
           <ResultRow label="Principal & interest" value={usd(d.principalAndInterest)} />
@@ -217,7 +217,7 @@ export function DscrCalculator() {
       }
       details={
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             <StatTile label="DSCR" value={ratio(d.dscr)} tone={tone} hint={d.qualification} />
             <StatTile label="Cap rate" value={pct(d.capRatePct)} hint="NOI ÷ value" />
             <StatTile
@@ -233,8 +233,8 @@ export function DscrCalculator() {
             />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <h3 className="font-serif text-xl font-medium text-accent">The detail</h3>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <h3 className="h-sub">The detail</h3>
             <Tabs
               tabs={[
                 { id: "overview", label: "Break-even points" },
@@ -250,10 +250,11 @@ export function DscrCalculator() {
             {tab === "overview" ? (
               <>
                 <DataTable
+                  label="Break-even rent and price by target DSCR"
                   head={["Target DSCR", "Rent needed per unit", "Max price at this rent"]}
                   rows={[DSCR_THRESHOLDS.minimum, DSCR_THRESHOLDS.preferred, DSCR_THRESHOLDS.strong].map(
                     (t) => [
-                      `${ratio(t)} — ${
+                      `${ratio(t)}, ${
                         t === DSCR_THRESHOLDS.minimum
                           ? "program minimum"
                           : t === DSCR_THRESHOLDS.preferred
@@ -265,7 +266,7 @@ export function DscrCalculator() {
                     ],
                   )}
                 />
-                <p className="mt-3 text-sm leading-6 text-muted">
+                <p className="mt-4 text-base text-muted">
                   You&rsquo;re at {usd(v.rent)} per unit on a {usd(v.value)} property.{" "}
                   {v.rent >= d.breakEvenRentPerUnit(DSCR_THRESHOLDS.preferred)
                     ? `That's ${usd(
@@ -280,7 +281,9 @@ export function DscrCalculator() {
 
             {tab === "cashflow" ? (
               <DataTable
-                head={["", "Monthly", "Annual"]}
+                label="Monthly and annual cash flow"
+                total="Cash flow"
+                head={["Item", "Monthly", "Annual"]}
                 rows={[
                   ["Gross scheduled rent", usd(d.grossRent), usd(d.grossRent * 12)],
                   ["Vacancy", `−${usd(d.vacancy)}`, `−${usd(d.vacancy * 12)}`],
@@ -303,6 +306,7 @@ export function DscrCalculator() {
             {tab === "projection" ? (
               <>
                 <DataTable
+                  label="Five-year projection"
                   head={["Year", "Rent", "Expenses", "Debt service", "Cash flow", "Equity"]}
                   rows={projection.map((row) => [
                     `Year ${row.year}`,
@@ -313,7 +317,7 @@ export function DscrCalculator() {
                     usdCompact(row.equity),
                   ])}
                 />
-                <p className="mt-3 text-sm leading-6 text-muted">
+                <p className="mt-4 text-base text-muted">
                   Assumes 3% a year on rent, expenses and property value.
                 </p>
               </>
@@ -328,7 +332,7 @@ export function DscrCalculator() {
           short-term rental income and whether market rent or the lease controls.{" "}
           <Link
             href="/investment-property-loans/"
-            className="font-medium text-accent-2 hover:underline"
+            className="link"
           >
             Talk through the specifics
           </Link>{" "}

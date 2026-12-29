@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Besley, Public_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -8,19 +8,23 @@ import { ChromeGate } from "@/components/ChromeGate";
 import { ADSENSE_ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 
-// Poppins is used only for the navbar wordmark.
-const poppins = Poppins({
-  variable: "--font-poppins-face",
+// Both faces are variable fonts, downloaded and self-hosted at build time.
+const besley = Besley({
+  variable: "--font-besley",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  display: "swap",
+});
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
   display: "swap",
 });
 
 const OG_DEFAULT = {
-  url: "/media/site/og-default.png",
+  url: "/media/site/og-default-v2.jpg",
   width: 1200,
   height: 630,
-  alt: "Russell D. Smith — The Mortgage Strategist",
+  alt: "Russell D. Smith. Plain answers about home loans in the Carolinas and Virginia.",
 };
 
 export const metadata: Metadata = {
@@ -54,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" className={`${besley.variable} ${publicSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content

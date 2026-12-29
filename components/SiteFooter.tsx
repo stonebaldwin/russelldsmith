@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LANDING_PAGES } from "@/lib/routes";
+import { LOAN_NAV } from "@/lib/routes";
 import { SITE, AUTHOR, CONTACT, COMPLIANCE } from "@/lib/site";
 
 const GUIDE_LINKS = [
@@ -11,99 +11,87 @@ const GUIDE_LINKS = [
   { label: "Tips", href: "/blog/category/tips/" },
 ];
 
+const SITE_LINKS = [
+  { label: "About Russell", href: "/about/" },
+  { label: "Ask Russell", href: "/ask-russell/" },
+  { label: "Calculators", href: "/mortgage-calculators/" },
+  { label: "Events", href: "/events/" },
+  { label: "Contact", href: "/contact/" },
+  { label: "Privacy policy", href: "/privacy/" },
+];
+
+function FooterList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="font-serif text-lg font-semibold text-white">{title}</h2>
+      <ul className="mt-3">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              className="inline-block py-1.5 text-base text-accent-light hover:text-white hover:underline hover:underline-offset-3"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-20 bg-accent text-white/80">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-1">
-            <p className="font-serif text-lg font-semibold text-white">{SITE.name}</p>
-            <p className="mt-1 text-sm text-white/70">
-              {AUTHOR.role} · Serving {AUTHOR.servingArea}
+    <footer className="on-dark bg-accent-deep text-accent-light">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr]">
+          <div>
+            <p className="font-serif text-2xl font-bold tracking-[-0.02em] text-white">{SITE.wordmark}</p>
+            <p className="mt-3 max-w-xs text-base">
+              Home loan guides and tools for buyers in North Carolina, South Carolina and Virginia.
             </p>
-            <p className="mt-3 text-sm">
-              <a href={CONTACT.phoneHref} className="text-white/85 hover:text-white">
+            <p className="mt-4 text-base">
+              <a href={CONTACT.phoneHref} className="link">
                 {CONTACT.phone}
               </a>
             </p>
             {CONTACT.email && CONTACT.emailHref ? (
-              <p className="text-sm">
-                <a href={CONTACT.emailHref} className="break-words text-white/85 hover:text-white">
+              <p className="mt-1 text-base">
+                <a href={CONTACT.emailHref} className="link break-words">
                   {CONTACT.email}
                 </a>
               </p>
             ) : null}
-            <div className="mt-5 flex items-center gap-5">
-              {/* eslint-disable-next-line @next/next/no-img-element -- neutral Equal Housing Lender mark */}
-              <img
-                src="/media/site/equal-housing-lender.png"
-                alt="Equal Housing Lender"
-                className="h-6 w-auto opacity-90 brightness-0 invert"
-              />
-            </div>
           </div>
-
-          <nav aria-label="Loan programs">
-            <h2 className="text-xs font-semibold tracking-wider text-accent-light uppercase">
-              Loan programs
-            </h2>
-            <ul className="mt-3 space-y-2">
-              {LANDING_PAGES.filter((p) => p.kind === "loan").map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/${p.slug}/`} className="text-sm text-white/80 hover:text-white">
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Guides">
-            <h2 className="text-xs font-semibold tracking-wider text-accent-light uppercase">Guides</h2>
-            <ul className="mt-3 space-y-2">
-              {GUIDE_LINKS.map((g) => (
-                <li key={g.href}>
-                  <Link href={g.href} className="text-sm text-white/80 hover:text-white">
-                    {g.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Company">
-            <h2 className="text-xs font-semibold tracking-wider text-accent-light uppercase">Company</h2>
-            <ul className="mt-3 space-y-2">
-              <li><Link href="/about/" className="text-sm text-white/80 hover:text-white">About Russell</Link></li>
-              <li><Link href="/contact/" className="text-sm text-white/80 hover:text-white">Contact</Link></li>
-              <li><Link href="/events/" className="text-sm text-white/80 hover:text-white">Events</Link></li>
-              <li><Link href="/privacy/" className="text-sm text-white/80 hover:text-white">Privacy Policy</Link></li>
-              <li><Link href="/mortgage-calculators/" className="text-sm text-white/80 hover:text-white">Calculators</Link></li>
-            </ul>
-          </nav>
+          <FooterList title="Loan programs" links={LOAN_NAV} />
+          <FooterList title="Guides" links={GUIDE_LINKS} />
+          <FooterList title="This site" links={SITE_LINKS} />
         </div>
 
-        {/* Individual licensing & educational disclosure block.
-            TODO(compliance): Confirm individual NMLS #78989 wording with Stone & compliance. */}
-        <div className="mt-12 border-t border-white/15 pt-8">
-          <p className="text-sm font-medium text-white">
-            {COMPLIANCE.equalHousing} · {AUTHOR.name}, {AUTHOR.role} · NMLS #{COMPLIANCE.nmlsId}
-          </p>
-          <p className="mt-5 max-w-4xl text-xs leading-5 text-white/55">{COMPLIANCE.disclaimer}</p>
-          <p className="mt-2 max-w-4xl text-xs leading-5 text-white/55">
-            How we use data, cookies, and advertising services: <Link href="/privacy/" className="underline hover:text-white">Privacy Policy</Link>.
-          </p>
-          <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-white/60">© {year} {SITE.name}. All rights reserved.</p>
-            <p className="text-xs text-white/60">
+        {/* Individual licensing and educational disclosure.
+            TODO(compliance): NMLS #78989, the job title and the Equal Housing Lender
+            notice are pending sign-off. Wording lives in lib/site.ts. */}
+        <div className="mt-12 border-t border-line-dark pt-8">
+          <div className="flex items-start gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element -- neutral Equal Housing Lender mark */}
+            <img
+              src="/media/site/equal-housing-lender.png"
+              alt=""
+              className="mt-0.5 h-8 w-auto shrink-0 brightness-0 invert"
+            />
+            <p className="text-base font-medium text-white">
+              {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.equalHousing}.
+            </p>
+          </div>
+          <p className="mt-5 max-w-4xl text-sm text-mist">{COMPLIANCE.disclaimer}</p>
+          <div className="mt-6 flex flex-col gap-1 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {SITE.wordmark}
+            </p>
+            <p>
               Built by{" "}
-              <a
-                href="https://solagon.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-white/85 underline-offset-2 hover:text-white hover:underline"
-              >
+              <a href="https://solagon.com" target="_blank" rel="noopener noreferrer" className="link">
                 Solagon
               </a>
             </p>

@@ -38,12 +38,18 @@ Google). Everything else is built and verified in the repo.
 - [x] Sitemap (`/sitemap.xml`, 383 URLs), `robots.txt` (disallows `/admin` +
   `/api/`), self-referencing canonicals, JSON-LD (Article, Breadcrumb, Person,
   WebSite, LocalBusiness w/ aggregate rating), Open Graph + Twitter cards with a
-  neutral default social image (`public/media/site/og-default.png`, `npm run gen:og`).
+  neutral default social image (`public/media/site/og-default-v2.jpg`, `npm run gen:og`).
 - [x] Individual compliance footer present (zero corporate lender branding —
   individual NMLS #78989, Equal Housing Lender, (910) 352-6344 pending
   verification, `/contact/` inquiry routing, and headshot in `lib/site.ts`).
   **[you]** Give the individual disclosure and approved non-corporate email a
   final compliance review before relaunch.
+- [ ] **[you]** Russell reads `/blog/va-appraisal-fees/` before relaunch. It says
+  "Reviewed December 29, 2026", and that review was a fact check of every fee
+  against VA's May 1, 2026 schedule, not a read-through by Russell. If Russell
+  has not signed off, remove `reviewed` from the post's frontmatter.
+- [ ] **[you]** Compare the homepage figures (`lib/program-figures.ts`) with their
+  linked sources, and the rating in `lib/reviews.ts` with Experience.com.
 - [ ] **[you]** Manually spot-check the top ~20 reclamation URLs after deploy
   (see §2 of `docs/redirect-map.csv`, sorted by referring domains): each old URL
   should `301 → 200` and land on-topic.

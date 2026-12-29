@@ -155,7 +155,7 @@ export function PaymentCalculator() {
               label="Closing costs (% of price)"
               value={v.closingPct}
               onChange={(closingPct) => set("closingPct", closingPct)}
-              hint={`${usd(closingCosts)} — used for cash to close`}
+              hint={`${usd(closingCosts)}, used for cash to close`}
             />
           </Advanced>
         </>
@@ -184,7 +184,8 @@ export function PaymentCalculator() {
         <>
           <DetailSection title="Loan summary">
             <DataTable
-              head={["", "Amount"]}
+              label="Loan summary"
+              head={["Item", "Amount"]}
               rows={[
                 ["Home price", usd(v.price)],
                 ["Down payment", `${usd(down)} (${pct(v.downPct)})`],
@@ -219,7 +220,9 @@ export function PaymentCalculator() {
             description="Your down payment plus estimated closing costs. Lender credits and seller-paid costs reduce this."
           >
             <DataTable
-              head={["", "Amount"]}
+              label="Cash to close"
+              total="Estimated cash to close"
+              head={["Item", "Amount"]}
               rows={[
                 ["Down payment", usd(down)],
                 [`Closing costs (${pct(v.closingPct)})`, usd(closingCosts)],

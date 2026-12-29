@@ -2,11 +2,12 @@
 
 export const SITE = {
   name: "Russell Smith",
-  shortName: "RDS",
+  /** Header, footer and share image. */
+  wordmark: "Russell D. Smith",
   url: "https://russelldsmith.com",
   tagline: "Mortgage guidance you can trust.",
   description:
-    "Clear, trustworthy mortgage guidance from Russell Smith — VA, USDA, FHA, first-time buyer, construction, jumbo, and investment property loans across NC, SC & VA.",
+    "Clear, trustworthy mortgage guidance from Russell Smith on VA, USDA, FHA, first-time buyer, construction, jumbo, and investment property loans across NC, SC & VA.",
   locale: "en_US",
 } as const;
 
@@ -19,8 +20,8 @@ export const AUTHOR = {
   // from any corporate lender branding; confirm required display wording with compliance.
   nmls: "78989",
   servingArea: "NC, SC & VA",
-  photo: "/media/site/russell-smith.png",
-  bio: "Russell Smith is a mortgage strategist with 32 years in the business, serving buyers across North Carolina, South Carolina, and Virginia. Guided by faith and grounded in family, he is known for building creative financing strategies — especially for unique properties, large acreage, and farmland that don't fit inside a standard lending box. To Russell, choosing a lender is about far more than numbers: it's about trust and strategy.",
+  photo: "/media/site/russell-smith-headshot.webp",
+  bio: "Russell Smith is a mortgage strategist with 32 years in the business, serving buyers across North Carolina, South Carolina, and Virginia. Guided by faith and grounded in family, he is known for building creative financing strategies, especially for unique properties, large acreage, and farmland that don't fit inside a standard lending box. To Russell, choosing a lender is about far more than numbers: it's about trust and strategy.",
 } as const;
 
 /**

@@ -2,9 +2,10 @@ import { CTA } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { ApplyLink } from "./ApplyLink";
 
+/** The one next step at the end of a page. */
 export function CtaBlock({
-  title = "Ready to talk through your options?",
-  body = "Have a mortgage question or scenario? Reach out for a straight answer — no pressure, no jargon.",
+  title = "Still have a question?",
+  body = "Send Russell the situation and he will tell you what applies and what doesn’t.",
   className,
 }: {
   title?: string;
@@ -12,17 +13,10 @@ export function CtaBlock({
   className?: string;
 }) {
   return (
-    <aside
-      className={cn(
-        "rounded-2xl bg-accent px-6 py-8 text-white sm:px-10 sm:py-10",
-        className,
-      )}
-    >
-      <h2 className="font-serif text-2xl font-semibold sm:text-[1.75rem]">{title}</h2>
-      <p className="mt-2 max-w-xl text-[0.975rem] leading-7 text-white/85">{body}</p>
-      <ApplyLink className="mt-5 inline-flex rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-white/90">
-        {CTA.label}
-      </ApplyLink>
+    <aside className={cn("border-t border-line pt-8", className)}>
+      <h2 className="h-section">{title}</h2>
+      <p className="mt-3 max-w-xl text-lg text-ink-soft">{body}</p>
+      <ApplyLink className="btn btn-primary mt-5">{CTA.label}</ApplyLink>
     </aside>
   );
 }

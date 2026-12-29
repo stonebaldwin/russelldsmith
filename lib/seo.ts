@@ -1,11 +1,19 @@
 import type { Post } from "./content";
 import { SITE_URL, categoryLabel } from "./content";
 import { SITE, AUTHOR, CONTACT, SOCIAL } from "./site";
-import { RATING, TESTIMONIALS } from "./reviews";
+import { RATING, HOME_TESTIMONIAL } from "./reviews";
 
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
   return SITE_URL + (path.startsWith("/") ? path : "/" + path);
+}
+
+/**
+ * The date we tell search engines a post last changed. A review counts; the
+ * CMS "updated" stamp is kept for posts that have not been reviewed.
+ */
+export function lastModified(post: Post): string {
+  return [post.reviewed, post.updated, post.date].filter((d): d is string => !!d).sort().at(-1)!;
 }
 
 export interface Crumb {
@@ -33,7 +41,7 @@ export function articleJsonLd(post: Post) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.updated || post.date,
+    dateModified: lastModified(post),
     ...(post.hero ? { image: [absoluteUrl(post.hero)] } : {}),
     author: {
       "@type": "Person",
@@ -99,11 +107,14 @@ export function localBusinessJsonLd() {
       reviewCount: RATING.count,
       bestRating: RATING.max,
     },
-    review: TESTIMONIALS.slice(0, 3).map((t) => ({
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5 },
-      author: { "@type": "Person", name: t.author },
-      reviewBody: t.body,
-    })),
+    // Structured data may only describe reviews a visitor can see on the page.
+    review: [
+      {
+        "@type": "Review",
+        reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5 },
+        author: { "@type": "Person", name: HOME_TESTIMONIAL.author },
+        reviewBody: HOME_TESTIMONIAL.body,
+      },
+    ],
   };
 }

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CALCULATORS, CALCULATOR_SLUGS, calculatorPath, getCalculator } from "@/lib/calculators";
+import { CALCULATOR_SLUGS, calculatorPath, getCalculator } from "@/lib/calculators";
 import { getPostsMatching } from "@/lib/content";
 import { renderCalculator } from "@/components/calc/renderCalculator";
+import { CalculatorList } from "@/components/CalculatorCards";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
-/** One page per calculator — each targets its own search intent. */
+/** One page per calculator, each for its own search intent. */
 
 export const dynamicParams = false;
 
@@ -43,10 +44,9 @@ export default async function CalculatorPage({
 
   const calculator = renderCalculator(calc.slug);
   const related = getPostsMatching(calc.keywords, { limit: 3 });
-  const others = CALCULATORS.filter((c) => c.slug !== calc.slug);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-10 lg:pb-24">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
@@ -55,61 +55,60 @@ export default async function CalculatorPage({
         ])}
       />
 
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/mortgage-calculators/" className="font-medium text-accent-2 hover:underline">
-          ← All calculators
+      <nav aria-label="Breadcrumb" className="text-base">
+        <Link href="/mortgage-calculators/" className="link inline-flex min-h-11 items-center">
+          All calculators
         </Link>
       </nav>
 
-      <header className="mt-5">
-        <h1 className="max-w-3xl font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          {calc.title}
-        </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-ink-soft">{calc.description}</p>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-          {calc.highlights.map((h) => (
-            <li key={h} className="flex items-baseline gap-2 text-sm text-muted">
-              <span aria-hidden="true" className="text-accent-2">
-                ✓
-              </span>
-              {h}
-            </li>
-          ))}
-        </ul>
+      <header className="mt-3 max-w-3xl">
+        <h1 className="h-page">{calc.title}</h1>
+        <p className="lead mt-4">{calc.description}</p>
       </header>
 
-      <div className="mt-8">{calculator}</div>
-
-      {calc.seeAlso?.length ? (
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          {calc.seeAlso.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="inline-flex rounded-md border border-accent/25 px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent-pale/50"
-            >
-              {s.label}
-            </Link>
-          ))}
-        </div>
-      ) : null}
-
-      <section className="mt-16">
-        <h2 className="border-b-2 border-accent/15 pb-2.5 font-serif text-2xl font-medium text-accent">
-          Other calculators
+      <section className="mt-10" aria-labelledby="calc-h">
+        <h2 id="calc-h" className="sr-only">
+          {calc.answers}
         </h2>
-        <ul className="mt-5 flex flex-wrap gap-2.5">
-          {others.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={calculatorPath(c.slug)}
-                className="inline-flex rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:border-accent hover:text-accent"
-              >
-                {c.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {calculator}
+      </section>
+
+      <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
+        <section aria-labelledby="shows-h">
+          <h2 id="shows-h" className="h-sub">
+            What this calculator covers
+          </h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg text-ink-soft marker:text-muted">
+            {calc.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </section>
+        {calc.seeAlso?.length ? (
+          <section aria-labelledby="read-h">
+            <h2 id="read-h" className="h-sub">
+              Read next
+            </h2>
+            <ul className="mt-3 border-b border-line">
+              {calc.seeAlso.map((s) => (
+                <li key={s.href} className="border-t border-line py-3">
+                  <Link href={s.href} className="link text-lg font-medium">
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </div>
+
+      <section className="mt-16" aria-labelledby="others-h">
+        <h2 id="others-h" className="h-section">
+          Other questions you can answer here
+        </h2>
+        <div className="mt-6">
+          <CalculatorList exclude={calc.slug} />
+        </div>
       </section>
 
       {related.length ? (
@@ -118,9 +117,7 @@ export default async function CalculatorPage({
         </div>
       ) : null}
 
-      <div className="mt-16">
-        <CtaBlock />
-      </div>
+      <CtaBlock className="mt-16" />
     </div>
   );
 }

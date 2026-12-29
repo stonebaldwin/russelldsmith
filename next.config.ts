@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   // Content is migrated as MDX and rendered with next-mdx-remote at build time,
   // so no @next/mdx page-extension wiring is required here.
   reactStrictMode: true,
+  // Without this, a lockfile in a parent folder makes Next treat that folder as
+  // the root and print the checkout's folder name into a public JS file.
+  turbopack: { root: process.cwd() },
   // Old WordPress URLs all end in a trailing slash (/blog/{slug}/). Match them
   // exactly so every 301 lands on a real 200 with no extra normalization hop.
   trailingSlash: true,

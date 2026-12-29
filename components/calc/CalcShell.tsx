@@ -9,8 +9,8 @@ import { cn } from "@/lib/cn";
  * underneath.
  *
  * On mobile the columns stack, which would push the answer below a screenful of
- * inputs — so the headline also renders as a slim sticky bar that sits under the
- * site header while you're scrolling the inputs.
+ * inputs, so the headline also renders as a slim sticky bar under the site
+ * header while you scroll the inputs.
  */
 export function CalcShell({
   stickyLabel,
@@ -34,41 +34,37 @@ export function CalcShell({
   return (
     <div>
       {/* Mobile-only running total. `top-16` clears the sticky site header. */}
-      <div className="sticky top-16 z-30 -mx-4 mb-4 border-y border-accent/20 bg-accent-pale/95 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="sticky top-16 z-30 -mx-4 mb-6 border-b border-line bg-accent-light px-4 py-2.5 sm:-mx-6 sm:px-6 lg:hidden">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-xs font-semibold tracking-wider text-accent uppercase">
-            {stickyLabel}
-          </span>
-          <span className="font-serif text-xl font-semibold text-accent">{stickyValue}</span>
+          <span className="text-base text-ink-soft">{stickyLabel}</span>
+          <span className="num text-xl font-semibold text-accent-deep">{stickyValue}</span>
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-12">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
-            <div className="space-y-6">{inputs}</div>
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
-              <button
-                type="button"
-                onClick={onReset}
-                className="text-sm font-medium text-muted hover:text-accent-2 hover:underline"
-              >
-                Reset to defaults
-              </button>
-              <ShareButton onShare={onShare} />
-            </div>
+          <div className="space-y-7">{inputs}</div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-line pt-4">
+            <button
+              type="button"
+              onClick={onReset}
+              className="link inline-flex min-h-11 items-center"
+            >
+              Reset to defaults
+            </button>
+            <ShareButton onShare={onShare} />
           </div>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-20">{result}</div>
+          <div className="lg:sticky lg:top-24">{result}</div>
         </div>
       </div>
 
-      {details ? <div className="mt-10">{details}</div> : null}
+      {details ? <div className="mt-14">{details}</div> : null}
 
       {footnote ? (
-        <div className="mt-8 rounded-xl border border-line bg-canvas px-5 py-4 text-xs leading-6 text-muted">
+        <div className="mt-10 max-w-3xl border-t border-line pt-5 text-base text-muted">
           {footnote}
         </div>
       ) : null}
@@ -94,10 +90,10 @@ function ShareButton({ onShare }: { onShare: () => string }) {
     <button
       type="button"
       onClick={copy}
-      className="text-sm font-medium text-accent-2 hover:underline"
+      className="link inline-flex min-h-11 items-center"
     >
       {state === "copied"
-        ? "Link copied ✓"
+        ? "Link copied"
         : state === "failed"
           ? "Copy the address bar instead"
           : "Copy a link to these numbers"}
@@ -109,7 +105,7 @@ function ShareButton({ onShare }: { onShare: () => string }) {
 /* Result panel pieces                                                 */
 /* ------------------------------------------------------------------ */
 
-/** The blue headline card: one big number, then a breakdown. */
+/** The answer: one large figure, then the lines that add up to it. */
 export function ResultCard({
   label,
   value,
@@ -124,19 +120,23 @@ export function ResultCard({
   note?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl bg-accent p-6 text-white sm:p-7">
-      <p className="text-sm text-white/80">{label}</p>
-      <p className="mt-1 font-serif text-4xl font-semibold tracking-tight">{value}</p>
-      {sub ? <p className="mt-1.5 text-sm text-white/75">{sub}</p> : null}
+    <div className="on-dark rounded-sm bg-accent-deep p-6 text-white sm:p-8">
+      <p className="text-lg text-accent-light">{label}</p>
+      <p className="num mt-1 text-[2.5rem] leading-tight font-semibold sm:text-[2.875rem]">
+        {value}
+      </p>
+      {sub ? <p className="mt-2 text-base text-accent-light">{sub}</p> : null}
       {children ? (
-        <dl className="mt-5 space-y-2 border-t border-white/20 pt-4 text-sm">{children}</dl>
+        <dl className="num mt-6 divide-y divide-line-dark border-t border-line-dark text-base">
+          {children}
+        </dl>
       ) : null}
-      {note ? <p className="mt-4 text-xs leading-5 text-white/65">{note}</p> : null}
+      {note ? <p className="mt-6 text-sm text-mist">{note}</p> : null}
     </div>
   );
 }
 
-/** One line in a ResultCard breakdown. */
+/** One line in a ResultCard breakdown. `strong` is the total, double-ruled. */
 export function ResultRow({
   label,
   value,
@@ -147,21 +147,16 @@ export function ResultRow({
   strong?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-baseline justify-between gap-4",
-        strong && "border-t border-white/20 pt-2 font-semibold",
-      )}
-    >
-      <dt className={cn(strong ? "text-white" : "text-white/80")}>{label}</dt>
-      <dd className={cn("text-right tabular-nums", strong ? "text-white" : "font-medium")}>
+    <div className="flex items-baseline justify-between gap-4 py-2.5">
+      <dt className={cn(strong ? "font-semibold text-white" : "text-accent-light")}>{label}</dt>
+      <dd className={cn("text-right", strong ? "sum-rule pb-0.5 font-semibold" : "font-medium")}>
         {value}
       </dd>
     </div>
   );
 }
 
-/** A small stat tile, for the grids of secondary metrics (DSCR, cap rate…). */
+/** One secondary figure (DSCR, cap rate and so on), for a row or grid of them. */
 export function StatTile({
   label,
   value,
@@ -175,17 +170,15 @@ export function StatTile({
 }) {
   const toneClass = {
     neutral: "text-ink",
-    good: "text-[#15803d]",
-    warn: "text-[#b45309]",
-    bad: "text-[#b91c1c]",
+    good: "text-accent-2",
+    warn: "text-warn",
+    bad: "text-danger",
   }[tone];
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
-      <p className="text-xs font-semibold tracking-wider text-muted uppercase">{label}</p>
-      <p className={cn("mt-1.5 font-serif text-2xl font-semibold tabular-nums", toneClass)}>
-        {value}
-      </p>
-      {hint ? <p className="mt-1 text-xs leading-5 text-muted">{hint}</p> : null}
+    <div className="border-t border-line-strong pt-3">
+      <p className="text-base text-ink-soft">{label}</p>
+      <p className={cn("num mt-1 text-2xl font-semibold", toneClass)}>{value}</p>
+      {hint ? <p className="mt-1 text-sm text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -201,63 +194,71 @@ export function DetailSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-8 first:mt-0">
-      <h3 className="font-serif text-xl font-medium text-accent">{title}</h3>
-      {description ? <p className="mt-1.5 text-sm leading-6 text-muted">{description}</p> : null}
-      <div className="mt-4">{children}</div>
+    <section className="mt-12 first:mt-0">
+      <h3 className="h-sub">{title}</h3>
+      {description ? <p className="mt-2 max-w-3xl text-base text-muted">{description}</p> : null}
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
 
-/** Scrollable data table with the site's article-table styling. */
+/** Data table that scrolls inside its own box on phones. */
 export function DataTable({
+  label,
   head,
   rows,
+  total,
 }: {
+  /** names the scroll region for keyboard and screen-reader users */
+  label: string;
   head: React.ReactNode[];
   rows: React.ReactNode[][];
+  /** first cell of the row that holds the final total, if there is one */
+  total?: string;
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full min-w-[34rem] text-sm">
+    <div
+      className={cn("table-scroll", head.length === 2 && "max-w-2xl", head.length === 3 && "max-w-3xl")}
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+    >
+      <table className="data-table [&_tbody_th]:min-w-24">
         <thead>
-          <tr className="bg-canvas text-left">
+          <tr>
             {head.map((h, i) => (
-              <th
-                key={i}
-                className={cn(
-                  "px-4 py-3 font-semibold text-ink",
-                  i > 0 && "text-right tabular-nums",
-                )}
-              >
+              <th key={i} scope="col" className={cn(i > 0 && "is-num")}>
                 {h}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, r) => (
-            <tr key={r} className="border-t border-line">
-              {row.map((cell, c) => (
-                <td
-                  key={c}
-                  className={cn(
-                    "px-4 py-2.5 text-ink-soft",
-                    c > 0 && "text-right tabular-nums",
-                  )}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
+          {rows.map((row, r) => {
+            const isTotal = total !== undefined && row[0] === total;
+            return (
+              <tr key={r}>
+                {row.map((cell, c) =>
+                  c === 0 ? (
+                    <th key={c} scope="row" className={cn(isTotal && "font-semibold!")}>
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={c} className={cn("is-num", isTotal && "font-semibold")}>
+                      {isTotal ? <span className="sum-rule pb-0.5">{cell}</span> : cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   );
 }
 
-/** Tab strip for switching between detail views. */
+/** Switches between detail views. Plain pressed buttons, so no tab-key traps. */
 export function Tabs({
   tabs,
   active,
@@ -268,19 +269,18 @@ export function Tabs({
   onChange: (id: string) => void;
 }) {
   return (
-    <div role="tablist" className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Choose a view" className="flex flex-wrap gap-x-6 gap-y-1">
       {tabs.map((t) => (
         <button
           key={t.id}
           type="button"
-          role="tab"
-          aria-selected={t.id === active}
+          aria-pressed={t.id === active}
           onClick={() => onChange(t.id)}
           className={cn(
-            "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+            "min-h-11 border-b-2 text-base font-medium transition-colors",
             t.id === active
-              ? "border-accent bg-accent text-white"
-              : "border-line-strong text-ink-soft hover:border-accent hover:text-accent",
+              ? "border-accent text-ink"
+              : "border-transparent text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep",
           )}
         >
           {t.label}

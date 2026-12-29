@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink">Privacy Policy</h1>
-      <p className="mt-4 text-ink-soft">
+    <div className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+      <h1 className="h-page">Privacy Policy</h1>
+      <p className="lead mt-4">
         This policy describes how {SITE.name} handles information when you visit this website.
         For questions, visit our{" "}
-        <Link className="text-accent underline" href="/contact/">
+        <Link className="link" href="/contact/">
           contact page
         </Link>
         {CONTACT.email && CONTACT.emailHref ? (
           <>
             {" "}or email{" "}
-            <a className="text-accent underline" href={CONTACT.emailHref}>
+            <a className="link" href={CONTACT.emailHref}>
               {CONTACT.email}
             </a>
           </>

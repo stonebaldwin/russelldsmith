@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR, CONTACT, COMPLIANCE } from "@/lib/site";
+import { weekdayName } from "@/lib/ask-russell";
 
 export const metadata: Metadata = {
   title: "Contact Russell Smith",
@@ -9,78 +10,77 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact/" },
 };
 
+const ACTION_LINK =
+  "font-serif text-[1.375rem] leading-snug font-semibold text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep hover:decoration-2";
+
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      {/* A face on the page someone is deciding whether to call from. */}
-      <div className="grid gap-8 sm:grid-cols-[1fr_220px] sm:items-start">
+    <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-20">
         <div>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink">
-            Let&rsquo;s talk about your mortgage
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
+          <h1 className="h-page">Let&rsquo;s talk about your mortgage</h1>
+          <p className="lead mt-4 max-w-[34em]">
             Whether you&rsquo;re just getting started or comparing options, {AUTHOR.name} can help
-            you understand your options — with no pressure. Serving {AUTHOR.servingArea}.
+            you understand what applies to you, with no pressure. Serving {AUTHOR.servingArea}.
+          </p>
+
+          <ul className="mt-10 border-b border-line">
+            <li className="border-t border-line py-5">
+              <h2 className="text-base text-muted">Call or text</h2>
+              <p className="mt-1">
+                <a href={CONTACT.phoneHref} className={`${ACTION_LINK} text-[1.75rem]!`}>
+                  {CONTACT.phone}
+                </a>
+              </p>
+            </li>
+            {CONTACT.email && CONTACT.emailHref ? (
+              <li className="border-t border-line py-5">
+                <h2 className="text-base text-muted">Email</h2>
+                <p className="mt-1">
+                  <a href={CONTACT.emailHref} className={`${ACTION_LINK} break-words`}>
+                    {CONTACT.email}
+                  </a>
+                </p>
+              </li>
+            ) : null}
+            <li className="border-t border-line py-5">
+              <h2 className="text-base text-muted">Ask in a live session</h2>
+              <p className="mt-1">
+                <Link href="/ask-russell/" className={ACTION_LINK}>
+                  Join Ask Russell on {weekdayName()}s
+                </Link>
+              </p>
+            </li>
+            <li className="border-t border-line py-5">
+              <h2 className="text-base text-muted">Not ready to talk yet</h2>
+              <p className="mt-1">
+                <Link href="/mortgage-calculators/" className={ACTION_LINK}>
+                  Run your own numbers first
+                </Link>
+              </p>
+            </li>
+          </ul>
+
+          <p className="mt-8 max-w-2xl text-base text-ink-soft">
+            For your security, please do not send Social Security numbers, bank statements, tax
+            returns, or other sensitive financial documents through unencrypted text or email.
           </p>
         </div>
+
+        {/* A face on the page someone is deciding whether to call from. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
         <img
           src="/media/site/russell-smith-mortgage-lender-nc-sc-va.webp"
+          width={1000}
+          height={1334}
           alt={`${AUTHOR.name}, ${AUTHOR.role}`}
-          className="w-full rounded-xl border border-line object-cover"
+          className="aspect-[4/5] w-full max-w-sm rounded-sm object-cover lg:max-w-none"
         />
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <a
-          href={CONTACT.phoneHref}
-          className="block rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent"
-        >
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">Call or text</h2>
-          <p className="mt-2 text-lg font-medium text-accent">{CONTACT.phone}</p>
-        </a>
-        {CONTACT.email && CONTACT.emailHref ? (
-          <a
-            href={CONTACT.emailHref}
-            className="block rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent"
-          >
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">Email</h2>
-            <p className="mt-2 text-lg font-medium break-words text-accent">{CONTACT.email}</p>
-          </a>
-        ) : (
-          <Link
-            href="/ask-russell/"
-            className="block rounded-xl border border-line bg-surface p-6 transition-colors hover:border-accent"
-          >
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">Weekly live Q&amp;A</h2>
-            <p className="mt-2 text-lg font-medium text-accent">Join Ask Russell on Wednesdays &rarr;</p>
-          </Link>
-        )}
-      </div>
-
-      <div className="mt-6 rounded-xl border border-line bg-accent-pale p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-accent">Run your numbers first</h2>
-          <p className="mt-1 text-ink-soft">
-            Explore our free mortgage calculators and loan guides before we talk.
-          </p>
-        </div>
-        <Link
-          href="/mortgage-calculators/"
-          className="mt-4 inline-flex shrink-0 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-2-hover sm:mt-0"
-        >
-          Open calculators
-        </Link>
-      </div>
-
-      <p className="mt-6 text-sm text-muted">
-        For your security, please do not send Social Security numbers, bank statements, tax returns,
-        or other sensitive financial documents through unencrypted text or email.
-      </p>
-
-      {/* Individual NMLS #78989 disclosure — pending compliance sign-off (see lib/site.ts). */}
-      <p className="mt-8 max-w-2xl text-xs leading-5 text-muted">
-        {AUTHOR.name}, {AUTHOR.role} · NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.disclaimer}
+      {/* Individual NMLS #78989 disclosure, pending compliance sign-off (see lib/site.ts). */}
+      <p className="mt-12 max-w-3xl border-t border-line pt-6 text-sm text-muted">
+        {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.disclaimer}
       </p>
     </div>
   );

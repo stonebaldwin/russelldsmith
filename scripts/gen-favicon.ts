@@ -1,90 +1,43 @@
 /**
- * Generates the site's neutral Russell D. Smith (RDS) icon set:
+ * Generates the site icon set: an off-white Besley "R" on longleaf green.
  *
- *   app/icon.svg        — scalable; what modern browsers use for the tab
- *   app/apple-icon.png  — 180×180 iOS home-screen icon (must be opaque)
- *   app/favicon.ico     — 16/32/48 fallback for older browsers and Windows
+ *   app/icon.svg        scalable; what modern browsers use for the tab
+ *   app/apple-icon.png  180x180 iOS home-screen icon (must be opaque)
+ *   app/favicon.ico     16/32/48 fallback for older browsers and Windows
  *
  * Next.js App Router picks all three up by filename; no <link> tags needed.
- *
- * Uses Futura PT Demi vectorized via opentype.js so app/icon.svg has zero
- * external font dependencies and stays crisp at 16px through 512px.
+ * The letter is converted to a path, so icon.svg depends on no font. A single
+ * letter stays readable at 16px where initials do not.
  *
  * Re-run with `npm run gen:favicon` after a brand change.
  */
 import sharp from "sharp";
-import * as opentype from "opentype.js";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { loadFont, round, serialize } from "./lib/svg-text";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const FONT_PATH = resolve(ROOT, "public/fonts/FuturaPT-Demi.ttf");
 
-/** Neutral dark charcoal-slate tile (--ink in app/globals.css). */
-const TILE_BG = "#1c2434";
-const TILE_ACCENT = "#94a3b8";
-const MONOGRAM = "RDS";
-/** Corner radius as a fraction of the tile — crisp app-icon feel. */
-const RADIUS = 0.2;
+/** --accent and --accent-pale in app/globals.css. */
+const TILE_BG = "#1f4d3a";
+const LETTER = "#f2f5f2";
+/** Corner radius as a fraction of the tile: about 4px on a 32px icon. */
+const RADIUS = 0.125;
 
-const font = opentype.parse(readFileSync(FONT_PATH).buffer);
+const font = loadFont("Besley-Bold.ttf");
 
-const nn = (v: number) => Number(v.toFixed(2));
-function serialize(path: opentype.Path) {
-  let d = "";
-  for (const c of path.commands as Array<Record<string, number> & { type: string }>) {
-    if (c.type === "M") d += `M${nn(c.x)} ${nn(c.y)}`;
-    else if (c.type === "L") d += `L${nn(c.x)} ${nn(c.y)}`;
-    else if (c.type === "C")
-      d += `C${nn(c.x1)} ${nn(c.y1)} ${nn(c.x2)} ${nn(c.y2)} ${nn(c.x)} ${nn(c.y)}`;
-    else if (c.type === "Q") d += `Q${nn(c.x1)} ${nn(c.y1)} ${nn(c.x)} ${nn(c.y)}`;
-    else if (c.type === "Z") d += "Z";
-  }
-  return d;
-}
-
-/** Composes the RDS monogram tile at a given canvas size (SVG units == px). */
 function tileSvg(size: number): string {
-  // Compute vector path on a normalized 512×512 grid, then scale cleanly.
   const base = 512;
-  const fontSize = 204;
-  const tracking = 10;
-
-  // First pass at (0, 0) to measure exact glyph bounding box for true optical centering.
-  let cx = 0;
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  const glyphStarts: number[] = [];
-  for (let i = 0; i < MONOGRAM.length; i++) {
-    glyphStarts.push(cx);
-    const box = font.getPath(MONOGRAM[i], cx, 0, fontSize).getBoundingBox();
-    minX = Math.min(minX, box.x1);
-    maxX = Math.max(maxX, box.x2);
-    minY = Math.min(minY, box.y1);
-    maxY = Math.max(maxY, box.y2);
-    cx += font.getAdvanceWidth(MONOGRAM[i], fontSize) + tracking;
-  }
-
-  const boxW = maxX - minX;
-  const boxH = maxY - minY;
-  const offsetX = (base - boxW) / 2 - minX;
-  const offsetY = (base - boxH) / 2 - minY - 12;
-
-  let d = "";
-  for (let i = 0; i < MONOGRAM.length; i++) {
-    d += serialize(font.getPath(MONOGRAM[i], offsetX + glyphStarts[i], offsetY, fontSize));
-  }
-
-  const ruleY = offsetY + maxY + 34;
-  const ruleW = 148;
-  const ruleX = (base - ruleW) / 2;
+  const fontSize = 440;
+  const box = font.getPath("R", 0, 0, fontSize).getBoundingBox();
+  // Center on the drawn outline, not the advance width.
+  const x = (base - (box.x2 - box.x1)) / 2 - box.x1;
+  const y = (base - (box.y2 - box.y1)) / 2 - box.y1;
+  const d = serialize(font.getPath("R", x, y, fontSize));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${base} ${base}">
-  <rect width="${base}" height="${base}" rx="${nn(base * RADIUS)}" fill="${TILE_BG}"/>
-  <path d="${d}" fill="#ffffff"/>
-  <rect x="${nn(ruleX)}" y="${nn(ruleY)}" width="${ruleW}" height="14" rx="7" fill="${TILE_ACCENT}"/>
+  <rect width="${base}" height="${base}" rx="${round(base * RADIUS)}" fill="${TILE_BG}"/>
+  <path d="${d}" fill="${LETTER}"/>
 </svg>`;
 }
 

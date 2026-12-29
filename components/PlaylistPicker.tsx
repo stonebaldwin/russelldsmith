@@ -9,7 +9,7 @@ function shortName(title: string): string {
   return title.split(/[:|]/)[0].trim();
 }
 
-/** One playlist player + a pill selector to switch between playlists. */
+/** One playlist player, with buttons to switch between playlists. */
 export function PlaylistPicker({ playlists }: { playlists: Playlist[] }) {
   const [idx, setIdx] = useState(0);
   if (!playlists.length) return null;
@@ -17,7 +17,7 @@ export function PlaylistPicker({ playlists }: { playlists: Playlist[] }) {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-x-6 gap-y-1">
         {playlists.map((p, i) => (
           <button
             key={p.id}
@@ -25,10 +25,10 @@ export function PlaylistPicker({ playlists }: { playlists: Playlist[] }) {
             onClick={() => setIdx(i)}
             aria-pressed={i === idx}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+              "min-h-11 cursor-pointer border-b-2 text-left text-base font-medium transition-colors",
               i === idx
-                ? "border-accent bg-accent text-white"
-                : "border-line-strong text-ink-soft hover:border-accent hover:text-accent",
+                ? "border-accent text-ink"
+                : "border-transparent text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep",
             )}
           >
             {shortName(p.title)}

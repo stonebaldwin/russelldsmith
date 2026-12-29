@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { groupDigits, parseNumber } from "@/lib/calc/format";
+import { Chevron } from "@/components/Chevron";
 
 /* ------------------------------------------------------------------ */
 /* Layout helpers                                                      */
@@ -18,12 +19,12 @@ export function FieldGroup({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <fieldset className={cn("min-w-0", className)}>
       {title ? (
-        <h3 className="mb-3 text-xs font-semibold tracking-wider text-muted uppercase">{title}</h3>
+        <legend className="mb-3 text-lg font-semibold text-accent-deep">{title}</legend>
       ) : null}
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
-    </div>
+      <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">{children}</div>
+    </fieldset>
   );
 }
 
@@ -34,14 +35,14 @@ export function FieldWide({ children }: { children: React.ReactNode }) {
 
 function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-soft">
+    <label htmlFor={htmlFor} className="block text-base font-medium text-ink">
       {children}
     </label>
   );
 }
 
 function Hint({ children }: { children: React.ReactNode }) {
-  return <p className="mt-1 text-xs leading-5 text-muted">{children}</p>;
+  return <p className="mt-1.5 text-sm text-muted">{children}</p>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -84,8 +85,8 @@ function NumberInput({
   }
 
   return (
-    <span className="mt-1 flex items-center rounded-md border border-line-strong bg-surface focus-within:border-accent-2">
-      {prefix ? <span className="pl-3 text-sm text-muted">{prefix}</span> : null}
+    <span className="mt-1.5 flex min-h-12 items-center rounded-sm border border-line-strong bg-surface focus-within:border-accent focus-within:outline-2 focus-within:outline-offset-0 focus-within:outline-accent">
+      {prefix ? <span className="pl-3 text-base text-muted">{prefix}</span> : null}
       <input
         id={id}
         type="text"
@@ -97,9 +98,9 @@ function NumberInput({
           onChange(parseNumber(e.target.value));
         }}
         onBlur={() => setText(format(parseNumber(text)))}
-        className="w-full min-w-0 bg-transparent px-3 py-2 text-ink outline-none"
+        className="num w-full min-w-0 bg-transparent px-3 py-2.5 text-lg text-ink outline-none"
       />
-      {suffix ? <span className="pr-3 text-sm text-muted">{suffix}</span> : null}
+      {suffix ? <span className="pr-3 text-base text-muted">{suffix}</span> : null}
     </span>
   );
 }
@@ -202,7 +203,7 @@ export function SliderField({
         step={step}
         value={Math.min(Math.max(value, min), max)}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line-strong accent-accent-2"
+        className="mt-3 h-6 w-full cursor-pointer accent-accent"
       />
       {hint ? <Hint>{hint}</Hint> : null}
     </div>
@@ -237,7 +238,7 @@ export function SelectField<T extends string | number>({
           const picked = options.find((o) => String(o.value) === e.target.value);
           if (picked) onChange(picked.value);
         }}
-        className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-ink outline-none focus:border-accent-2"
+        className="mt-1.5 min-h-12 w-full rounded-sm border border-line-strong bg-surface px-3 py-2 text-lg text-ink focus:border-accent"
       >
         {options.map((o) => (
           <option key={String(o.value)} value={String(o.value)}>
@@ -264,14 +265,14 @@ export function Segmented<T extends string>({
   return (
     <div>
       {label ? (
-        <span className="block text-sm font-medium text-ink-soft">{label}</span>
+        <span className="block text-base font-medium text-ink">{label}</span>
       ) : null}
       <div
         role="group"
         aria-label={label}
         className={cn(
-          "flex overflow-hidden rounded-md border border-line-strong",
-          label && "mt-1",
+          "flex divide-x divide-line-strong rounded-sm border border-line-strong",
+          label && "mt-1.5",
         )}
       >
         {options.map((o) => (
@@ -281,7 +282,7 @@ export function Segmented<T extends string>({
             aria-pressed={o.value === value}
             onClick={() => onChange(o.value)}
             className={cn(
-              "flex-1 px-3 py-2 text-sm font-medium transition-colors",
+              "min-h-11 flex-1 px-3 py-2 text-base font-medium transition-colors",
               o.value === value
                 ? "bg-accent text-white"
                 : "bg-surface text-ink-soft hover:bg-accent-pale",
@@ -315,16 +316,16 @@ export function ToggleField({
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-line-strong accent-accent-2"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
         />
-        <span className="text-sm font-medium text-ink-soft">{label}</span>
+        <span className="text-base font-medium text-ink">{label}</span>
       </label>
       {hint ? <Hint>{hint}</Hint> : null}
     </div>
   );
 }
 
-/** "Advanced options" disclosure — collapsed by default. */
+/** "Advanced options" disclosure, collapsed by default. */
 export function Advanced({
   children,
   label = "Advanced options",
@@ -334,19 +335,17 @@ export function Advanced({
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-t border-line pt-5">
+    <div className="border-t border-line pt-3">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between text-sm font-semibold text-accent-2 hover:text-accent-2-hover"
+        className="flex min-h-11 w-full items-center justify-between text-left text-base font-semibold text-accent-2 hover:text-accent-2-hover"
       >
         {label}
-        <span aria-hidden="true" className={cn("transition-transform", open && "rotate-180")}>
-          ▾
-        </span>
+        <Chevron className={cn("shrink-0 transition-transform", open && "rotate-180")} />
       </button>
-      {open ? <div className="mt-5 grid gap-4 sm:grid-cols-2">{children}</div> : null}
+      {open ? <div className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">{children}</div> : null}
     </div>
   );
 }

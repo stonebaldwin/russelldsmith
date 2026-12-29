@@ -9,6 +9,11 @@ export function formatDate(iso: string): string {
   return `${months[m - 1]} ${d}, ${y}`;
 }
 
+/** "June 2017" from an ISO date. */
+export function formatMonthYear(iso: string): string {
+  return formatDate(iso).replace(/ \d+,/, "");
+}
+
 /** ISO date for <time dateTime>. */
 export function isoDate(iso: string): string {
   return iso.slice(0, 10);

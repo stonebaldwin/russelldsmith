@@ -21,7 +21,7 @@ export function WeeklyVideo({
   title: string;
 }) {
   return (
-    <section className="bg-[#0e1a2b]">
+    <section className="bg-accent-deep">
       <h1 className="sr-only">{title}</h1>
 
       <div className="mx-auto px-4 py-6 sm:py-10">
@@ -37,7 +37,7 @@ export function WeeklyVideo({
           style={{ maxWidth: "min(26rem, calc((100dvh - 11rem) * 9 / 16))" }}
         >
           <video
-            className="block aspect-[9/16] w-full rounded-xl bg-black shadow-2xl shadow-black/40"
+            className="block aspect-[9/16] w-full rounded-sm bg-black"
             src={src}
             poster={poster}
             controls

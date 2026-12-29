@@ -11,7 +11,12 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <Suspense
-      fallback={<div className="mx-auto max-w-4xl px-4 py-12 text-muted sm:px-6">Loading…</div>}
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+          <h1 className="h-page">Search guides</h1>
+          <p className="mt-6 text-lg text-ink-soft">Loading the guide list…</p>
+        </div>
+      }
     >
       <SearchResults />
     </Suspense>

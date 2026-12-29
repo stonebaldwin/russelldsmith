@@ -47,7 +47,7 @@ export const CALCULATORS: Calculator[] = [
     title: "Mortgage Payment Calculator",
     nav: "Monthly payment",
     description:
-      "Estimate your full monthly mortgage payment — principal, interest, taxes, insurance, PMI and HOA — for conventional and FHA loans.",
+      "Estimate your full monthly mortgage payment, including principal, interest, taxes, insurance, PMI and HOA, for conventional and FHA loans.",
     answers: "What will my monthly payment actually be?",
     highlights: [
       "Conventional and FHA, side by side",
@@ -120,7 +120,7 @@ export const CALCULATORS: Calculator[] = [
     answers: "Am I better off buying or renting?",
     highlights: [
       "The month at which buying becomes cheaper than renting",
-      "Full cost breakdown — opportunity cost and tax benefits included",
+      "Full cost breakdown, including opportunity cost and tax benefits",
       "The equity and wealth you build over your time horizon",
     ],
     keywords: ["rent", "first-time", "equity", "renting"],
@@ -131,7 +131,7 @@ export const CALCULATORS: Calculator[] = [
     title: "DSCR Loan Calculator",
     nav: "DSCR",
     description:
-      "Run a rental property on its own income: calculate the debt service coverage ratio, the qualifying payment, and the cash flow — no personal income needed.",
+      "Run a rental property on its own income: calculate the debt service coverage ratio, the qualifying payment, and the cash flow.",
     answers: "Does this rental qualify on its own rent?",
     highlights: [
       "DSCR ratio, cap rate, cash-on-cash return and monthly cash flow",

@@ -33,8 +33,6 @@ export interface SiteEvent {
   topics: string[];
   /** Guest speakers, shown on /events/. */
   speakers?: { name: string; org?: string }[];
-  /** Short highlight chips (e.g. "No income verification"). */
-  highlights?: string[];
   /** Roles offered in the registration form's "I am a…" select. */
   roles: string[];
 }
@@ -61,7 +59,6 @@ export const EVENTS: SiteEvent[] = [
       { name: "Matt Puryear", org: "CFS" },
       { name: "Russell Smith" },
     ],
-    highlights: ["No income verification", "Close in your LLC", "Fast closings", "Flips · BRRRR · Construction"],
     roles: ["Investor", "Builder", "Realtor", "Other"],
   },
 ];
@@ -97,13 +94,6 @@ export function formatEventDate(date: string, opts?: { short?: boolean }): strin
     day: "numeric",
     year: "numeric",
   }).format(Date.UTC(y, m - 1, d));
-}
-
-/** Month + day parts for the date badge. */
-export function dateBadge(date: string): { month: string; day: string } {
-  const [y, m, d] = date.split("-").map(Number);
-  const month = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short" }).format(Date.UTC(y, m - 1, d));
-  return { month: month.toUpperCase(), day: String(d) };
 }
 
 /** Where the registration form POSTs (emails Russell + Stone). */

@@ -1,54 +1,43 @@
 import Link from "next/link";
-import { CTA } from "@/lib/site";
 import { ApplyLink } from "./ApplyLink";
 import { RatingBadge } from "./RatingBadge";
 
 /**
- * Homepage hero — modeled closely on the old teammovemortgage.com hero:
- * a deep-navy panel (Futura headline in light blue + Russell's quote) beside
- * the team photo. Full-bleed, edge to edge.
+ * Homepage introduction, in Russell's own voice, beside his portrait.
+ * TODO(verification): Russell confirms the 32 years and the three states.
  */
 export function HomeHero() {
   return (
-    <section className="grid lg:grid-cols-2">
-      <div className="flex flex-col justify-center bg-accent px-6 py-14 sm:px-10 lg:px-16 lg:py-24">
-        <h1 className="font-serif text-4xl leading-[1.05] font-medium text-accent-light sm:text-5xl lg:text-6xl">
-          Find A Mortgage
-          <br />
-          To Fit Your Life
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_29.375rem] lg:gap-16 lg:pt-14 lg:pb-16">
+      <div>
+        <h1 className="h-home">
+          Buying a home in the Carolinas or Virginia? Start with a straight answer.
         </h1>
-        <p className="mt-8 max-w-lg text-lg leading-8 text-white/90">
-          &ldquo;Everything in the mortgage process comes down to two common
-          denominators &mdash; communication and execution. That&rsquo;s where we
-          excel in creating the best purchase, building, &amp; refinance
-          experience.&rdquo;
+        <p className="lead mt-6 max-w-[34em]">
+          I&rsquo;m Russell Smith. I&rsquo;ve spent 32 years working out mortgages for first-time
+          buyers, veterans, farm owners and people building on their own land. Read the guides, run
+          your numbers, or ask me.
         </p>
-        <p className="mt-6 font-serif text-xl font-medium text-accent-light">
-          &mdash; Russell Smith &mdash;
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <ApplyLink className="rounded-md bg-white px-6 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent-light">
-            {CTA.label}
-          </ApplyLink>
-          <Link
-            href="/blog/"
-            className="rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-          >
-            Explore guides
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <ApplyLink className="btn btn-primary">Ask Russell a question</ApplyLink>
+          <Link href="/mortgage-calculators/" className="link inline-flex min-h-11 items-center font-medium">
+            Run your numbers
           </Link>
         </div>
-        <RatingBadge tone="light" className="mt-8" />
+        <RatingBadge className="mt-8" />
       </div>
 
-      <div className="relative min-h-[340px] bg-accent-deep lg:min-h-0">
-        {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
-        <img
-          src="/media/site/russell-smith-mortgage-strategist-office.webp"
-          alt="Russell Smith, mortgage strategist, seated in his office"
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
+      <img
+        src="/media/site/russell-smith-portrait-640.webp"
+        srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
+        sizes="(min-width: 1024px) 526px, 100vw"
+        width={1100}
+        height={900}
+        alt="Russell Smith, smiling, sitting on a gray sofa in his office"
+        fetchPriority="high"
+        className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:aspect-auto lg:h-[27rem]"
+      />
     </section>
   );
 }

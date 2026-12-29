@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { Post } from "@/lib/content";
 import { ArticleCard } from "./ArticleCard";
 
-/** A labeled topic row — one clean card grid with lots of air. */
+/** A titled row of article cards. */
 export function SectionRail({
   title,
   href,
   posts,
-  viewAllLabel = "View all",
+  viewAllLabel = "See all guides",
 }: {
   title: string;
   href?: string;
@@ -17,23 +17,15 @@ export function SectionRail({
   if (!posts.length) return null;
   return (
     <section>
-      <div className="flex items-baseline justify-between border-b-2 border-accent/15 pb-2.5">
-        <h2 className="font-serif text-2xl font-medium text-accent">
-          {href ? (
-            <Link href={href} className="hover:text-accent-2-hover">
-              {title}
-            </Link>
-          ) : (
-            title
-          )}
-        </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="h-section">{title}</h2>
         {href ? (
-          <Link href={href} className="text-sm font-medium text-accent-2 hover:underline">
-            {viewAllLabel} →
+          <Link href={href} className="link font-medium">
+            {viewAllLabel}
           </Link>
         ) : null}
       </div>
-      <div className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
           <ArticleCard key={post.slug} post={post} />
         ))}

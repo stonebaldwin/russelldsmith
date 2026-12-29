@@ -80,7 +80,7 @@ export function RefinanceCalculator() {
               value={v.monthsLeft}
               onChange={(monthsLeft) => set("monthsLeft", monthsLeft)}
               suffix="mo"
-              hint={`${formatMonths(v.monthsLeft)} left — your payment works out to ${usdCents(
+              hint={`${formatMonths(v.monthsLeft)} left. Your payment works out to ${usdCents(
                 r.currentPayment,
               )}`}
             />
@@ -122,7 +122,7 @@ export function RefinanceCalculator() {
               label="Roll the closing costs into the loan"
               checked={v.rollIn}
               onChange={(rollIn) => set("rollIn", rollIn)}
-              hint="Nothing due at closing, but you finance the costs — the break-even below still counts them."
+              hint="Nothing due at closing, but you finance the costs. The break-even below still counts them."
             />
           </Advanced>
         </>
@@ -165,16 +165,16 @@ export function RefinanceCalculator() {
             title="Interest over the same window"
             description={`Comparing a fresh ${v.newTerm}-year loan against ${formatMonths(
               v.monthsLeft,
-            )} of remaining payments isn't like for like — a longer term always looks cheaper monthly. So this measures both loans over the same ${formatMonths(
+            )} of remaining payments isn't like for like, because a longer term looks cheaper each month. This measures both loans over the same ${formatMonths(
               r.comparisonMonths,
             )}.`}
           >
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
               <StatTile
-                label="Interest — current loan"
+                label="Interest, current loan"
                 value={usd(r.currentInterestOverWindow)}
               />
-              <StatTile label="Interest — new loan" value={usd(r.newInterestOverWindow)} />
+              <StatTile label="Interest, new loan" value={usd(r.newInterestOverWindow)} />
               <StatTile
                 label="Interest saved"
                 value={usd(r.interestSavedOverWindow)}
@@ -185,7 +185,8 @@ export function RefinanceCalculator() {
 
           <DetailSection title="Side by side">
             <DataTable
-              head={["", "Current loan", "New loan"]}
+              label="Current loan and new loan side by side"
+              head={["Item", "Current loan", "New loan"]}
               rows={[
                 ["Balance", usd(v.balance), usd(r.newLoanAmount)],
                 ["Rate", `${v.currentRate}%`, `${v.newRate}%`],
@@ -205,7 +206,7 @@ export function RefinanceCalculator() {
         <>
           Estimates only, not a commitment to lend. Real closing costs, escrow set-up and the timing
           of your first new payment all shift the true break-even. Veterans should also look at the{" "}
-          <Link href="/va-loans/" className="font-medium text-accent-2 hover:underline">
+          <Link href="/va-loans/" className="link">
             VA IRRRL
           </Link>
           , which carries a 0.50% funding fee and usually skips the appraisal.

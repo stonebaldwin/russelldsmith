@@ -28,9 +28,29 @@ export interface PostFrontmatter {
   source_url?: string;
   recovered?: boolean; // rebuilt from the Wayback Machine
   draft?: boolean;
+  /** Date a person last read the whole post and checked its facts. Not an edit date. */
+  reviewed?: string;
+  /** Date the next review is due. */
+  reviewBy?: string;
+  /** Three to five full sentences, shown above the body of a reviewed post. */
+  keyTakeaways?: string[];
+  /** "Label | https://… | YYYY-MM-DD" per source; the date is when it was checked. */
+  sources?: string[];
+  /** Path of the page that replaces this one, e.g. /blog/va-appraisal-fees/. */
+  supersededBy?: string;
 }
 
-export interface Post extends PostFrontmatter {
+export interface Source {
+  label: string;
+  url: string;
+  checked?: string;
+}
+
+export interface Post extends Omit<PostFrontmatter, "sources"> {
+  keyTakeaways: string[];
+  sources: Source[];
+  /** Written before 2022 and never reviewed: the page opens with an age notice. */
+  archived: boolean;
   body: string; // MDX source (frontmatter stripped)
   readingTimeMinutes: number;
   url: string; // /blog/{slug}/
@@ -41,6 +61,9 @@ export interface Term {
   name: string;
   count: number;
 }
+
+/** Unreviewed posts dated before this carry the archive notice. */
+const ARCHIVE_BEFORE = "2022-01-01";
 
 interface Taxonomy {
   categories: Record<string, string>; // slug -> display name
@@ -58,9 +81,14 @@ function taxonomy(): Taxonomy {
   return _taxonomy;
 }
 
+/** The old site misspelled this slug. The URL stays; the label is corrected. */
+const CATEGORY_LABELS: Record<string, string> = {
+  "constuction-to-perm": "Construction to Perm",
+};
+
 /** Human label for a category slug (falls back to a prettified slug). */
 export function categoryLabel(slug: string): string {
-  return taxonomy().categories[slug] ?? prettifySlug(slug);
+  return CATEGORY_LABELS[slug] ?? taxonomy().categories[slug] ?? prettifySlug(slug);
 }
 export function tagLabel(slug: string): string {
   return taxonomy().tags[slug] ?? prettifySlug(slug);
@@ -113,11 +141,14 @@ export function getPostBySlug(slug: string): Post {
     `Post "${slug}": frontmatter slug "${fm.slug}" != filename. Slugs must never change.`,
   );
 
+  const date = normalizeDate(fm.date);
+  const reviewed = fm.reviewed ? normalizeDate(fm.reviewed) : undefined;
+
   return {
     title: fm.title!,
     slug,
     description: fm.description ?? "",
-    date: normalizeDate(fm.date!),
+    date,
     updated: fm.updated ? normalizeDate(fm.updated) : undefined,
     categories: fm.categories ?? [],
     tags: fm.tags ?? [],
@@ -127,15 +158,34 @@ export function getPostBySlug(slug: string): Post {
     source_url: fm.source_url,
     recovered: fm.recovered ?? false,
     draft: fm.draft ?? false,
+    reviewed,
+    reviewBy: fm.reviewBy ? normalizeDate(fm.reviewBy) : undefined,
+    keyTakeaways: fm.keyTakeaways ?? [],
+    sources: (fm.sources ?? []).map(parseSource).filter((s): s is Source => s !== null),
+    supersededBy: fm.supersededBy,
+    archived: !reviewed && date < ARCHIVE_BEFORE,
     body: content,
     readingTimeMinutes: readingTime(content),
     url: `/blog/${slug}/`,
   };
 }
 
-function normalizeDate(d: string): string {
-  // Accept full ISO or YYYY-MM-DD; store as YYYY-MM-DD.
-  return String(d).slice(0, 10);
+function normalizeDate(d: string | Date): string {
+  // Accept full ISO or YYYY-MM-DD; store as YYYY-MM-DD. YAML turns an unquoted
+  // date into a Date object.
+  return (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10);
+}
+
+/** "Label | https://… | YYYY-MM-DD" from the `sources` list. */
+function parseSource(raw: string): Source | null {
+  const [label, url, checked] = String(raw)
+    .split("|")
+    .map((s) => s.trim());
+  if (!label || !/^https:\/\//.test(url ?? "")) {
+    console.warn(`[content] skipped a source that is not "Label | https://… | date": ${raw}`);
+    return null;
+  }
+  return { label, url, checked: checked || undefined };
 }
 
 let _cache: Post[] | null = null;

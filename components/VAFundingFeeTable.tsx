@@ -1,83 +1,99 @@
+import { VA_FUNDING_FEE } from "@/lib/calc/rates";
+
 /**
- * Current VA funding fee tables. Rates reflect the schedule effective April 7,
- * 2023 (unchanged since). Russell should confirm against VA.gov at launch.
+ * Current VA funding fee tables, from the same schedule the VA calculator uses
+ * (lib/calc/rates.ts: effective April 7, 2023, unchanged since).
  */
 
-const purchase = [
-  { down: "Less than 5%", first: "2.15%", after: "3.30%" },
-  { down: "5% – 9.99%", first: "1.50%", after: "1.50%" },
-  { down: "10% or more", first: "1.25%", after: "1.25%" },
-];
+const SOURCE = "https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/";
+const pct = (n: number) => `${n.toFixed(2)}%`;
 
-const refinance = [
-  { type: "Cash-out refinance (first use)", fee: "2.15%" },
-  { type: "Cash-out refinance (subsequent use)", fee: "3.30%" },
-  { type: "Interest Rate Reduction Refinance (IRRRL)", fee: "0.50%" },
-];
+const DOWN_LABEL: Record<number, string> = {
+  0: "Less than 5%",
+  5: "5% to 9.99%",
+  10: "10% or more",
+};
 
-function Table({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="overflow-x-auto rounded-xl border border-line">
-      <table className="w-full text-sm">{children}</table>
-    </div>
-  );
-}
+const REFINANCE = [
+  { type: "Cash-out refinance, first use", fee: VA_FUNDING_FEE.cashOutFirstUse },
+  { type: "Cash-out refinance, after first use", fee: VA_FUNDING_FEE.cashOutSubsequentUse },
+  { type: "Interest rate reduction refinance (IRRRL)", fee: VA_FUNDING_FEE.irrrl },
+];
 
 export function VAFundingFeeTable() {
   return (
-    <div className="space-y-8">
+    <div className="max-w-3xl">
       <section>
-        <h2 className="font-serif text-xl font-semibold text-ink">Purchase &amp; construction loans</h2>
-        <p className="mt-1 text-sm text-muted">Fee as a percentage of the loan amount, by down payment.</p>
-        <div className="mt-4">
-          <Table>
+        <h2 className="h-section">Purchase and construction loans</h2>
+        <p className="mt-2 text-lg text-ink-soft">
+          The fee is a share of the loan amount. It depends on your down payment and whether you
+          have used a VA loan before.
+        </p>
+        <div className="table-scroll mt-5" role="region" aria-label="VA funding fee for purchase and construction loans" tabIndex={0}>
+          <table className="data-table">
             <thead>
-              <tr className="bg-canvas text-left">
-                <th className="px-4 py-3 font-semibold text-ink">Down payment</th>
-                <th className="px-4 py-3 font-semibold text-ink">First use</th>
-                <th className="px-4 py-3 font-semibold text-ink">After first use</th>
+              <tr>
+                <th scope="col">Down payment</th>
+                <th scope="col" className="is-num">
+                  First use
+                </th>
+                <th scope="col" className="is-num">
+                  After first use
+                </th>
               </tr>
             </thead>
             <tbody>
-              {purchase.map((r) => (
-                <tr key={r.down} className="border-t border-line">
-                  <td className="px-4 py-3 text-ink-soft">{r.down}</td>
-                  <td className="px-4 py-3 text-ink-soft">{r.first}</td>
-                  <td className="px-4 py-3 text-ink-soft">{r.after}</td>
+              {[...VA_FUNDING_FEE.purchase].reverse().map((band) => (
+                <tr key={band.minDownPct}>
+                  <th scope="row">{DOWN_LABEL[band.minDownPct]}</th>
+                  <td className="is-num">{pct(band.firstUse)}</td>
+                  <td className="is-num">{pct(band.subsequentUse)}</td>
                 </tr>
               ))}
             </tbody>
-          </Table>
+          </table>
         </div>
       </section>
 
-      <section>
-        <h2 className="font-serif text-xl font-semibold text-ink">Refinance loans</h2>
-        <div className="mt-4">
-          <Table>
+      <section className="mt-12">
+        <h2 className="h-section">Refinance loans</h2>
+        <div className="table-scroll mt-5" role="region" aria-label="VA funding fee for refinance loans" tabIndex={0}>
+          <table className="data-table">
             <thead>
-              <tr className="bg-canvas text-left">
-                <th className="px-4 py-3 font-semibold text-ink">Refinance type</th>
-                <th className="px-4 py-3 font-semibold text-ink">Funding fee</th>
+              <tr>
+                <th scope="col">Refinance type</th>
+                <th scope="col" className="is-num">
+                  Funding fee
+                </th>
               </tr>
             </thead>
             <tbody>
-              {refinance.map((r) => (
-                <tr key={r.type} className="border-t border-line">
-                  <td className="px-4 py-3 text-ink-soft">{r.type}</td>
-                  <td className="px-4 py-3 text-ink-soft">{r.fee}</td>
+              {REFINANCE.map((r) => (
+                <tr key={r.type}>
+                  <th scope="row">{r.type}</th>
+                  <td className="is-num">{pct(r.fee)}</td>
                 </tr>
               ))}
             </tbody>
-          </Table>
+          </table>
         </div>
+        <p className="mt-4 text-base text-muted">
+          Source:{" "}
+          <a href={SOURCE} target="_blank" rel="noopener noreferrer" className="link">
+            VA funding fee and closing costs
+          </a>
+          . Schedule effective April 7, 2023.
+        </p>
       </section>
 
-      <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm text-muted">
-        <strong className="text-ink-soft">Exemptions:</strong> Veterans receiving VA compensation
-        for a service-connected disability, certain surviving spouses, and some Purple Heart
-        recipients are exempt from the funding fee. Confirm your status with the VA.
-      </p>
+      <section className="mt-12">
+        <h2 className="h-section">Who doesn&rsquo;t pay it</h2>
+        <p className="mt-3 text-lg text-ink-soft">
+          Veterans receiving VA compensation for a service-connected disability, certain surviving
+          spouses, and some Purple Heart recipients are exempt from the funding fee. Confirm your
+          status with the VA.
+        </p>
+      </section>
     </div>
   );
 }

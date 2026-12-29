@@ -10,8 +10,8 @@ function shortName(title: string): string {
 
 /**
  * "Watch" section for a topic — a landing page slug or a blog category slug.
- * Renders a single player when the topic maps to one playlist, and the pill
- * picker when it maps to several (e.g. the investor page's three series).
+ * Renders a single player when the topic maps to one playlist, and the
+ * series picker when it maps to several (e.g. the investor page's three series).
  * Renders nothing when there's no playlist for the topic.
  */
 export function TopicVideos({
@@ -38,22 +38,17 @@ export function TopicVideos({
 
   return (
     <section className={cn(className)}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b-2 border-accent/15 pb-2.5">
-        <h2 className="font-serif text-2xl font-medium text-accent">{title}</h2>
-        <a
-          href={channel.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm font-medium text-accent-2 hover:underline"
-        >
-          Subscribe on YouTube →
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="h-section">{title}</h2>
+        <a href={channel.url} target="_blank" rel="noopener noreferrer" className="link font-medium">
+          Subscribe on YouTube
         </a>
       </div>
-      <p className="mt-3 max-w-2xl text-muted">
+      <p className="mt-3 max-w-2xl text-lg text-ink-soft">
         {dek ??
           (playlists.length > 1
-            ? `${videoCount} videos across ${playlists.length} of Russell's series — pick one and start watching.`
-            : `${videoCount} short videos — pick one and start watching.`)}
+            ? `${videoCount} videos across ${playlists.length} of Russell’s series. Pick one and start watching.`
+            : `${videoCount} short videos. Pick one and start watching.`)}
       </p>
       <div className="mt-6">
         {playlists.length > 1 ? (

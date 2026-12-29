@@ -1,43 +1,42 @@
 import { cn } from "@/lib/cn";
 import { RATING } from "@/lib/reviews";
 
+const STAR = "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z";
+
+/**
+ * Five stars drawn once as a graphic, with the filled layer cropped to the
+ * rating. No star characters, so text readers never see ten of them.
+ */
 export function Stars({ value, className }: { value: number; className?: string }) {
-  const pct = Math.max(0, Math.min(100, (value / 5) * 100));
+  const five = [0, 1, 2, 3, 4].map((i) => (
+    <path key={i} transform={`translate(${i * 20} 0)`} d={STAR} />
+  ));
+  const filled = Math.max(0, Math.min(5, value)) * 20;
   return (
-    <span className={cn("relative inline-block leading-none", className)} aria-hidden="true">
-      <span className="text-line-strong">★★★★★</span>
-      <span className="absolute inset-0 overflow-hidden text-[#f5a623]" style={{ width: `${pct}%` }}>
-        ★★★★★
-      </span>
-    </span>
+    <svg
+      viewBox="0 0 100 20"
+      width="100"
+      height="20"
+      aria-hidden="true"
+      className={cn("inline-block shrink-0", className)}
+    >
+      <g className="fill-line">{five}</g>
+      <svg width={filled} height="20">
+        <g className="fill-star">{five}</g>
+      </svg>
+    </svg>
   );
 }
 
-/** Star rating + count, linking to Russell's Experience.com reviews. */
-export function RatingBadge({
-  className,
-  tone = "dark",
-}: {
-  className?: string;
-  tone?: "dark" | "light";
-}) {
+/** Star rating and review count, linking to Russell's Experience.com reviews. */
+export function RatingBadge({ className }: { className?: string }) {
   return (
-    <a
-      href={RATING.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Rated ${RATING.value} out of 5 from ${RATING.count} reviews on ${RATING.source}`}
-      className={cn(
-        "inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm transition-opacity hover:opacity-90",
-        tone === "light" ? "text-white" : "text-ink hover:text-accent",
-        className,
-      )}
-    >
-      <Stars value={RATING.value} className="text-base" />
-      <span>
-        <strong className="font-semibold">{RATING.value}</strong>/5 ·{" "}
-        {RATING.count.toLocaleString()} reviews on {RATING.source}
-      </span>
-    </a>
+    <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-ink-soft", className)}>
+      <Stars value={RATING.value} />
+      <a href={RATING.url} target="_blank" rel="noopener noreferrer" className="link">
+        {RATING.value} out of {RATING.max} from {RATING.count.toLocaleString("en-US")} reviews on{" "}
+        {RATING.source}
+      </a>
+    </p>
   );
 }
