@@ -8,7 +8,7 @@ import { SectionHead } from "./SectionHead";
  */
 export function ProgramFigures() {
   return (
-    <section aria-labelledby="figures-h">
+    <section>
       <SectionHead
         id="figures-h"
         title={`${FIGURES_YEAR} loan limits and fees`}
