@@ -11,14 +11,14 @@ sources:
   - "Fannie Mae single-closing construction loans, B5-3.1-02 | https://selling-guide.fanniemae.com/sel/b5-3.1-02/conversion-construction-permanent-financing-single-closing-transactions | 2026-12-29"
   - "Fannie Mae two-closing construction loans, B5-3.1-03 | https://selling-guide.fanniemae.com/sel/b5-3.1-03/conversion-construction-permanent-financing-two-closing-transactions | 2026-12-29"
   - "FHA Single Family Housing Policy Handbook 4000.1 | https://www.hud.gov/hud-partners/single-family-handbook-4000-1 | 2026-12-29"
-  - "USDA combination construction and permanent loans, 7 CFR 3555.105 | https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XXXV/part-3555 | 2026-12-29"
+  - "USDA combination construction and permanent loans, 7 CFR 3555.105 | https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XXXV/part-3555/subpart-C/section-3555.105 | 2026-12-29"
   - "VA purchase loan | https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/ | 2026-12-29"
   - "VA funding fee and closing costs | https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/ | 2026-12-29"
 ---
 
 ## What a construction-to-permanent loan is
 
-A construction loan pays for building a house. It is short, and the lender hands the money out in stages as the house goes up. When the house is finished, that loan has to be paid off or turned into a regular mortgage.
+A construction loan pays for building a house. It is a short-term loan, and the lender pays the money out in stages as the house goes up. When the house is finished, that loan has to be paid off or turned into a regular mortgage.
 
 A construction-to-permanent loan is set up to do that. The regular mortgage is the “permanent” part.
 

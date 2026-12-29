@@ -2,7 +2,7 @@
 checked: "2026-12-29"
 facts:
   - "Youngest age | 62 | For the borrower"
-  - "Most home value counted | $1,283,100 | For 2027, in every county"
+  - "Most home value counted | $1,283,100 | From Jan. 1, 2027, in every county"
   - "Upfront mortgage insurance | 2% | Of the home value counted"
   - "Yearly mortgage insurance | 0.50% | Of what you owe"
 guides: [reverse-mortgage-purchase, common-misconceptions-about-reverse-mortgages, property-types-reverse-mortgage]
@@ -39,7 +39,7 @@ This page is about the Home Equity Conversion Mortgage, or HECM. It is the most 
 
 Three things set the amount: the age of the youngest borrower or eligible spouse, the interest rate, and the value of the house. Older borrowers and lower rates mean more money.
 
-HUD counts the home’s value only up to a limit. For 2027 that is $1,283,100 everywhere. On a house worth $400,000, all of it counts. On a house worth $1,500,000, the math uses $1,283,100.
+HUD counts the home’s value only up to a limit. For FHA case numbers assigned on or after January 1, 2027, that limit is $1,283,100 everywhere (up from $1,249,125 in 2026). On a house worth $400,000, all of it counts. On a house worth $1,500,000, the math uses $1,283,100.
 
 You can’t borrow the full value. If you are married and your spouse is younger than you, their age can lower the amount.
 
@@ -61,7 +61,7 @@ You pay interest only on what you have taken out. Money left in a line of credit
 
 | Cost | How much |
 |---|---|
-| Origination fee to the lender | $6,000 at most |
+| Origination fee to the lender | 2% of the first $200,000 plus 1% above that ($2,500 minimum, $6,000 cap) |
 | Upfront mortgage insurance | 2% of the home value counted |
 | Yearly mortgage insurance | 0.50% of the balance |
 | Appraisal, title, recording and other closing costs | Varies |
@@ -100,7 +100,7 @@ You can use a HECM to buy your next house and never have a mortgage payment on i
 
 The counselor works for an agency HUD has approved, not for the lender. You go over the costs, the rules and other choices. Call (800) 569-4287 to find one.
 
-After closing, most borrowers have three business days to cancel for any reason. You have to do it in writing. Send it by certified mail and keep the receipt.
+When you take out a reverse mortgage on a home you already own, you have three business days after closing to cancel for any reason. (That right to cancel does not apply when you use a HECM to buy a house.) You have to do it in writing. Send it by certified mail and keep the receipt.
 
 VA doesn’t offer a reverse mortgage. An ad that says it does is misleading you. Be careful too with any contractor who tells you to take one out to pay for repairs.
 

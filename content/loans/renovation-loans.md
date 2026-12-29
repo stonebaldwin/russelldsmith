@@ -2,7 +2,7 @@
 checked: "2026-12-29"
 facts:
   - "FHA Limited 203(k) | $75,000 | Most you can spend on repairs"
-  - "FHA Standard 203(k) | $5,000 | Least you can spend on repairs"
+  - "FHA Standard 203(k) | $5,000 | Minimum repair budget"
   - "Fannie Mae HomeStyle | 75% | Repairs as a share of the finished value"
   - "Time to finish | 9 to 15 months | Depends on the loan"
 guides: [renovation-loans-nc-sc, fha-guidelines, private-well-fha-requirements, manufactured-home-foundation, fha-flipping-rules, gift-funds-fha]
@@ -29,18 +29,18 @@ The repair money doesn’t go to you. It sits in an escrow account, and the lend
 
 | | FHA Limited 203(k) | FHA Standard 203(k) | Fannie Mae HomeStyle | Freddie Mac CHOICERenovation |
 |---|---|---|---|---|
-| Repair budget | Up to $75,000 | $5,000 or more | Up to 75% of the finished value | Set by the loan’s maximum |
+| Repair budget | Up to $75,000 | $5,000 or more | Up to 75% of the finished value | Up to 75% of the finished value |
 | Structural work | No | Yes | Yes | Yes |
-| Consultant | Optional | Required | Not required by Fannie Mae | Not listed as required |
+| Consultant | Optional | Required | Not required | Not required |
 | Deadline | 9 months | 12 months | 15 months | 450 days |
 | Second home or rental | No | No | Yes, one unit | Yes, one unit |
 | Smallest down payment, one-unit home you live in | 3.5% | 3.5% | 3% | 3% |
 
-The 3.5% on the FHA loans needs a credit score of 580 or higher. The 3% on the two conventional loans comes with conditions, such as an income limit. FHA’s [mortgage insurance](/fha-loans/#mortgage-insurance) applies to both 203(k) loans, and so do its loan limits.
+The 3.5% on the FHA loans needs a credit score of 580 or higher. The 3% on the two conventional loans applies to qualifying first-time buyers or income-limited programs like HomeReady and Home Possible; otherwise expect at least 5% down. For manufactured homes, both conventional programs cap repairs at 50% of the finished value (and CHOICERenovation also caps them at $50,000). FHA’s [mortgage insurance](/fha-loans/#mortgage-insurance) applies to both 203(k) loans, and so do its loan limits.
 
 ## What the money can pay for
 
-A Limited 203(k) is for smaller jobs like a kitchen, paint or carpet. A job is too big for it if the work would take more than nine months or needs an architect’s plans.
+A Limited 203(k) is for smaller jobs like a kitchen, paint or carpet. A job is too big for it if the work would take more than nine months, needs an architect’s plans, or keeps you out of the house for more than 30 days.
 
 A Standard 203(k) can pay for additions, foundation repairs, a new roof, or turning one house into as many as four units. It can even rebuild a house that has been torn down, as long as the old foundation stays.
 
@@ -61,9 +61,9 @@ Fannie Mae and Freddie Mac let some of the money go out at closing. HomeStyle al
 
 ## Money set aside for surprises
 
-Old houses hide problems, so many of these loans include a contingency reserve. On a Standard 203(k) it is required when the house is 30 years old or older. It has to be at least 10% of the repair cost and no more than 20%. If the utilities aren’t working, the least is 15%.
+Old houses hide problems, so many of these loans include a contingency reserve. On a Standard 203(k) it is required when the house is 30 years old or older. It has to be at least 10% of the repair cost and no more than 20%. If the utilities aren’t working, the minimum is 15%. Freddie Mac CHOICERenovation requires that same 10% to 20% reserve on most loans, and HomeStyle requires 10% on two- to four-unit homes.
 
-If you can’t live in the house during the work, the loan may be able to cover your payments for a while. A Standard 203(k) allows up to 12 months. HomeStyle allows up to six.
+If you can’t live in the house during the work, the loan may be able to cover your payments for a while. A Standard 203(k) allows up to 12 months; HomeStyle and CHOICERenovation allow up to six.
 
 ## Doing the work yourself
 

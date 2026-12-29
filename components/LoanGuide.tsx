@@ -20,7 +20,7 @@ export function LoanGuide({ guide }: { guide: Guide }) {
           <div
             key={f.label}
             className={cn(
-              "flex flex-col border-line py-5 pr-3 lg:py-6",
+              "flex flex-col border-line py-5 pr-3 max-lg:even:pr-0 lg:py-6 lg:last:pr-0",
               i % 2 ? "-ml-6 border-l pl-6" : i ? "lg:-ml-6 lg:border-l lg:pl-6" : null,
               i > 1 && "max-lg:border-t",
             )}

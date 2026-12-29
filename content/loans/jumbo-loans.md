@@ -24,6 +24,8 @@ The limit is on the loan, and the price of the house can be higher. In North Car
 
 ## 2027 limits
 
+These apply to conforming loans Fannie Mae and Freddie Mac acquire starting January 1, 2027 (up from $832,750 standard and $1,249,125 in Northern Virginia for 2026).
+
 | Units | North Carolina, South Carolina and most of Virginia | Northern Virginia |
 |---|---|---|
 | 1 | $855,400 | $1,283,100 |

@@ -16,7 +16,11 @@ export function AdUnit({ client, slot }: { client: string; slot: string }) {
     // Each unit is asked for once; a second request for the same one is an error.
     if (asked.current) return;
     asked.current = true;
-    (window.adsbygoogle ??= []).push({});
+    try {
+      (window.adsbygoogle ??= []).push({});
+    } catch {
+      // Blocked or unavailable ad script must not break the article page.
+    }
   }, []);
 
   return (

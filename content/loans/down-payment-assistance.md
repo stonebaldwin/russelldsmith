@@ -1,13 +1,13 @@
 ---
 checked: "2026-12-29"
 facts:
-  - "North Carolina | Up to $15,000 | First-time buyers and veterans"
+  - "North Carolina | $15,000 | First-time buyers and veterans"
   - "South Carolina | Up to 4% | Of the loan, in all 46 counties"
   - "Virginia | $0 down | With the Plus Second Mortgage"
   - "Credit score | 640 | Usual minimum in NC and SC"
 guides: [down-payment-gift, low-down-payment-options, gift-funds-fha, down-payment-assistance-sc, no-down-payment-mortgage, mortgage-credit-score]
 sources:
-  - "NC Home Advantage Mortgage | https://www.nchfa.com/home-buyers/buy-home/nc-home-advantage-mortgage | 2026-12-29"
+  - "NC Home Advantage Mortgage | https://www.nchfa.com/home-buyers/home-buyer-mortgage-products/nc-home-advantage-mortgage | 2026-12-29"
   - "NC 1st Home Advantage Down Payment | https://www.nchfa.com/home-buyers/home-buyer-mortgage-products/nc-1st-home-advantage-down-payment | 2026-12-29"
   - "NCHFA income and price limits | https://www.nchfa.com/home-buyers/income-limits | 2026-12-29"
   - "NCHFA community home buying programs | https://www.nchfa.com/home-buyers/community-home-buying-programs | 2026-12-29"
@@ -16,6 +16,8 @@ sources:
   - "SC Housing County First Initiative | https://schousing.sc.gov/homebuyers/programs-homebuyers/county-first-initiative | 2026-12-29"
   - "SC Housing Made It Home | https://schousing.sc.gov/homebuyers/made-it-home | 2026-12-29"
   - "Virginia Housing home loans | https://www.virginiahousing.com/homebuyers/home-loans | 2026-12-29"
+  - "Virginia Housing Closing Cost Assistance Grant | https://www.virginiahousing.com/homebuyers/closing-cost-assistance-grant | 2026-12-29"
+  - "Virginia Housing Plus Second Mortgage | https://www.virginiahousing.com/homebuyers/plus-second-mortgage | 2026-12-29"
   - "Virginia Housing homebuyer education | https://www.virginiahousing.com/homebuyers/homebuyer-education | 2026-12-29"
   - "Fannie Mae HomeReady, B5-6-01 | https://selling-guide.fanniemae.com/sel/b5-6-01/homeready-mortgage-loan-and-borrower-eligibility | 2026-12-29"
   - "Freddie Mac Home Possible | https://sf.freddiemac.com/working-with-us/origination-underwriting/mortgage-products/home-possible | 2026-12-29"
@@ -71,7 +73,7 @@ SC Housing doesn’t post the amount for the Homebuyer Program, so ask a lender 
 
 County First covers 31 counties, including Horry, Georgetown, Florence, Marion and Dillon. It uses the same income and price limits as the Homebuyer Program and works with FHA, VA and USDA loans.
 
-SC Housing says a third program, Made It Home, is coming back for 2027. It offers up to $25,000 toward the down payment and closing costs on new homes from builders who take part. Check its page for the start date.
+SC Housing says a third program, Made It Home, is coming back for 2027 (no start date is posted yet). It offers up to $25,000 as a 0% second mortgage, forgiven after 10 years, toward the down payment and closing costs on new homes from participating builders. The relaunch is capped at 120 homes statewide, priced up to $175,000 for two bedrooms or $200,000 for three. Check its page for the start date.
 
 ## Virginia
 
@@ -79,7 +81,7 @@ Virginia Housing runs these.
 
 | | Down Payment Assistance Grant | Closing Cost Assistance Grant | Plus Second Mortgage |
 |---|---|---|---|
-| Pays for | Part of the down payment | Closing costs on VA and USDA loans | All of the down payment, and some closing costs |
+| Pays for | Part of the down payment | Up to 2% of the price for closing costs, VA funding fee or USDA fee | All of the down payment, and some closing costs with a 680+ score |
 | Cash you still need for the down payment | 1% of the price | None required by the loan | None |
 | First-time buyers only | Yes | Yes | No |
 | Paying it back | Never | Never | Monthly, over 30 years at a fixed rate |
@@ -94,7 +96,7 @@ You may not need a program at all.
 |---|---|---|
 | [VA](/va-loans/) | $0 | You or your spouse needs qualifying military service |
 | [USDA](/usda-loans/) | $0 | Income limit, and the house has to be in a rural area |
-| Fannie Mae HomeReady | 3% | Income limit |
+| Fannie Mae HomeReady | 3% | Income no higher than 80% of the area median |
 | Freddie Mac Home Possible | 3% | Income no higher than 80% of the area median |
 | [FHA](/fha-loans/) | 3.5% | Mortgage insurance every month |
 

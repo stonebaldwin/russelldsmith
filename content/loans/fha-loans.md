@@ -4,7 +4,7 @@ facts:
   - "Down payment | 3.5% | With a credit score of 580 or higher"
   - "Lowest credit score | 500 | With 10% down. Lenders can ask for more"
   - "Upfront insurance | 1.75% | Share of the loan, and you can finance it"
-  - "2027 loan limit | $556,010 | One unit, standard-cost counties"
+  - "2027 loan limit | $556,010 | From Jan. 1, 2027, one unit, standard-cost counties"
 guides: [fha-minimum-credit-score, gift-funds-fha, fha-student-loan-guidelines, when-does-pmi-stop-on-fha-usda-and-conventional-mortgage-loans, fha-flipping-rules, buying-a-multifamily-home]
 sources:
   - "HUD announces 2027 FHA loan limits | https://www.hud.gov/news/hud-no-26-103 | 2026-12-29"
@@ -17,7 +17,7 @@ sources:
 
 ## What an FHA loan is
 
-A private lender makes the loan and the Federal Housing Administration insures it. If you stop paying, the insurance covers the lender’s loss. FHA’s standards are generally more flexible than the ones for conventional loans.
+A private lender makes the loan and the Federal Housing Administration insures it. If you stop paying, the insurance covers the lender’s loss. FHA’s credit and down payment rules are more flexible than most conventional loans.
 
 You pay for that insurance. Part of it is charged at closing and the rest is in your monthly payment.
 
@@ -35,7 +35,7 @@ FHA sets the smallest down payment by your credit score.
 
 Those are FHA’s numbers. A lender can set a higher score, so ask which one it uses before you count on 580.
 
-People with no score, or not enough credit to make one, can still get the 3.5% down payment. A person has to underwrite the file by hand.
+People with no score, or not enough credit to make one, can still get the 3.5% down payment. An underwriter reviews the file by hand.
 
 The down payment can be a gift. FHA accepts one from a family member, your employer or labor union, a close friend with a documented interest in you, a charity, or a government homebuyer program. The giver can’t expect the money back. [Down payment assistance](/down-payment-assistance/) covers the state programs.
 
@@ -57,7 +57,7 @@ Conventional mortgage insurance can come off as you pay the loan down. FHA’s u
 
 ## 2027 loan limits
 
-FHA sets a limit for each county every year. These apply to loans with FHA case numbers assigned on or after January 1, 2027.
+FHA sets a limit for each county every year. These apply to loans with FHA case numbers assigned on or after January 1, 2027 (up from the 2026 floor of $541,287 for one unit).
 
 | Units | Standard-cost counties | Highest-cost counties |
 |---|---|---|
@@ -70,15 +70,15 @@ Some counties fall between the two. [HUD’s lookup page](https://entp.hud.gov/i
 
 ## Income and debts
 
-Most files go through FHA’s automated system first. When a person underwrites the loan instead, the standard limits are 31% of your income for the house payment and 43% for all your monthly debts. With a score of 580 or more and other strengths in the file, such as savings, those can stretch to 40% and 50%.
+Most files go through FHA’s automated system first. When an underwriter reviews the loan by hand instead, the standard limits are 31% of your income for the house payment and 43% for all your monthly debts. With a score of 580 or more and other strengths in the file, such as savings, those can stretch to 40% and 50%.
 
-Student loans always count. The lender uses the payment on your credit report. If that payment is zero, it uses 0.5% of the balance, so a $40,000 balance adds $200 a month to your debts. The [affordability calculator](/mortgage-calculators/home-affordability/) lets you test that.
+Student loans always count. The lender uses the monthly payment on your credit report, or a documented payment from your servicer if it is above zero. If that payment is zero, it uses 0.5% of the balance, so a $40,000 balance adds $200 a month to your debts. The [affordability calculator](/mortgage-calculators/home-affordability/) lets you test that.
 
 ## After a bankruptcy or foreclosure
 
-An automated approval needs two years since a bankruptcy was discharged. After a foreclosure, a short sale or a deed in lieu, it needs three years.
+After a Chapter 7 bankruptcy, automated approval needs two years from the discharge date. With a Chapter 13 repayment plan, you may qualify after 12 months of on-time payments with the bankruptcy court’s written approval, though an underwriter reviews the file by hand. After a foreclosure, a short sale or a deed in lieu, the standard wait is three years.
 
-If less time has passed, the loan has to be underwritten by hand, under stricter rules.
+If less time has passed, an underwriter has to review the loan by hand under stricter rules.
 
 ## The house
 

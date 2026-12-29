@@ -21,7 +21,7 @@ sources:
 
 ## What counts as an investment property
 
-It is a house you own and don’t live in. Lenders sort homes into three groups: the one you live in, a second home, and an investment property. The third group needs the biggest down payment. Freddie Mac also adds fees to those loans, and lenders usually pass them on as a higher rate.
+An investment property is a home you own to rent out or resell, not to live in. Lenders sort homes into three groups: the one you live in, a second home, and an investment property. The third group needs the biggest down payment. Freddie Mac also adds fees to those loans, and lenders usually pass them on as a higher rate.
 
 Tell the lender what you plan to do with the house. Saying you will live there to get a better loan, when you won’t, is mortgage fraud.
 
@@ -35,7 +35,7 @@ These are Freddie Mac’s smallest down payments and equity amounts for a conven
 | Two- to four-unit rental | 25% | 30% |
 | Two- to four-unit home, and you live in one unit | 5% | 25% |
 
-On a $250,000 rental house, 15% is $37,500. A lender can ask for more than this.
+On a $250,000 rental house, 15% is $37,500. The 5% down payment on a two- to four-unit home applies to standard conforming loans; high-balance or manually underwritten loans require 15% down on two units and 20% on three or four. A lender can also ask for more than this.
 
 The down payment has to be your own money. Gifts aren’t allowed on an investment property.
 
@@ -74,7 +74,7 @@ For a property you are buying, an appraiser estimates the market rent. If you ha
 
 This is the cheapest way to start. Buy a building with two to four units, live in one and rent the others. Because it is your home, you can use loans that aren’t open to investors.
 
-- **[FHA](/fha-loans/):** 3.5% down with a credit score of 580 or higher. For three or four units, 75% of the rent from all of them has to cover the payment.
+- **[FHA](/fha-loans/):** 3.5% down with a credit score of 580 or higher. For three or four units, up to 75% of the rent from all of them (after an allowance for vacancy and upkeep) has to cover the payment.
 - **[VA](/va-loans/):** nothing down, for people who qualify. The building can have up to four units.
 - **Conventional:** 5% down.
 

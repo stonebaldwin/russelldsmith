@@ -16,7 +16,7 @@ sources:
 
 ## What a USDA loan is
 
-It is a mortgage from a private lender with a guarantee from USDA Rural Development. The guarantee is what makes a loan with no down payment possible. The house has to be in an area USDA counts as rural, and your household income has to be under a limit.
+A private lender makes the loan, and USDA Rural Development guarantees it. The guarantee is what makes a loan with no down payment possible. The house has to be in an area USDA counts as rural, and your household income has to be under a limit.
 
 You have to live in the house. You don’t have to be a first-time buyer. The rate is fixed, and the term is 30 years.
 
@@ -49,7 +49,7 @@ The lender also looks at income a second way. To decide whether you can afford t
 
 ## What it costs
 
-USDA charges two fees. They are lower than FHA’s mortgage insurance.
+USDA charges two fees. For fiscal year 2027 (through September 30, 2027), they are lower than FHA’s mortgage insurance.
 
 | Fee | Share | On a $250,000 loan |
 |---|---|---|

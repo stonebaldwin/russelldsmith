@@ -34,7 +34,7 @@ The time you need depends on when and how you served. These are the most common 
 |---|---|
 | On active duty now | 90 days in a row |
 | Veteran, served since August 2, 1990 | 24 months in a row, or the full period you were called up for if that was at least 90 days |
-| National Guard | 90 days of active duty that wasn’t for training, or 6 creditable years |
+| National Guard | 90 days of non-training Title 10 active duty, 90 days of Title 32 active duty (at least 30 consecutive), or 6 creditable years |
 | Reserve | 90 days of active duty that wasn’t for training, or 6 creditable years |
 
 Earlier service has its own dates. So do some early discharges, including one for a service-connected disability. Some surviving spouses qualify too. [VA’s eligibility page](https://www.va.gov/housing-assistance/home-loans/eligibility/) lists every case.
@@ -47,13 +47,13 @@ VA charges most borrowers a one-time fee. It is a share of the loan amount, and 
 
 | Down payment | First VA loan | After the first |
 |---|---|---|
-| Less than 5% | 2.15% | 3.3% |
-| 5% to 9.99% | 1.5% | 1.5% |
+| Less than 5% | 2.15% | 3.30% |
+| 5% to 9.99% | 1.50% | 1.50% |
 | 10% or more | 1.25% | 1.25% |
 
 On a $300,000 loan with nothing down, the first-time fee is $6,450. You can pay it at closing or add it to the loan. The [VA loan calculator](/mortgage-calculators/va-loan/) works it out for your price, and the [funding fee tables](/va-funding-fee-tables/) cover refinances.
 
-You don’t pay the fee if any of these is true:
+You don’t pay the fee if any of these apply:
 
 - You get VA compensation for a service-connected disability.
 - You could get that compensation but take retirement or active-duty pay instead.
@@ -69,7 +69,7 @@ With full entitlement, VA sets no limit. The loan still can’t be more than the
 
 A Certificate of Eligibility that shows $36,000 of basic entitlement means you have all of it. The $36,000 is not a cap on your loan. It is part of what VA would pay the lender.
 
-If some of your entitlement is tied up in another VA loan, the county limit comes into play. VA takes 25% of that limit and subtracts what you have already used. What is left is the most it will guarantee on the new loan. The 2027 limit is $855,400 in every county in North Carolina and South Carolina and in most of Virginia. Parts of Northern Virginia are higher, up to $1,283,100. [Jumbo loans](/jumbo-loans/) lists them.
+If part of your entitlement is already in use, the county limit comes into play. VA takes 25% of that limit and subtracts what you have already used. What is left is the most it will guarantee on the new loan. Starting January 1, 2027, the county limit is $855,400 in every county in North Carolina and South Carolina and in most of Virginia (up from $832,750 in 2026). Parts of Northern Virginia go up to $1,283,100. [Jumbo loans](/jumbo-loans/) lists them.
 
 ## Credit, income and debts
 
@@ -101,6 +101,6 @@ VA requires an appraisal, and fees differ by state and county. See [what a VA ap
 
 ## Refinancing with a VA loan
 
-An interest rate reduction refinance, or IRRRL, replaces a VA loan you already have. You certify that you live in the house now or used to. The funding fee is 0.5%.
+An interest rate reduction refinance, or IRRRL, replaces a VA loan you already have. You certify that you live in the house now or used to. The funding fee is 0.50%, unless you are exempt.
 
-A cash-out refinance can replace any mortgage, even one that isn’t a VA loan. You have to live in the house, and the fee is the same as buying with nothing down. The [refinance calculator](/mortgage-calculators/refinance/) shows how long the new loan takes to pay for itself.
+A cash-out refinance can replace any mortgage, even one that isn’t a VA loan. You have to live in the house, and the fee is 2.15% the first time or 3.30% after that (regardless of equity), unless you are exempt. The [refinance calculator](/mortgage-calculators/refinance/) shows how long the new loan takes to pay for itself.
