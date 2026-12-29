@@ -27,24 +27,24 @@ export const metadata: Metadata = {
 const TASKS = [
   {
     title: "Buying a first home",
-    note: "What to save, what to fix, what order to do it in",
+    note: "How much cash you need and what lenders look at",
     href: "/blog/category/1st-time-buyers/",
   },
-  { title: "Using a VA loan", note: "Entitlement, funding fee, appraisal issues", href: "/va-loans/" },
+  { title: "Using a VA loan", note: "Who can get one, and what the funding fee costs", href: "/va-loans/" },
   {
     title: "Buying in the country",
-    note: "USDA eligibility, acreage, manufactured homes",
+    note: "USDA loans, and how to tell if an address qualifies",
     href: "/usda-loans/",
   },
-  { title: "Building on your own land", note: "Construction loans, lots and draws", href: "/construction-perm/" },
+  { title: "Building on your own land", note: "Loans for the lot and for building the house", href: "/construction-perm/" },
   {
     title: "Refinancing or taking cash out",
-    note: "When it pays for itself and when it doesn’t",
+    note: "How long it takes to earn back the closing costs",
     href: calculatorPath("refinance"),
   },
   {
     title: "Helping a client",
-    note: "For Realtors, builders and CPAs",
+    note: "Guides for Realtors and builders",
     href: "/blog/category/real-estate-professionals/",
   },
 ];
@@ -88,16 +88,15 @@ export default function Home() {
 
         <IndexGrid
           id="tasks-h"
-          title="What are you working on?"
-          sub="Start with the page written for it"
+          title="Where to start"
           items={TASKS}
         />
 
         <section aria-labelledby="calculators-h">
           <SectionHead
             id="calculators-h"
-            title="Which number do you need?"
-            sub="Seven calculators, nothing to sign up for"
+            title="Calculators"
+            sub="Free, and no sign-up"
             action={allCalculators}
           />
           <div className="cols mt-6 gap-y-8!">
@@ -119,7 +118,7 @@ export default function Home() {
           <SectionHead
             id="ask-h"
             title="Ask Russell"
-            sub={`A free hour on Microsoft Teams, live every ${weekdayName()}`}
+            sub={`Free every ${weekdayName()} on Microsoft Teams`}
           />
           <div className="cols gap-y-12! pt-8 pb-12 lg:pt-10 lg:pb-20">
             <div className="flex flex-col lg:col-span-2 lg:pr-12">
@@ -129,8 +128,8 @@ export default function Home() {
               </p>
               <div className="mt-8 lg:mt-auto lg:pt-12">
                 <p className="max-w-[28rem] text-ink-dim">
-                  For Realtors, bankers, investors and CPAs. Bring the scenario that is holding up a
-                  deal and work it through on the call.
+                  It&rsquo;s for Realtors, bankers, investors and CPAs. Bring a loan you&rsquo;re
+                  stuck on and Russell will go through it with you.
                 </p>
                 <Link href="/ask-russell/" className="btn btn-large btn-primary mt-6">
                   See how to join
@@ -139,7 +138,7 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:col-span-2">
-              <h3 className="text-ink-dim">Questions like these</h3>
+              <h3 className="text-ink-dim">Example questions</h3>
               {/* On desktop the ticks hang in the gutter, so the questions keep to the column. */}
               <ul className="ticks mt-4 space-y-5">
                 {EXAMPLE_QUESTIONS.slice(0, 4).map((q) => (
@@ -154,9 +153,9 @@ export default function Home() {
             </div>
           </div>
           <div className="cols items-center gap-y-4! border-t border-line py-8 lg:py-10">
-            <h3 className="h-item">Buying for yourself?</h3>
+            <h3 className="h-item">Buying a home yourself</h3>
             <p className="max-w-[30rem] text-ink-dim lg:col-span-2">
-              Call, or write down the property and the plan and send it to Russell.
+              Call or text Russell about the property and the loan.
             </p>
             <Link href="/contact/" className="btn btn-key w-fit lg:justify-self-end">
               Contact Russell
@@ -169,8 +168,8 @@ export default function Home() {
       <section aria-labelledby="guides-h" className="wrap py-16 lg:py-28">
         <SectionHead
           id="guides-h"
-          title="Guides to start with"
-          sub="Fees, credit, eligibility and construction"
+          title="Guides"
+          sub="A few to start with"
           action={
             <Link href="/blog/" className="btn btn-key">
               All {archiveCount} guides
@@ -241,12 +240,12 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local photo */}
           <img
             src="/media/site/russell-smith-office-bw-720.webp"
-            srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1024w"
+            srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1080w"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1024}
-            height={1024}
+            width={1080}
+            height={1080}
             loading="lazy"
-            alt="Russell Smith leaning forward on a sofa, chin on his hand"
+            alt="Russell Smith in his office"
             className="absolute inset-0 size-full object-cover object-[50%_30%]"
           />
         </div>
@@ -264,8 +263,7 @@ export default function Home() {
           <p className="h-section mt-8">
             Russell lives in Whiteville, North Carolina.{" "}
             <span className="dim">
-              Known for the loans that don&rsquo;t fit a standard box: unusual properties, large
-              acreage and farmland.
+              He&rsquo;s known for financing farmland, large acreage and unusual properties.
             </span>
           </p>
           <figure className="mt-12 border-t border-line pt-6 lg:mt-auto">

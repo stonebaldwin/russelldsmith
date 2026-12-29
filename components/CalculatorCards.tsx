@@ -72,7 +72,7 @@ export function CalculatorLinks({ slugs }: { slugs: string[] }) {
   if (!list.length) return null;
   return (
     <section>
-      <SectionHead title="Run the numbers" action={allCalculators} />
+      <SectionHead title="Calculators" action={allCalculators} />
       <CalculatorRows list={list} />
     </section>
   );

@@ -81,14 +81,54 @@ function taxonomy(): Taxonomy {
   return _taxonomy;
 }
 
-/** The old site misspelled this slug. The URL stays; the label is corrected. */
-const CATEGORY_LABELS: Record<string, string> = {
-  "constuction-to-perm": "Construction to Perm",
+/**
+ * What each category is called on the page, and its page title. The slugs come
+ * from the old site and stay as they are, misspelling included.
+ */
+const CATEGORIES: Record<string, { label: string; title: string }> = {
+  "1st-time-buyers": { label: "First-time buyers", title: "First-Time Home Buyer Guides" },
+  condos: { label: "Condos", title: "Condo Loan Guides" },
+  "constuction-to-perm": { label: "Construction loans", title: "Construction Loan Guides" },
+  data: { label: "Market data", title: "Housing Market Data" },
+  fha: { label: "FHA loans", title: "FHA Loan Guides" },
+  "frequently-asked-questions": { label: "Common questions", title: "Common Mortgage Questions" },
+  "general-info": { label: "General information", title: "General Mortgage Information" },
+  "guest-blog-contribution": { label: "Guest posts", title: "Guest Posts" },
+  interesting: { label: "Other reading", title: "Other Mortgage Reading" },
+  jumbo: { label: "Jumbo loans", title: "Jumbo Loan Guides" },
+  "local-resources-best-places-to-live-in-nc-and-sc-including-subdivisions-schools-things-to-do": {
+    label: "Places to live in NC and SC",
+    title: "Places to Live in NC and SC",
+  },
+  "market-updates": { label: "Market updates", title: "Mortgage Market Updates" },
+  pmi: { label: "PMI", title: "PMI Guides" },
+  products: { label: "Loan types", title: "Loan Type Guides" },
+  "real-estate-professionals": {
+    label: "For real estate agents",
+    title: "Mortgage Guides for Real Estate Agents",
+  },
+  "recent-changes": { label: "Rule changes", title: "Mortgage Rule Changes" },
+  regulation: { label: "Regulations", title: "Mortgage Regulations" },
+  rehabrenovation: { label: "Renovation loans", title: "Renovation Loan Guides" },
+  "reverse-mortgages-retirement-living": {
+    label: "Reverse mortgages",
+    title: "Reverse Mortgage Guides",
+  },
+  "success-stories": { label: "Success stories", title: "Mortgage Success Stories" },
+  "team-news": { label: "News", title: "News" },
+  tips: { label: "Tips", title: "Mortgage Tips" },
+  training: { label: "Training", title: "Mortgage Training" },
+  usda: { label: "USDA loans", title: "USDA Loan Guides" },
+  "va-loans": { label: "VA loans", title: "VA Loan Guides" },
 };
 
 /** Human label for a category slug (falls back to a prettified slug). */
 export function categoryLabel(slug: string): string {
-  return CATEGORY_LABELS[slug] ?? taxonomy().categories[slug] ?? prettifySlug(slug);
+  return CATEGORIES[slug]?.label ?? taxonomy().categories[slug] ?? prettifySlug(slug);
+}
+/** The <title> of a category page. */
+export function categoryTitle(slug: string): string {
+  return CATEGORIES[slug]?.title ?? `${categoryLabel(slug)} Guides`;
 }
 export function tagLabel(slug: string): string {
   return taxonomy().tags[slug] ?? prettifySlug(slug);
@@ -123,6 +163,15 @@ export function getPostSlugs(): string[] {
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
+}
+
+/** Some migrated descriptions still hold WordPress entities (&#8217;, &nbsp;). Decoded for
+ *  lists and search; the posts and their metadata stay as migrated. */
+export function plainText(text: string): string {
+  return text
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
 }
 
 export function getPostBySlug(slug: string): Post {
@@ -229,8 +278,32 @@ export function getAllTags(): Term[] {
   return collectTerms("tags");
 }
 
+/** A title or address with an old year in it: "USDA Income Limits 2020". */
+const YEAR_STAMP = /\b20(?:0\d|1\d|2[0-4])\b/;
+
+/** 0: a person has checked it. 1: never checked. 2: never checked, and about one past year. */
+function shelf(post: Post): number {
+  if (post.reviewed) return 0;
+  return YEAR_STAMP.test(`${post.title} ${post.slug.replace(/-/g, " ")}`) ? 2 : 1;
+}
+
+/**
+ * Most useful first: guides that have been reviewed, then the rest newest first,
+ * then the ones written about a single past year. With `onTopic`, the guides it
+ * picks out lead their group.
+ */
+function mostUsefulFirst(posts: Post[], onTopic: (p: Post) => boolean = () => false): Post[] {
+  return [...posts].sort(
+    (a, b) =>
+      shelf(a) - shelf(b) ||
+      Number(onTopic(b)) - Number(onTopic(a)) ||
+      (b.reviewed ?? "").localeCompare(a.reviewed ?? "") ||
+      b.date.localeCompare(a.date),
+  );
+}
+
 export function getPostsByCategory(slug: string): Post[] {
-  return getAllPosts().filter((p) => p.categories.includes(slug));
+  return mostUsefulFirst(getAllPosts().filter((p) => p.categories.includes(slug)));
 }
 
 /**
@@ -243,16 +316,23 @@ export function getPostsMatching(
   { category, limit = 6 }: { category?: string; limit?: number } = {},
 ): Post[] {
   const needles = terms.map((t) => t.toLowerCase()).filter(Boolean);
-  return getAllPosts()
-    .filter((p) => {
-      if (category && p.categories.includes(category)) return true;
-      const hay = `${p.slug} ${p.title} ${p.tags.join(" ")} ${p.categories.join(" ")}`.toLowerCase();
-      return needles.some((n) => hay.includes(n));
-    })
-    .slice(0, limit);
+  const matches = getAllPosts().filter((p) => {
+    if (category && p.categories.includes(category)) return true;
+    const hay = `${p.slug} ${p.title} ${p.tags.join(" ")} ${p.categories.join(" ")}`.toLowerCase();
+    return needles.some((n) => hay.includes(n));
+  });
+  // A guide with the topic in its title beats one that only shares a tag. Whole
+  // word starts only: "rent" is not in "parents".
+  const starts = needles.map((n) => new RegExp(`\\b${n.replace(/[^\w\s]/g, "\\$&")}`));
+  const inTitle = (p: Post) => starts.some((re) => re.test(p.title.toLowerCase()));
+  return mostUsefulFirst(matches, inTitle).slice(0, limit);
+}
+/** Hand-picked guides, in the order given. Throws at build time if one is missing. */
+export function getPostsBySlugs(slugs: string[]): Post[] {
+  return slugs.map(getPostBySlug);
 }
 export function getPostsByTag(slug: string): Post[] {
-  return getAllPosts().filter((p) => p.tags.includes(slug));
+  return mostUsefulFirst(getAllPosts().filter((p) => p.tags.includes(slug)));
 }
 
 /** Related posts: same category, then fill with recent, excluding self. */

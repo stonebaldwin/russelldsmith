@@ -133,7 +133,7 @@ export function SellerNetCalculator() {
           label="Estimated net proceeds"
           value={usd(s.netProceeds)}
           sub={`From a ${usd(s.salePrice)} sale, ${pct(s.proceedsPctOfSale)} of the price`}
-          note="Capital gains tax isn't included. Most sellers of a primary residence owe none, but a former rental or a large gain is a conversation for your CPA."
+          note="Capital gains tax isn't included. Most sellers of a primary residence owe none. If it was a rental or the gain is large, ask your CPA."
         >
           <ResultRow label="Sale price" value={usd(s.salePrice)} />
           <ResultRow label="Loan payoff" value={`−${usd(s.payoff)}`} />
@@ -183,7 +183,7 @@ export function SellerNetCalculator() {
 
           <DetailSection
             title="If it sells for more or less"
-            description="What a different sale price does to your bottom line, with the same costs applied."
+            description="The same costs at a lower and a higher sale price."
           >
             <DataTable
               label="Net proceeds at other sale prices"
@@ -205,8 +205,8 @@ export function SellerNetCalculator() {
       footnote={
         <>
           Estimates only. Prorated property tax, HOA dues, unpaid assessments, home warranty and any
-          repair credits negotiated after inspection will all move the final number. Your closing
-          attorney&rsquo;s settlement statement is the one that counts.
+          repair credits negotiated after inspection will all change the final number. Go by your
+          closing attorney&rsquo;s settlement statement.
         </>
       }
     />

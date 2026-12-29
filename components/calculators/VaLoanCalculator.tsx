@@ -142,7 +142,7 @@ export function VaLoanCalculator() {
               label="Finance the funding fee into the loan"
               checked={v.financeFee}
               onChange={(financeFee) => set("financeFee", financeFee)}
-              hint="The usual choice. Otherwise it's due in cash at closing."
+              hint="Most people do this. Otherwise it's due in cash at closing."
             />
           </div>
 
@@ -219,7 +219,7 @@ export function VaLoanCalculator() {
 
           <DetailSection
             title="Cash to close"
-            description="VA limits which closing costs a veteran can pay, and the seller is allowed to cover more. Treat this as an upper bound."
+            description="VA limits which closing costs a veteran can pay, and the seller can cover some of them. Yours may be lower than this."
           >
             <DataTable
               label="Cash to close"

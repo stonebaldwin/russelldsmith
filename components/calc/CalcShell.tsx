@@ -180,13 +180,14 @@ export function DetailSection({
       <div className="rule pb-4">
         <h3 className="h-section is-small">{title}</h3>
       </div>
-      {description ? <p className="mt-4 text-ink-dim">{description}</p> : null}
+      {/* The figures come first, so two sections side by side start on one line. */}
       <div className="mt-4">{children}</div>
+      {description ? <p className="mt-4 max-w-[35rem] text-sm text-ink-dim">{description}</p> : null}
     </section>
   );
 }
 
-/** "$1,250", "−$300", "6.5%": set in the figure face. Cells with words are not. */
+/** "$1,250", "−$300", "6.5%": set with even-width digits. Cells with words are not. */
 const isFigure = (cell: React.ReactNode) =>
   typeof cell === "string" && /^[+−-]?\$?\d/.test(cell) && !/[a-z]{3}/i.test(cell);
 

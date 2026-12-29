@@ -1,4 +1,4 @@
-import { getAllPosts, categoryLabel, tagLabel } from "@/lib/content";
+import { getAllPosts, categoryLabel, plainText, tagLabel } from "@/lib/content";
 import type { SearchDoc } from "@/lib/search";
 
 // Prerendered to a static /search-index.json asset at build time — always fresh
@@ -9,12 +9,13 @@ export function GET() {
   const docs: SearchDoc[] = getAllPosts().map((p) => {
     const cats = p.categories.map(categoryLabel);
     const tags = p.tags.map(tagLabel);
+    const description = plainText(p.description);
     return {
       t: p.title,
       u: p.url,
-      d: p.description,
+      d: description,
       c: cats,
-      k: `${p.title} ${p.description} ${cats.join(" ")} ${tags.join(" ")}`.toLowerCase(),
+      k: `${p.title} ${description} ${cats.join(" ")} ${tags.join(" ")}`.toLowerCase(),
     };
   });
   return Response.json(docs);

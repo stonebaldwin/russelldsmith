@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllCategories, getPostsByCategory, categoryLabel } from "@/lib/content";
+import { getAllCategories, getPostsByCategory, categoryLabel, categoryTitle } from "@/lib/content";
 import { BlogListing } from "@/components/BlogListing";
-import { TopicVideos } from "@/components/TopicVideos";
 
 export const dynamicParams = false;
 
@@ -16,13 +15,15 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
   const { category } = await params;
-  const label = categoryLabel(category);
+  const count = getPostsByCategory(category).length;
   return {
-    title: `${label} Guides`,
-    description: `Mortgage guides about ${label} from Russell Smith.`,
+    title: categoryTitle(category),
+    description: `${countOf(count)} from Russell Smith's mortgage blog, filed under ${categoryLabel(category)}.`,
     alternates: { canonical: `/blog/category/${category}/` },
   };
 }
+
+const countOf = (n: number) => `${n} ${n === 1 ? "guide" : "guides"}`;
 
 export default async function CategoryPage({
   params,
@@ -32,14 +33,15 @@ export default async function CategoryPage({
   const { category } = await params;
   const posts = getPostsByCategory(category);
   if (!posts.length) notFound();
-  const label = categoryLabel(category);
+  const reviewed = posts.some((p) => p.reviewed);
   return (
     <BlogListing
-      title={label}
-      description={`Every ${label} guide, in one place.`}
+      title={categoryLabel(category)}
+      description={`${countOf(posts.length)}. ${
+        reviewed ? "Reviewed ones come first, then the newest." : "The newest come first."
+      }`}
       posts={posts}
       rootPath={`/blog/category/${category}/`}
-      aboveGrid={<TopicVideos className="border-b border-line pt-10 pb-12 lg:pt-16 lg:pb-16" topic={category} />}
     />
   );
 }

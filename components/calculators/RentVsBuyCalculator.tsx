@@ -98,7 +98,7 @@ export function RentVsBuyCalculator() {
             max={30}
             step={1}
             suffix="yrs"
-            hint="This changes the answer more than anything else. Buying needs time to beat the cost of getting in and out."
+            hint="This changes the answer the most. It takes a few years for buying to earn back the closing and selling costs."
           />
 
           <FieldGroup title="Renting">
@@ -213,8 +213,8 @@ export function RentVsBuyCalculator() {
           sub={`About ${usd(Math.abs(r.monthlyEquivalent))} a month`}
           note={
             crossover
-              ? `Buying pulls ahead after ${crossover}. Sell sooner than that and renting would have won.`
-              : `Buying doesn't pull ahead inside ${v.years} year${
+              ? `Buying costs less once you've stayed ${crossover}. If you sell sooner, renting costs less.`
+              : `Buying never costs less within ${v.years} year${
                   v.years === 1 ? "" : "s"
                 } on these assumptions. Try a longer stay or a different appreciation rate.`
           }
@@ -329,13 +329,10 @@ export function RentVsBuyCalculator() {
       }
       footnote={
         <>
-          <strong className="font-medium text-ink">How this is measured.</strong>{" "}
-          Both paths are scored
-          the same way: everything you pay out, less what you&rsquo;re holding at the end. The buyer
-          ends with the sale proceeds; the renter keeps the down payment invested and also invests
-          the difference in any month owning costs more, so neither side gets credit for simply
-          spending less. Estimates only, and the answer moves a lot with appreciation and investment
-          return. This is not tax or investment advice.
+          Each side counts everything you pay, less what you have at the end. The buyer ends with the
+          sale proceeds. The renter keeps the down payment invested, and also invests the difference
+          in any month owning costs more. Estimates only. Appreciation and investment return change
+          the answer a lot. This is not tax or investment advice.
         </>
       }
     />

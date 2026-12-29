@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT } from "@/lib/site";
+import { weekdayName } from "@/lib/ask-russell";
 import { formatEventDate, pastEvents, upcomingEvents } from "@/lib/events";
 import { NextSessionText } from "@/components/AskRussell";
 import { EventRegistrationForm } from "@/components/EventRegistration";
@@ -14,7 +15,7 @@ import { SectionHead } from "@/components/SectionHead";
 
 const TITLE = "Events | Russell Smith";
 const DESCRIPTION =
-  "Free in-person mortgage sessions with Russell Smith for buyers, Realtors, investors and builders, plus a weekly live Q&A online.";
+  "Free in-person mortgage classes with Russell Smith for buyers, Realtors, investors and builders, plus a live Q&A online every week.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -31,7 +32,7 @@ export default function EventsPage() {
     <div id="events" className="wrap stack pb-16 lg:pb-28">
       <PageHead
         title="Events"
-        intro="Free sessions on how mortgage financing works. In person when one is scheduled, and online every week."
+        intro={`Free in-person classes when there is one on the calendar, and Ask Russell online every ${weekdayName()}.`}
       >
         {upcoming.length > 0 ? (
           <a href="#register" className="btn btn-primary">
@@ -79,8 +80,8 @@ export default function EventsPage() {
                       ) : null}
                       {!ev.time || !ev.venue ? (
                         <p className="mt-6 text-ink-dim">
-                          Register below and Russell will email you the exact time and venue as soon
-                          as they&rsquo;re set.
+                          Register below and Russell will email you the time and place once
+                          they&rsquo;re set.
                         </p>
                       ) : null}
                     </div>
@@ -106,7 +107,7 @@ export default function EventsPage() {
               <NextSessionText />
             </h3>
             <div className="mt-auto pt-12">
-              <p className="text-ink-dim">Ask Russell runs every week, and anyone can join.</p>
+              <p className="text-ink-dim">Ask Russell is free and anyone can join.</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href="/ask-russell/" className="btn btn-primary">
                   See how to join
@@ -126,10 +127,10 @@ export default function EventsPage() {
           <div className="cols mt-6 gap-y-10!">
             <div className="max-w-[28rem] lg:col-span-2">
               <p className="text-lg">
-                Attendance is free, and registering saves your spot.{" "}
+                It&rsquo;s free, and registering saves your spot.{" "}
                 <span className="dim">
-                  If you know someone else who would get value from this, tell us in the form and
-                  Russell will send them an invitation.
+                  If you know someone else who should come, put them on the form and Russell will
+                  send an invitation.
                 </span>
               </p>
               <p className="mt-6 text-ink-dim">

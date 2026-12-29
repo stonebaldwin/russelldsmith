@@ -13,18 +13,20 @@ export function AuthorBox() {
       aria-labelledby="author-h"
       className="overflow-hidden rounded-sm border border-line-strong sm:grid sm:grid-cols-[14rem_minmax(0,1fr)]"
     >
-      {/* Phones get the wide photo, drawn in until his shoulders reach both edges. */}
-      <picture className="block h-64 overflow-clip sm:h-full">
-        <source media="(min-width: 640px)" srcSet="/media/site/russell-smith-studio-card.webp" />
+      {/* On phones the photo comes in until his shoulders reach both edges. */}
+      <div className="relative h-64 overflow-clip sm:h-full">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local photo */}
         <img
-          src="/media/site/russell-smith-studio-1024.webp"
+          src="/media/site/russell-smith-portrait-bw-720.webp"
+          srcSet="/media/site/russell-smith-portrait-bw-720.webp 720w, /media/site/russell-smith-portrait-bw-1200.webp 1200w"
+          sizes="430px"
           alt={AUTHOR.name}
-          width={1024}
-          height={700}
+          width={1985}
+          height={1650}
           loading="lazy"
-          className="-mt-4 h-80 w-full max-w-none object-cover object-[67%_50%] sm:mt-0 sm:h-full sm:object-[50%_18%]"
+          className="absolute inset-x-0 -top-[6%] h-[125%] w-full object-cover object-[74%_12%] sm:top-0 sm:h-full"
         />
-      </picture>
+      </div>
       <div className="p-6">
         <h2 id="author-h" className="h-item">
           About {AUTHOR.name}
@@ -33,9 +35,8 @@ export function AuthorBox() {
           {AUTHOR.role}, NMLS #{AUTHOR.nmls}
         </p>
         <p className="mt-4">
-          Russell has worked in mortgages for 32 years and lives in Whiteville, North Carolina. He
-          works with buyers in North Carolina, South Carolina and Virginia, and is known for
-          financing unusual properties, large acreage and farmland.
+          Russell has been doing mortgages for 32 years. He lives in Whiteville and works with
+          buyers in North Carolina, South Carolina and Virginia.
         </p>
         <Link
           href="/about/"

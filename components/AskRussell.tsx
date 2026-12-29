@@ -13,7 +13,6 @@ import {
   youTubeId,
   type Recording,
 } from "@/lib/ask-russell";
-import { PlayLabel } from "./PlayLabel";
 
 /**
  * Client pieces of /ask-russell/. The next-session date is computed in the
@@ -174,7 +173,7 @@ export function RegistrationForm() {
           Next session: <NextSessionText className="font-medium" />
         </p>
         <p className="mt-3 text-ink-dim">
-          Save this page and add the weekly series to your calendar now so it&rsquo;s there every week.
+          Put the weekly series on your calendar so you don&rsquo;t miss it.
         </p>
         <div className="mt-5">
           <JoinButton className="btn-primary" />
@@ -268,7 +267,7 @@ export function RegistrationForm() {
             id="ar-question"
             name="question"
             rows={4}
-            placeholder="Describe the scenario. No names or personal details needed."
+            placeholder="Please leave out names and personal details."
             className="field"
           />
         </div>
@@ -301,7 +300,10 @@ export function RegistrationForm() {
 
 const YT_ORIGIN = "https://www.youtube-nocookie.com";
 
-/** Thumbnail first; the iframe only loads when the viewer presses play. */
+/**
+ * A plain dark panel with a play button; nothing loads from YouTube until it is
+ * pressed. No YouTube thumbnail: those can carry a lender's logo.
+ */
 function RecordingVideo({ url, title }: { url: string; title: string }) {
   const [started, setStarted] = useState(false);
   const id = youTubeId(url);
@@ -322,11 +324,9 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
             type="button"
             onClick={() => setStarted(true)}
             aria-label={`Play recording: ${title}`}
-            className="group absolute inset-0 h-full w-full cursor-pointer"
+            className="on-dark absolute inset-0 flex h-full w-full cursor-pointer items-end bg-ground p-4"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}
-            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-            <PlayLabel>Play recording</PlayLabel>
+            <span className="btn btn-key">Play recording</span>
           </button>
         )}
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -7,36 +7,29 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ChromeGate } from "@/components/ChromeGate";
 import { ADSENSE_ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
+import { SITE } from "@/lib/site";
 
-// Both are variable fonts, downloaded and self-hosted at build time. The mono
-// is only for figures in text, tables and inputs; the largest ones use the sans
-// (.kpi in globals.css).
+// The one typeface on the site: a variable font, downloaded and self-hosted at build time.
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
 });
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const OG_DEFAULT = {
-  url: "/media/site/og-default-v2.jpg",
+  url: "/media/site/og-default-v3.jpg",
   width: 1200,
   height: 630,
-  alt: "Russell D. Smith. Plain answers about home loans in the Carolinas and Virginia.",
+  alt: "Russell D. Smith, home loan guides and calculators",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://russelldsmith.com"),
   title: {
-    default: "Russell Smith — Mortgage Guides & Loan Insights",
+    default: "Russell Smith — Mortgage Guides & Calculators",
     template: "%s — Russell Smith",
   },
-  description:
-    "Clear, trustworthy mortgage guidance from Russell Smith: VA, USDA, FHA, first-time buyer, construction, and jumbo loan guides.",
+  description: SITE.description,
   // Default social card. Pages inherit this unless they set their own
   // openGraph (blog posts override images with their hero). og:title /
   // og:description are auto-derived from each page's title/description.
@@ -60,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrumentSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content

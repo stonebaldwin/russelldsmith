@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <div className="wrap pb-16 lg:pb-28">
       <PageHead
-        title="Privacy Policy"
+        title="Privacy policy"
         intro={
           <>
             This policy describes how {SITE.name} handles information when you visit this website.
@@ -37,19 +37,18 @@ export default function PrivacyPage() {
       <div className="article-body mt-10 lg:ml-[calc(50%+12px)]">
         <h2>Information you provide</h2>
         <p>
-          This site provides phone contact information and optional registration forms for live
-          Q&amp;A sessions and educational events. If you contact us or submit a registration form,
-          we use the information you provide only to respond to your inquiry or coordinate the
-          session. Registration details are delivered by email and are not stored in a public
-          database on this site. Please do not send Social Security numbers, bank statements, or
-          other sensitive financial information through ordinary email or web forms.
+          This site lists a phone number and has registration forms for live Q&amp;A sessions and
+          events. If you contact us or send a form, we use what you give us only to answer you or to
+          run the session. Registrations reach us by email and are not kept in a public database on
+          this site. Please do not send Social Security numbers, bank statements or other sensitive
+          financial information through ordinary email or web forms.
         </p>
 
         <h2>Analytics and site operation</h2>
         <p>
-          We use Google Analytics and Ahrefs Web Analytics to understand site traffic and improve
-          the website. These services may receive information such as your IP address, browser,
-          device, pages visited, and interactions. They may use cookies or similar technologies.
+          We use Google Analytics and Ahrefs Web Analytics to see how people use the site. These
+          services may receive information such as your IP address, browser, device, pages visited,
+          and interactions. They may use cookies or similar technologies.
           Our hosting provider may also process technical request data for security and delivery.
           You can manage cookies in your browser. For information about Google&apos;s use of data on
           partner sites, see <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s explanation</a>.
@@ -69,10 +68,9 @@ export default function PrivacyPage() {
 
         <h2>Embedded media and outside sites</h2>
         <p>
-          Video thumbnails may load from YouTube, and playing a video loads a YouTube embed. Those
-          services may receive technical information and use their own cookies. Links to social
-          media, review platforms, meeting platforms, and other outside websites take you to
-          services with their own privacy practices.
+          This site links to YouTube, social media, review sites and Microsoft Teams. Those services
+          have their own privacy practices. If we post a recorded session, playing it loads YouTube,
+          which may receive technical information and use its own cookies.
         </p>
 
         <h2>Your choices and questions</h2>

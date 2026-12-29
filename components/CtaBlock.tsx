@@ -5,8 +5,8 @@ import { Arrow } from "./Arrow";
 
 /** The one next step at the end of a page: a full-width dark band that meets the footer. */
 export function CtaBlock({
-  title = "Still have a question?",
-  body = "Send Russell the situation and he will tell you what applies and what doesn’t.",
+  title = "Talk to Russell",
+  body = "Call or text him about the loan you’re looking at.",
   className,
 }: {
   title?: string;

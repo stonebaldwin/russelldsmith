@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CALCULATORS, calculatorPath, getCalculator } from "@/lib/calculators";
-import { getPostsMatching } from "@/lib/content";
+import { getPostsBySlugs } from "@/lib/content";
+import { Arrow } from "@/components/Arrow";
 import { CalculatorSection } from "@/components/CalculatorCards";
 import { PageHead } from "@/components/PageHead";
 import { SectionHead } from "@/components/SectionHead";
@@ -28,15 +29,22 @@ import { breadcrumbJsonLd, absoluteUrl } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Mortgage Calculators",
   description:
-    "Free mortgage calculators from Russell Smith: monthly payment, VA loan, home affordability, refinance, rent vs. buy, DSCR rental, and seller net proceeds.",
+    "Free mortgage calculators from Russell Smith for monthly payments, VA loans, home affordability, refinancing, renting vs. buying, DSCR rentals and seller proceeds.",
   alternates: { canonical: "/mortgage-calculators/" },
 };
 
+/** Hand-picked: the parts of a payment these calculators ask about, not the newest posts. */
+const GUIDES = [
+  "how-to-buy-a-house",
+  "mortgage-credit-score",
+  "fha-pmi",
+  "down-payment-gift",
+  "homeowners-insurance-tips-for-buyers",
+  "real-estate-closing-checklist",
+];
+
 export default function CalculatorsHub() {
   const primary = getCalculator("payment")!;
-  const related = getPostsMatching(["calculator", "payment", "afford", "closing costs"], {
-    limit: 6,
-  });
 
   return (
     <div className="wrap stack pb-16 lg:pb-28">
@@ -61,30 +69,31 @@ export default function CalculatorsHub() {
       />
 
       <PageHead
-        title="Mortgage Calculators"
-        intro="Run your own numbers before you talk to anyone. Seven calculators cover the questions buyers, sellers and investors ask most. They’re free, with nothing to sign up for."
+        title="Mortgage calculators"
+        intro="Free, and you don’t have to sign up. The payment calculator is first and the other six are below it."
       />
 
       <section aria-labelledby="payment-h" className="mt-10! lg:mt-16!">
         <SectionHead
           id="payment-h"
-          title="What will my monthly payment be?"
+          title="Monthly payment"
           action={
             <Link href={calculatorPath(primary.slug)} className="btn btn-key">
               Open on its own page
+              <Arrow />
             </Link>
           }
         />
         <div className="mt-6">{renderCalculator(primary.slug)}</div>
       </section>
 
-      <CalculatorSection title="Other questions you can answer here" exclude={primary.slug} />
+      <CalculatorSection title="Other calculators" exclude={primary.slug} />
 
-      <SectionRail title="Related guides" href="/blog/" posts={related} />
+      <SectionRail title="Guides" href="/blog/" posts={getPostsBySlugs(GUIDES)} />
 
       <CtaBlock
-        title="Want someone to check your numbers?"
-        body="Send Russell your scenario and he will tell you which programs fit it."
+        title="Check your numbers with Russell"
+        body="Call or text him and he’ll go over them with you."
       />
     </div>
   );

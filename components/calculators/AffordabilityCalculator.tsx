@@ -146,7 +146,7 @@ export function AffordabilityCalculator() {
               label="Housing ratio limit"
               value={v.housingRatio}
               onChange={(housingRatio) => set("housingRatio", housingRatio)}
-              hint="Housing payment as a share of gross income. 28% is the classic guide."
+              hint="Housing payment as a share of gross income. 28% is the usual rule of thumb."
             />
             <PercentField
               label="Total debt ratio limit"
@@ -209,7 +209,7 @@ export function AffordabilityCalculator() {
 
           <DetailSection
             title="Cash to close"
-            description="What you'd need at the closing table at the top of your range. Down payment assistance and seller-paid costs can cut this substantially."
+            description="What you'd need at closing for a house at the top of your range. Down payment assistance or seller-paid costs can lower it."
           >
             <DataTable
               label="Cash to close"
@@ -230,11 +230,11 @@ export function AffordabilityCalculator() {
         <>
           Estimates only, not a pre-approval or a commitment to lend. Real qualifying depends on
           credit, documented income, assets, reserves and the specific program. A pre-approval is
-          the only way to know your true ceiling.{" "}
+          the only way to know for sure.{" "}
           <Link href="/down-payment-assistance/" className="link">
             Down payment assistance
           </Link>{" "}
-          may change the picture.
+          may change the numbers.
         </>
       }
     />

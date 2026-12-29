@@ -48,16 +48,16 @@ export const CALCULATORS: Calculator[] = [
     nav: "Monthly payment",
     description:
       "Estimate your full monthly mortgage payment, including principal, interest, taxes, insurance, PMI and HOA, for conventional and FHA loans.",
-    answers: "What will my monthly payment actually be?",
+    answers: "What will my monthly payment be?",
     highlights: [
-      "Conventional and FHA, side by side",
-      "Principal & interest, taxes, insurance, PMI and HOA broken out",
-      "Share a link to the exact scenario you ran",
+      "Conventional and FHA loans",
+      "Principal and interest, taxes, insurance, PMI and HOA on separate lines",
+      "A link you can send with your numbers filled in",
     ],
     keywords: ["payment", "pmi", "escrow", "property tax", "homeowners insurance"],
     seeAlso: [
-      { label: "FHA Loans", href: "/fha-loans/" },
-      { label: "Down Payment Assistance", href: "/down-payment-assistance/" },
+      { label: "FHA loans", href: "/fha-loans/" },
+      { label: "Down payment assistance", href: "/down-payment-assistance/" },
     ],
   },
   {
@@ -65,7 +65,7 @@ export const CALCULATORS: Calculator[] = [
     title: "VA Loan Calculator",
     nav: "VA loan",
     description:
-      "Estimate a $0-down VA loan payment with the VA funding fee built in, including exempt and subsequent-use scenarios.",
+      "Estimate a $0-down VA loan payment with the VA funding fee included. It handles first use, later use and exempt veterans.",
     answers: "What does a $0-down VA payment look like?",
     highlights: [
       "Funding fee from your military status, prior VA use and disability rating",
@@ -74,8 +74,8 @@ export const CALCULATORS: Calculator[] = [
     ],
     keywords: ["va", "veteran", "funding fee", "irrrl", "bah"],
     seeAlso: [
-      { label: "VA Loans", href: "/va-loans/" },
-      { label: "VA Funding Fee Tables", href: "/va-funding-fee-tables/" },
+      { label: "VA loans", href: "/va-loans/" },
+      { label: "VA funding fee tables", href: "/va-funding-fee-tables/" },
     ],
   },
   {
@@ -83,17 +83,17 @@ export const CALCULATORS: Calculator[] = [
     title: "Home Affordability Calculator",
     nav: "Affordability",
     description:
-      "Work out the price range you can comfortably afford based on your income, debts, down payment and target payment.",
+      "Estimate how much house you can afford from your income, debts and down payment.",
     answers: "How much home can I afford?",
     highlights: [
-      "A price range built from your income, debts and down payment",
-      "Housing-ratio guidance, so you see comfortable vs. stretched",
-      "Cash-to-close estimate including closing costs",
+      "The highest price you could afford, and a more comfortable one",
+      "Your housing ratio, so you can see when a payment is a stretch",
+      "Cash to close, including closing costs",
     ],
     keywords: ["afford", "debt to income", "credit score", "first-time", "pre-qualif"],
     seeAlso: [
-      { label: "First-Time Buyer Guides", href: "/blog/category/1st-time-buyers/" },
-      { label: "Down Payment Assistance", href: "/down-payment-assistance/" },
+      { label: "First-time buyer guides", href: "/blog/category/1st-time-buyers/" },
+      { label: "Down payment assistance", href: "/down-payment-assistance/" },
     ],
   },
   {
@@ -101,37 +101,37 @@ export const CALCULATORS: Calculator[] = [
     title: "Refinance Calculator",
     nav: "Refinance",
     description:
-      "Compare your current mortgage against a new one to see the monthly savings, the closing costs, and how long it takes to break even.",
-    answers: "Does refinancing actually save me money?",
+      "Compare your current mortgage with a new one. See the change in your payment, the closing costs and how long it takes to break even.",
+    answers: "Does refinancing save me money?",
     highlights: [
-      "Optimize for a lower payment or for less total interest",
+      "The change in your payment and in total interest",
       "Your current loan and the new one, side by side",
-      "Savings analysis, including rolling other debts in",
+      "How long it takes to earn back the closing costs",
     ],
     keywords: ["refinance", "cash out", "irrrl", "streamline", "pay off a mortgage early"],
-    seeAlso: [{ label: "VA Loans", href: "/va-loans/" }],
+    seeAlso: [{ label: "VA loans", href: "/va-loans/" }],
   },
   {
     slug: "rent-vs-buy",
     title: "Rent vs. Buy Calculator",
     nav: "Rent vs. buy",
     description:
-      "See how renting compares to owning over time once you account for appreciation, tax treatment, and the money you build in equity.",
+      "Compare the cost of renting and owning over the years you plan to stay, with appreciation, taxes and equity included.",
     answers: "Am I better off buying or renting?",
     highlights: [
       "The month at which buying becomes cheaper than renting",
-      "Full cost breakdown, including opportunity cost and tax benefits",
-      "The equity and wealth you build over your time horizon",
+      "Both costs, including the tax deduction and what a renter could earn on the down payment",
+      "The equity you build over the years you stay",
     ],
     keywords: ["rent", "first-time", "equity", "renting"],
-    seeAlso: [{ label: "First-Time Buyer Guides", href: "/blog/category/1st-time-buyers/" }],
+    seeAlso: [{ label: "First-time buyer guides", href: "/blog/category/1st-time-buyers/" }],
   },
   {
     slug: "dscr",
     title: "DSCR Loan Calculator",
     nav: "DSCR",
     description:
-      "Run a rental property on its own income: calculate the debt service coverage ratio, the qualifying payment, and the cash flow.",
+      "See whether a rental qualifies on its own rent. It shows the debt service coverage ratio (DSCR), the payment and the cash flow.",
     answers: "Does this rental qualify on its own rent?",
     highlights: [
       "DSCR ratio, cap rate, cash-on-cash return and monthly cash flow",
@@ -139,22 +139,22 @@ export const CALCULATORS: Calculator[] = [
       "Five-year projection, for a purchase or a refinance",
     ],
     keywords: ["dscr", "rental", "investment", "cash flow", "multifamily"],
-    seeAlso: [{ label: "Real Estate Investor Loans", href: "/investment-property-loans/" }],
+    seeAlso: [{ label: "Real estate investor loans", href: "/investment-property-loans/" }],
   },
   {
     slug: "seller-net-proceeds",
     title: "Seller Net Proceeds Calculator",
     nav: "Seller net proceeds",
     description:
-      "Estimate what a seller actually walks away with after the payoff, commissions, closing costs and prorations.",
+      "Estimate what a seller takes home after the mortgage payoff, commission and closing costs.",
     answers: "What do I net when I sell?",
     highlights: [
       "Net proceeds after payoff, commission, transfer tax and closing costs",
-      "Home prep, repairs, moving costs and capital gains",
-      "Price scenarios, so you can see what a higher or lower sale does",
+      "Home prep, repairs and moving costs, if you add them",
+      "The same math at a higher and a lower sale price",
     ],
     keywords: ["seller", "closing costs", "commission", "short sale", "selling"],
-    seeAlso: [{ label: "Guides for Real Estate Pros", href: "/blog/category/real-estate-professionals/" }],
+    seeAlso: [{ label: "Guides for real estate agents", href: "/blog/category/real-estate-professionals/" }],
   },
 ];
 

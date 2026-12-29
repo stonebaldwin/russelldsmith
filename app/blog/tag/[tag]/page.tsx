@@ -39,7 +39,7 @@ export default async function TagPage({
   return (
     <BlogListing
       title={label}
-      description={`Guides tagged “${label}.”`}
+      description={`${posts.length} ${posts.length === 1 ? "guide" : "guides"} with this tag.`}
       posts={posts}
       rootPath={`/blog/tag/${tag}/`}
     />

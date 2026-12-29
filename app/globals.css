@@ -12,6 +12,8 @@
   --card: #f4f4f4;
   --card-hover: #ebebeb;
   --well: #e4e4e4;
+  --key: #f0f0f0; /* second button */
+  --key-hover: #e4e4e4;
   --line: rgb(0 0 0 / 10%);
   --line-strong: rgb(0 0 0 / 18%);
   --line-field: #858585; /* input borders: 3.69 */
@@ -39,6 +41,8 @@
   --card: #0a0a0a;
   --card-hover: #1f1f1f;
   --well: #292929;
+  --key: #1f1f1f;
+  --key-hover: #3b3b3b;
   --line: rgb(255 255 255 / 12%);
   --line-strong: rgb(255 255 255 / 24%);
   --ink: #fff;
@@ -52,7 +56,7 @@
 @theme inline {
   --font-sans: var(--font-instrument-sans), system-ui, -apple-system, "Segoe UI",
     "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-ground: var(--ground);
   --color-deck: var(--deck);
@@ -78,12 +82,11 @@
   --default-transition-timing-function: var(--settle);
 }
 
-/* The type steps: 68/68 opening line on the homepage, 52/56 page titles, 32/40
+/* The type steps: 58/60 opening line on the homepage, 52/56 page titles, 32/40
    section titles, 20/26 tile titles, 15/24 normal and 13/20 small. Articles read
-   at 17/28 under 28/34 headings. Titles step down on phones. Figures in text and
-   tables are JetBrains Mono; from 40px up they are Instrument Sans (.kpi), whose
-   comma and zero stay tight at that size. The CMS keeps its own small steps
-   (admin.css). */
+   at 17/28 under 28/34 headings. Titles step down on phones. Figures are Instrument
+   Sans too, with every digit the same width so columns line up. The CMS keeps its
+   own small steps (admin.css). */
 @theme {
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.25rem;
@@ -145,8 +148,9 @@
     text-wrap: balance;
   }
   .h-display {
-    font-size: 2.625rem;
-    line-height: 2.75rem;
+    /* sized to the phone so the headline holds three lines */
+    font-size: clamp(1.875rem, 9.6vw, 2.625rem);
+    line-height: 1.06;
     letter-spacing: -0.04em;
   }
   .h-page {
@@ -190,8 +194,8 @@
       margin-top: 7rem;
     }
     .h-display {
-      font-size: clamp(3.25rem, 4.72vw, 4.5rem);
-      line-height: 1;
+      font-size: clamp(2.75rem, 4.03vw, 3.75rem);
+      line-height: 1.04;
     }
     .h-page {
       font-size: 3.25rem;
@@ -568,9 +572,7 @@
     line-height: 1.5rem;
     text-align: center;
     white-space: nowrap;
-    transition:
-      background-color 150ms var(--settle),
-      box-shadow 150ms var(--settle);
+    transition: background-color 150ms var(--settle);
   }
   @media (min-width: 1024px) and (pointer: fine) {
     .btn {
@@ -587,25 +589,15 @@
     color: #fff;
   }
   .btn-key {
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background: var(--key);
     color: var(--ink);
-  }
-  /* White, for the play label over a video still. On dark bands the main button
-     is .btn-primary, as everywhere else. */
-  .btn-invert {
-    background: #fff;
-    color: #0a0a0a;
   }
   @media (hover: hover) {
     .btn-primary:hover {
       background: var(--brand-hover);
     }
     .btn-key:hover {
-      background: var(--shade);
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
-    .btn-invert:hover {
-      background: #e4e4e4;
+      background: var(--key-hover);
     }
   }
 
@@ -713,9 +705,7 @@
 
   /* Limits, rates, fees and calculator results. */
   .num {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
   }
   /* A list to read, not to click: the title's tick in place of row lines. */
   .ticks > li {
@@ -809,9 +799,7 @@
   white-space: nowrap;
 }
 .data-table .is-figure {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 @media (hover: hover) {

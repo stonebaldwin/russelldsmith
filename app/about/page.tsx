@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { weekdayName } from "@/lib/ask-russell";
 import { AUTHOR } from "@/lib/site";
 import { CtaBlock } from "@/components/CtaBlock";
 import { PageHead } from "@/components/PageHead";
@@ -32,24 +34,47 @@ const QUOTES = [
 const PERSONAL = [
   {
     title: "Family",
-    body: "Newly married to my blessing, Caroline. Together we’re building a blended family with Andrew (also a loan officer on our team), Anna Lake, Brynnan, Drayton, and Harper, plus grandchildren Oakland and Ollie. At home, it’s a happy houseful: Kash the Goldendoodle, Buddy the Yorkiepoo, Neko the cat, and currently six ducks.",
+    body: "I’m newly married to my blessing, Caroline. Between us we have Andrew (also a loan officer on our team), Anna Lake, Brynnan, Drayton and Harper, plus two grandchildren, Oakland and Ollie. We also have Kash the Goldendoodle, Buddy the Yorkiepoo, Neko the cat and, right now, six ducks.",
   },
   {
     title: "Roots",
-    body: "Born in Danville, Virginia, and raised in southeastern North Carolina. Caroline and I call Whiteville home. It’s Baseball Town USA, where my Waccamaw Academy class of twelve still stays connected today. I’m a UNC Wilmington graduate, by way of Southeastern Community College.",
+    body: "Born in Danville, Virginia, and raised in southeastern North Carolina. Whiteville is Baseball Town USA. There were twelve of us in my class at Waccamaw Academy, and we still keep up with each other. I went to Southeastern Community College and graduated from UNC Wilmington.",
   },
   {
-    title: "Faith and foundation",
-    body: "My faith in Jesus guides my life, and I love recognizing the everyday moments when “We Saw God Today.” My parents, Dwight Smith and Libba Tait, taught me early: effort costs nothing, so work hard and treat people right. I’m one of three kids. My brother Jason is a Marine Corps veteran and musician, and my sister Amy leads our mortgage team as its sharpest processor.",
+    title: "Faith and parents",
+    body: "My faith in Jesus guides my life, and I love noticing the everyday moments when “We Saw God Today.” My parents, Dwight Smith and Libba Tait, taught me early that effort costs nothing, so work hard and treat people right. I’m one of three kids. My brother Jason is a Marine Corps veteran and musician, and my sister Amy leads our mortgage team as its sharpest processor.",
   },
   {
     title: "Outside the office",
-    body: "Staying active keeps me young: working out, golfing, swimming, Bingo with my wife (it’s a sport), or a game of make-believe with Harper, where I’m known as “Big Russ.” I love traveling with my family, from Bald Head Island to Charleston, Savannah, Disney, Nashville, and skiing in Utah. I also invented Take the Lake Extreme, because apparently enjoying a lake wasn’t challenging enough.",
+    body: "I work out, golf and swim. I play Bingo with my wife (it’s a sport) and make-believe with Harper, where I’m known as “Big Russ.” I love traveling with my family. We go to Bald Head Island, Charleston, Savannah, Disney and Nashville, and we ski in Utah. I also invented Take the Lake Extreme, because apparently enjoying a lake wasn’t challenging enough.",
   },
 ];
 
-/** Everything Russell says in his own voice starts at the page's midline. */
-const PROSE = "max-w-[35rem] space-y-5 text-lg lg:col-span-2 lg:col-start-3";
+/** What Russell says about the job, in his own words. */
+const WORK = [
+  {
+    title: "Creative financing",
+    body: "This is the part I geek out over. When a property won’t fit the usual loan, I like finding one that works.",
+  },
+  {
+    title: "Rocky",
+    body: "I always pull for the underdog. That’s probably why I love Rocky. He keeps getting up. I quote him all the time, so ask me for a Rockyism.",
+  },
+];
+
+/** A name on the left and what Russell says about it on the right. */
+function TextRows({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <div className="rows">
+      {items.map((p) => (
+        <div key={p.title} className="cols gap-y-2! py-6">
+          <h3 className="h-sub lg:col-span-2">{p.title}</h3>
+          <p className="max-w-[35rem] text-lg lg:col-span-2">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -59,31 +84,29 @@ export default function AboutPage() {
       <div>
         <PageHead
           title={AUTHOR.name}
-          intro="Mortgage strategist. Family man. Business builder. Lifelong improver. Professional problem-solver."
+          intro="I’m a mortgage loan officer. My wife, Caroline, and I live in Whiteville, North Carolina."
         />
         <div className="cols mt-6 gap-y-8!">
           {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
           <img
             src="/media/site/russell-smith-portrait-bw-720.webp"
-            srcSet="/media/site/russell-smith-portrait-bw-720.webp 720w, /media/site/russell-smith-portrait-bw.webp 1232w"
+            srcSet="/media/site/russell-smith-portrait-bw-720.webp 720w, /media/site/russell-smith-portrait-bw-1200.webp 1200w, /media/site/russell-smith-portrait-bw.webp 1985w"
             sizes="(min-width: 1024px) 604px, 100vw"
-            width={1232}
-            height={1008}
+            width={1985}
+            height={1650}
             fetchPriority="high"
-            alt="Russell Smith, smiling, sitting on a gray sofa in his office"
-            className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:col-span-2 lg:aspect-[11/9]"
+            alt={AUTHOR.name}
+            className="aspect-[6/5] w-full rounded-sm object-cover lg:col-span-2"
           />
           <div className="flex flex-col lg:col-span-2">
             <div className="max-w-[35rem] space-y-5 text-lg">
               <p>
-                Thinking about buying, building, refinancing, renovating, or investing? Choose my
-                team&rsquo;s top-notch experience. Reach out to start a discussion and experience the
-                difference in communication, responsiveness, efficiency, and execution.
+                I help people buy, build, refinance and fix up houses. I also work with investors
+                and with real estate agents.
               </p>
               <p>
-                I want to get to know our clients and their needs so that we can create a strategic
-                plan. Our goal is to provide the solutions that make home ownership a reality and
-                affordable for more people.
+                When you call, I&rsquo;ll ask what you&rsquo;re trying to do and what you want to
+                spend. Then we&rsquo;ll go over the loans that fit.
               </p>
             </div>
             <div className="mt-10 grid gap-6 text-sm sm:grid-cols-2 lg:mt-auto">
@@ -99,7 +122,7 @@ export default function AboutPage() {
 
       {/* Russell's own closing line: the most persuasive thing on the page, so
           it sits high rather than buried at the bottom. */}
-      <figure className="rule pb-10">
+      <figure>
         <blockquote className="h-section is-small max-w-[57.5rem] sm:text-[2rem]! sm:leading-10!">
           &ldquo;After 32 years in the mortgage industry, I am now helping my clients&rsquo; children
           achieve their real estate dreams.{" "}
@@ -113,94 +136,77 @@ export default function AboutPage() {
       </figure>
 
       <section>
-        <SectionHead title="How I work" />
-        <div className="cols mt-6">
-          <div className={PROSE}>
-            <p>
-              I&rsquo;m a lifelong improver, always looking for a better way to run an experience, a
-              process, or myself. I geek out over creative financing strategies and the details that
-              help people reach their goals.
-            </p>
-            <p>
-              I always pull for the underdog. That&rsquo;s probably why I love Rocky, who fights
-              through adversity and never stops moving forward. I&rsquo;m constantly quoting
-              &ldquo;Rockyisms.&rdquo; Ask me about them.
-            </p>
-          </div>
-        </div>
+        <SectionHead title="At work" />
+        <TextRows items={WORK} />
       </section>
 
       <section>
-        <SectionHead title="Working with Realtors" />
-        <div className="cols mt-6 gap-y-8!">
+        <SectionHead title="Working with real estate agents" />
+        <div className="cols mt-6 items-center gap-y-8!">
           <figure className="lg:col-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
             <img
               src="/media/site/russell-smith-mortgage-education-panel.webp"
               width={1400}
               height={1050}
-              alt="Russell Smith recording an industry panel discussion with other mortgage professionals"
+              alt="Russell Smith and three others at a table with microphones"
               loading="lazy"
               className="aspect-[4/3] w-full rounded-sm object-cover"
             />
             <figcaption className="mt-2 text-sm text-ink-dim">
-              Talking strategy with fellow industry professionals.
+              Recording a panel with other people in the business
             </figcaption>
           </figure>
-          <div className={PROSE}>
+          <div className="max-w-[35rem] space-y-5 text-lg lg:col-span-2">
             <p>
-              Another area I focus on is providing top-level service and education to real estate
-              professionals. Often a successful real estate sale starts with a high-level strategy
-              discussion, even before the purchase process begins. By explaining potential
-              strategies and pitfalls, a Realtor can pass that valuable information along to their
-              buyer or seller. Realtors who provide education win more business, and I&rsquo;m here
-              to help you do exactly that.
+              A sale often goes better when we talk about the financing before the buyer starts
+              looking. If you know which loans could work and what could go wrong, you can tell your
+              buyer or seller early.
+            </p>
+            <p>
+              I also take questions live every {weekdayName()} on{" "}
+              <Link href="/ask-russell/" className="link">
+                Ask Russell
+              </Link>
+              .
             </p>
           </div>
         </div>
       </section>
 
       <section>
-        <SectionHead title="The personal side of Russell" />
+        <SectionHead
+          title="At home"
+          sub="Most people know me from work. Here’s the rest."
+        />
         <figure className="mt-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- local family photo */}
           <img
             src="/media/site/russell-smith-family-coastal-carolina.webp"
             width={1600}
             height={1065}
-            alt="Russell Smith with his family at a coastal North Carolina venue"
+            alt="Russell Smith with his family"
             loading="lazy"
-            className="h-auto w-full rounded-sm"
+            className="aspect-[4/3] w-full rounded-sm object-cover object-[50%_35%] sm:aspect-[21/9]"
           />
           <figcaption className="mt-2 text-sm text-ink-dim">
-            Family is the good part. Home on the Carolina coast.
+            With my family on the Carolina coast
           </figcaption>
         </figure>
-        <p className="h-section is-small mt-10 max-w-[57.5rem]">
-          Many know me through business, and that I work extremely hard to build an amazing mortgage
-          experience for clients and business partners.{" "}
-          <span className="dim">And I do. But let&rsquo;s skip to the good part!</span>
-        </p>
-        <div className="rows mt-6 border-t border-line">
-          {PERSONAL.map((p) => (
-            <div key={p.title} className="cols gap-y-2! py-6">
-              <h3 className="h-sub lg:col-span-2">{p.title}</h3>
-              <p className="max-w-[35rem] text-lg lg:col-span-2">{p.body}</p>
-            </div>
-          ))}
+        <div className="mt-6 border-t border-line">
+          <TextRows items={PERSONAL} />
         </div>
       </section>
 
       <section>
-        <SectionHead title="What matters most to me" />
+        <SectionHead title="What matters to me" />
         <div className="cols mt-6 gap-y-10!">
           <p className="max-w-[28rem] text-lg lg:col-span-2">
-            My constant goal is to surprise my wife, make sure my family knows they are loved and
-            supported, and work extremely hard, and smart, to help my clients, team members, and
-            business partners achieve their goals.
+            I try to keep surprising my wife, and I want my family to know they&rsquo;re loved. The
+            rest of the time I&rsquo;m working hard for my clients and my team.
           </p>
           <div className="lg:col-span-2">
-            <h3 className="h-sub">Words I come back to</h3>
+            <h3 className="h-sub">Quotes I like</h3>
             <ul className="rows mt-3 border-t border-line">
               {QUOTES.map((q) => (
                 <li key={q.cite} className="py-4">
@@ -213,9 +219,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Testimonials limit={6} />
+      <Testimonials title="Reviews" />
 
-      <CtaBlock title="Ready to get started?" />
+      <CtaBlock />
     </div>
   );
 }

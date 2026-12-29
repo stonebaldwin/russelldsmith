@@ -26,7 +26,7 @@ export function ArticleFacts({
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- small static headshot */}
         <img
-          src={AUTHOR.studioPhoto}
+          src={AUTHOR.photoBw}
           alt=""
           width={48}
           height={48}

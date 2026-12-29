@@ -1,17 +1,15 @@
 /**
- * Exports the web sizes of Russell's portraits from the retouched masters already
- * in public/media/site. The masters are black and white and he is as photographed
- * in all three; only the light and what stands behind him were worked on.
+ * Exports the web sizes of Russell's portraits. Each one is a plain crop of the
+ * photograph, turned black and white with one tone curve and one soft falloff
+ * over the whole frame. Nothing is cut out, masked, blurred or painted: the wall,
+ * the picture and the sofa are the ones in his office.
  *
- * russell-smith-studio.webp     homepage hero. Cut out from the office wall and set
- *                               on the site's #0a0a0a, with the light falling off
- *                               down the shirt and across the shoulders. Its edges
- *                               and bottom row are exactly #0a0a0a, because the
- *                               photo runs into the dark band around it. It ends
- *                               above the gap between his arm and the sofa.
- * russell-smith-portrait-bw.webp  /about/. The same photo in the office, with the
- *                               wall out of focus and its picture frame left out.
- * russell-smith-office-bw.webp  About Russell on the homepage, treated the same way.
+ *   russell-smith-portrait-bw*   homepage hero, article author box, /about/
+ *   russell-smith-office-bw*     About Russell on the homepage, /contact/
+ *   russell-smith-headshot*      bylines (bw) and /connect/ + structured data (color)
+ *
+ * The portrait master stops above his hands on purpose: he is holding a mug with a
+ * lender's logo on it, which can never appear on this site.
  *
  * Once the site is live, give a replacement photo a new filename instead of
  * overwriting one of these, so no browser or CDN keeps showing the old one.
@@ -20,34 +18,62 @@
 import sharp from "sharp";
 import { resolve } from "node:path";
 
-const DIR = resolve(import.meta.dirname, "../public/media/site");
+const ROOT = resolve(import.meta.dirname, "..");
+const DIR = resolve(ROOT, "public/media/site");
+const PORTRAIT = resolve(ROOT, "scripts/photos/russell-smith-portrait.jpg");
+const OFFICE = resolve(DIR, "russell-smith-mortgage-strategist-office.webp");
+
+interface Crop {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Black and white print of a crop. `face` is the center of the falloff as a share
+ * of the crop, `reach` how far it runs before the corners are darkest.
+ */
+async function print(src: string, crop: Crop, face: [number, number], reach: number) {
+  const { data, info } = await sharp(src)
+    .removeAlpha()
+    .toColourspace("srgb")
+    .extract(crop)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const out = Buffer.alloc(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const gray = (data[i * 3] * 0.5 + data[i * 3 + 1] * 0.43 + data[i * 3 + 2] * 0.07) / 255;
+      let v = Math.min(1, Math.max(0, (gray - 0.03) / 0.95)) ** 1.05;
+      v += (v * v * (3 - 2 * v) - v) * 0.35;
+      const d = Math.hypot((x / w - face[0]) * (w / h), y / h - face[1]) / reach;
+      const t = Math.min(1, Math.max(0, (d - 0.3) / 0.7));
+      out[i] = Math.round(v * (1 - 0.45 * t * t * (3 - 2 * t)) * 255);
+    }
+  }
+  return sharp(out, { raw: { width: w, height: h, channels: 1 } }).png().toBuffer();
+}
 
 async function main() {
-  const from = (name: string) => sharp(resolve(DIR, name));
-  const studio = () => from("russell-smith-studio.webp");
+  const portrait = await print(PORTRAIT, { left: 0, top: 0, width: 1985, height: 1650 }, [0.614, 0.36], 1.15);
+  const office = await print(OFFICE, { left: 330, top: 420, width: 1080, height: 1080 }, [0.55, 0.4], 1);
 
   const jobs: [string, sharp.Sharp][] = [
-    // Homepage hero on 1x screens, and the author card on phones.
-    ["russell-smith-studio-1024.webp", studio().resize(1024).webp({ quality: 82 })],
-    // The tall crop in the author card from 640px up.
+    ["russell-smith-portrait-bw.webp", sharp(portrait).webp({ quality: 80 })],
+    ["russell-smith-portrait-bw-1200.webp", sharp(portrait).resize(1200).webp({ quality: 80 })],
+    ["russell-smith-portrait-bw-720.webp", sharp(portrait).resize(720).webp({ quality: 80 })],
+    ["russell-smith-office-bw.webp", sharp(office).webp({ quality: 80 })],
+    ["russell-smith-office-bw-720.webp", sharp(office).resize(720).webp({ quality: 80 })],
     [
-      "russell-smith-studio-card.webp",
-      studio().extract({ left: 786, top: 30, width: 860, height: 1180 }).resize(480).webp({ quality: 82 }),
+      "russell-smith-headshot-bw.webp",
+      sharp(portrait).extract({ left: 720, top: 190, width: 1000, height: 1000 }).resize(192).webp({ quality: 82 }),
     ],
-    // Headshot for article bylines, shown at 48px.
-    [
-      "russell-smith-studio-headshot.webp",
-      studio().extract({ left: 770, top: 90, width: 900, height: 900 }).resize(192, 192).webp({ quality: 82 }),
-    ],
-    ["russell-smith-portrait-bw-720.webp", from("russell-smith-portrait-bw.webp").resize(720).webp({ quality: 80 })],
-    ["russell-smith-office-bw-720.webp", from("russell-smith-office-bw.webp").resize(720).webp({ quality: 80 })],
-    // Square headshot in color for /connect/ and structured data.
     [
       "russell-smith-headshot.webp",
-      from("russell-smith-portrait.webp")
-        .extract({ left: 357, top: 50, width: 620, height: 620 })
-        .resize(320, 320)
-        .webp({ quality: 82 }),
+      sharp(PORTRAIT).extract({ left: 640, top: 130, width: 1160, height: 1160 }).resize(320).webp({ quality: 82 }),
     ],
   ];
   for (const [name, img] of jobs) {

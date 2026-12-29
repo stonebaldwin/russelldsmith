@@ -180,7 +180,7 @@ const RRULE = () => `RRULE:FREQ=WEEKLY;BYDAY=${ICS_DAYS[ASK_RUSSELL.WEEKDAY]}`;
 function eventDescription() {
   const join = hasJoinUrl() ? ASK_RUSSELL.TEAMS_JOIN_URL : "https://russelldsmith.com/ask-russell/";
   return [
-    `A free weekly live Q&A on Microsoft Teams for bankers, Realtors, investors, CPAs, and other real-estate partners. Bring any mortgage scenario and get a straight answer from ${AUTHOR.name}, ${AUTHOR.role}.`,
+    `A free live mortgage Q&A on Microsoft Teams every ${weekdayName()}. Realtors, bankers, investors and CPAs bring loan questions and ${AUTHOR.name}, ${AUTHOR.role}, answers them.`,
     "",
     `Join the meeting: ${join}`,
     "",

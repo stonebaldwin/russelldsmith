@@ -1,5 +1,5 @@
 /**
- * Generates the default social-share card, public/media/site/og-default-v2.jpg
+ * Generates the default social-share card, public/media/site/og-default-v3.jpg
  * (1200x630): the Open Graph image for pages that don't set their own. Blog
  * posts use their hero instead.
  *
@@ -14,8 +14,8 @@ import { resolve } from "node:path";
 import { line, loadFont } from "./lib/svg-text";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const PHOTO = resolve(ROOT, "public/media/site/russell-smith-portrait.webp");
-const OUT = resolve(ROOT, "public/media/site/og-default-v2.jpg");
+const PHOTO = resolve(ROOT, "scripts/photos/russell-smith-portrait.jpg");
+const OUT = resolve(ROOT, "public/media/site/og-default-v3.jpg");
 const W = 1200;
 const H = 630;
 const PHOTO_W = 480;
@@ -35,14 +35,14 @@ function text(str: string, y: number, size: number, fill: string) {
 }
 
 async function main() {
-  // Same grammar as a page on the site: name in ink, second sentence quieter,
+  // Same grammar as a page on the site: name in ink, what the site is quieter,
   // then the hairline with its tick.
   const right = W - PHOTO_W - M;
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="${GROUND}"/>
   ${text("Russell D. Smith", 118, 68, INK)}
-  ${text("Plain answers about", 196, 60, DIM)}
-  ${text("home loans", 264, 60, DIM)}
+  ${text("Home loan guides", 196, 60, DIM)}
+  ${text("and calculators", 264, 60, DIM)}
   <rect x="${M}" y="504" width="${right - M}" height="2" fill="${LINE}"/>
   <rect x="${M}" y="502" width="24" height="5" fill="${BRAND}"/>
   ${text("North Carolina, South Carolina, Virginia", 552, 28, DIM)}
@@ -52,7 +52,7 @@ async function main() {
   const meta = await sharp(PHOTO).metadata();
   const cropW = Math.round((meta.height * PHOTO_W) / H);
   const photo = await sharp(PHOTO)
-    .extract({ left: Math.min(318, meta.width - cropW), top: 0, width: cropW, height: meta.height })
+    .extract({ left: Math.min(600, meta.width - cropW), top: 0, width: cropW, height: meta.height })
     .resize(PHOTO_W, H)
     .toBuffer();
 

@@ -116,13 +116,13 @@ export function RefinanceCalculator() {
               label="Cash out"
               value={v.cashOut}
               onChange={(cashOut) => set("cashOut", cashOut)}
-              hint="Extra you'd take at closing. It raises the balance, so the payment comparison shifts."
+              hint="Money you'd take at closing. It adds to what you owe."
             />
             <ToggleField
               label="Roll the closing costs into the loan"
               checked={v.rollIn}
               onChange={(rollIn) => set("rollIn", rollIn)}
-              hint="Nothing due at closing, but you finance the costs. The break-even below still counts them."
+              hint="Nothing due at closing, but you pay interest on the costs. The break-even still counts them."
             />
           </Advanced>
         </>
@@ -136,13 +136,13 @@ export function RefinanceCalculator() {
               ? r.breakEvenMonths > 0
                 ? `Closing costs earned back in ${formatMonths(r.breakEvenMonths)}`
                 : "No closing costs to earn back"
-              : "A lower payment isn't what this scenario delivers"
+              : "This refinance raises your monthly payment"
           }
           note={
             r.termChangeMonths > 0
-              ? `Heads up: this stretches your payoff out by ${formatMonths(
+              ? `You'd be paying for ${formatMonths(
                   r.termChangeMonths,
-                )}, which is where part of the monthly saving comes from.`
+                )} longer, and part of the monthly saving comes from that.`
               : r.termChangeMonths < 0
                 ? `This shortens your payoff by ${formatMonths(-r.termChangeMonths)}.`
                 : undefined
@@ -162,10 +162,8 @@ export function RefinanceCalculator() {
       details={
         <>
           <DetailSection
-            title="Interest over the same window"
-            description={`Comparing a fresh ${v.newTerm}-year loan against ${formatMonths(
-              v.monthsLeft,
-            )} of remaining payments isn't like for like, because a longer term looks cheaper each month. This measures both loans over the same ${formatMonths(
+            title="Interest over the same months"
+            description={`The two loans may not end at the same time, so these figures count both over the same ${formatMonths(
               r.comparisonMonths,
             )}.`}
           >
@@ -204,8 +202,8 @@ export function RefinanceCalculator() {
       }
       footnote={
         <>
-          Estimates only, not a commitment to lend. Real closing costs, escrow set-up and the timing
-          of your first new payment all shift the true break-even. Veterans should also look at the{" "}
+          Estimates only, not a commitment to lend. Your closing costs, escrow and first payment date
+          will change the break-even. Veterans should also look at the{" "}
           <Link href="/va-loans/" className="link">
             VA IRRRL
           </Link>

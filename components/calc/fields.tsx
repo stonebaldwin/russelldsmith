@@ -88,7 +88,7 @@ function NumberInput({
 
   return (
     <span className="mt-2 flex min-h-11 items-center rounded-sm border border-line-field bg-ground focus-within:border-brand focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-brand">
-      {prefix ? <span className="num pl-3 text-lg text-ink-dim">{prefix}</span> : null}
+      {prefix ? <span className="pl-3 text-lg text-ink-dim">{prefix}</span> : null}
       <input
         id={id}
         type="text"
@@ -100,7 +100,10 @@ function NumberInput({
           onChange(parseNumber(e.target.value));
         }}
         onBlur={() => setText(format(parseNumber(text)))}
-        className="num w-full min-w-0 bg-transparent px-3 py-2 text-lg text-ink outline-none"
+        className={cn(
+          "num w-full min-w-0 bg-transparent py-2 pr-3 text-lg text-ink outline-none",
+          prefix ? "pl-0.5" : "pl-3",
+        )}
       />
       {suffix ? <span className="pr-3 text-ink-dim">{suffix}</span> : null}
     </span>

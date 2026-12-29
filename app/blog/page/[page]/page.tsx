@@ -38,8 +38,8 @@ export default async function BlogPagedPage({
 
   return (
     <BlogListing
-      title="Mortgage Guides"
-      description="Straight answers on VA, USDA, FHA, first-time buyer, construction, jumbo, and investment property loans."
+      title="Mortgage guides"
+      description={`${posts.length} guides, newest first. This is page ${n} of ${totalPages}.`}
       posts={posts.slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE)}
       page={n}
       totalPages={totalPages}

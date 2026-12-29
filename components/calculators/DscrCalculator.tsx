@@ -334,7 +334,7 @@ export function DscrCalculator() {
             href="/investment-property-loans/"
             className="link"
           >
-            Talk through the specifics
+            Read about investor loans
           </Link>{" "}
           before you write an offer.
         </>

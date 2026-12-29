@@ -29,7 +29,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "VA Loans",
     nav: "VA Loans",
     description:
-      "VA home loan guidance for veterans and active-duty service members: eligibility, funding fees, appraisals, and $0-down purchases.",
+      "VA home loans for veterans and active-duty service members. Read about eligibility, the funding fee, VA appraisals and buying with $0 down.",
     category: "va-loans",
     kind: "loan",
     calculators: ["va-loan", "payment"],
@@ -39,7 +39,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "USDA Loans",
     nav: "USDA",
     description:
-      "USDA rural development loans: 100% financing, income and property eligibility, and how to qualify in NC and SC.",
+      "USDA rural development loans offer 100% financing in eligible areas. See the income limits, and how to check an address in NC or SC.",
     category: "usda",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
@@ -49,7 +49,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "FHA Loans",
     nav: "FHA",
     description:
-      "FHA loans explained: low down payments, credit guidelines, mortgage insurance, and first-time buyer options.",
+      "How much you need to put down on an FHA loan, what credit score it takes and how FHA mortgage insurance works.",
     category: "fha",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
@@ -59,7 +59,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Renovation Loans",
     nav: "Renovation",
     description:
-      "Renovation and rehab loans (FHA 203k and conventional) that finance the purchase and the improvements in one mortgage.",
+      "An FHA 203k or conventional renovation loan pays for the house and the repairs with one mortgage.",
     kind: "loan",
   },
   {
@@ -67,7 +67,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Construction-to-Perm Loans",
     nav: "Construction",
     description:
-      "One-time-close construction-to-permanent financing for building a home, plus lot and land options.",
+      "One-time-close construction-to-permanent loans for building a house, and loans for the lot or land.",
     kind: "loan",
   },
   {
@@ -84,7 +84,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Reverse Mortgages",
     nav: "Reverse",
     description:
-      "Reverse mortgage (HECM) basics for homeowners 62+: how they work, requirements, and considerations.",
+      "How a reverse mortgage (HECM) works for homeowners 62 and older, who can get one and what to think about first.",
     kind: "loan",
   },
   {
@@ -92,7 +92,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Jumbo Loans",
     nav: "Jumbo",
     description:
-      "Jumbo mortgage financing above conforming loan limits: guidelines, down payments, and rates.",
+      "Jumbo mortgages are for loan amounts above the conforming limit. See the down payments and guidelines to expect.",
     kind: "loan",
   },
   {
@@ -103,7 +103,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Real Estate Investor Loans",
     nav: "Real Estate Investors",
     description:
-      "Financing built for real estate investors: DSCR loans that qualify on the property's own rent, purchase-rehab, HELOCs, and portfolio strategies for building rental income.",
+      "Loans for buying, fixing up and refinancing rental property, including HELOCs and DSCR loans that qualify on the property's own rent.",
     kind: "loan",
     calculators: ["dscr", "payment"],
   },
@@ -115,7 +115,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Mortgage Calculators",
     nav: "Calculators",
     description:
-      "Free mortgage calculators: monthly payment, VA loan, affordability, refinance, rent vs. buy, DSCR rental, and seller net proceeds.",
+      "Free mortgage calculators for monthly payments, VA loans, affordability, refinancing, renting vs. buying, DSCR rentals and seller proceeds.",
     kind: "tool",
   },
   {
@@ -123,7 +123,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "VA Funding Fee Tables",
     nav: "VA Funding Fee",
     description:
-      "Current VA funding fee tables for purchase, cash-out, and IRRRL refinances, with exemptions.",
+      "Current VA funding fee tables for purchase, cash-out and IRRRL refinance loans, and who doesn't have to pay the fee.",
     kind: "tool",
     calculators: ["va-loan"],
   },
@@ -148,7 +148,7 @@ export const CORE_ROUTES = ["/", "/blog/", "/about/", "/contact/"];
 export const POSTS_PER_PAGE = 24;
 
 /** "Construction-to-Perm Loans" reads "Construction-to-perm loans" in a menu. VA, USDA and FHA stay. */
-const sentenceCase = (title: string) =>
+export const sentenceCase = (title: string) =>
   title.replace(/(?<=[ -])[A-Z][a-z]+/g, (word) => word.toLowerCase());
 
 /** Loan program pages, shown under "Loan programs" in the header and in the footer. */

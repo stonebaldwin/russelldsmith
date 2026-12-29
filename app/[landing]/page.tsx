@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LANDING_PAGES, LANDING_SLUGS } from "@/lib/routes";
+import { LANDING_PAGES, LANDING_SLUGS, sentenceCase } from "@/lib/routes";
 import { CTA } from "@/lib/site";
 import { getPostsMatching } from "@/lib/content";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
 import { ApplyLink } from "@/components/ApplyLink";
+import { Arrow } from "@/components/Arrow";
 import { PageHead } from "@/components/PageHead";
 import { CalculatorLinks } from "@/components/CalculatorCards";
 import { VAFundingFeeTable } from "@/components/VAFundingFeeTable";
-import { TopicVideos } from "@/components/TopicVideos";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -52,11 +52,6 @@ const KEYWORDS: Record<string, string[]> = {
   "va-funding-fee-tables": ["va", "funding fee", "irrrl"],
 };
 
-/** Per-page heading for the video section (falls back to the page title). */
-const VIDEO_HEADINGS: Record<string, string> = {
-  "investment-property-loans": "Watch: Russell’s real estate investor series",
-};
-
 export default async function LandingPage({
   params,
 }: {
@@ -81,8 +76,11 @@ export default async function LandingPage({
       />
 
       <div>
-        <PageHead title={page.title} intro={page.description}>
-          <ApplyLink className="btn btn-primary">{CTA.label}</ApplyLink>
+        <PageHead title={sentenceCase(page.title)} intro={page.description}>
+          <ApplyLink className="btn btn-primary">
+            {CTA.label}
+            <Arrow />
+          </ApplyLink>
         </PageHead>
         {/* Natural aspect, width-constrained: these are real photos where the
             subject (a banner, a sign) is often the point, and a fixed-ratio crop
@@ -102,14 +100,8 @@ export default async function LandingPage({
 
       {page.calculators?.length ? <CalculatorLinks slugs={page.calculators} /> : null}
 
-      {/* Video ahead of the article rail: it's Russell's newest content. */}
-      <TopicVideos
-        topic={page.slug}
-        heading={VIDEO_HEADINGS[page.slug] ?? `Watch: ${page.title} on video`}
-      />
-
       <SectionRail
-        title="Related guides"
+        title="Guides"
         href={page.category ? `/blog/category/${page.category}/` : "/blog/"}
         posts={related}
       />

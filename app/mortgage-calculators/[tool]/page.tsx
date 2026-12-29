@@ -10,6 +10,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
 import { JsonLd } from "@/components/JsonLd";
+import { sentenceCase } from "@/lib/routes";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 /** One page per calculator, each for its own search intent. */
@@ -63,7 +64,7 @@ export default async function CalculatorPage({
             All calculators
           </Link>
         </nav>
-        <PageHead title={calc.title} intro={calc.description} className="pt-6! lg:pt-10!" />
+        <PageHead title={sentenceCase(calc.title)} intro={calc.description} className="pt-6! lg:pt-10!" />
 
         <section className="mt-8" aria-labelledby="calc-h">
           <h2 id="calc-h" className="sr-only">
@@ -75,7 +76,7 @@ export default async function CalculatorPage({
 
       <div className="cols gap-y-12!">
         <section className="lg:col-span-2">
-          <SectionHead title="What this calculator covers" small className="pb-4!" />
+          <SectionHead title="What it shows" small className="pb-4!" />
           <ul className="rows">
             {calc.highlights.map((h) => (
               <li key={h} className="py-3 text-ink-dim">
@@ -100,9 +101,9 @@ export default async function CalculatorPage({
         ) : null}
       </div>
 
-      <CalculatorSection title="Other questions you can answer here" exclude={calc.slug} />
+      <CalculatorSection title="Other calculators" exclude={calc.slug} />
 
-      <SectionRail title="Related guides" href="/blog/" posts={related} />
+      <SectionRail title="Guides" href="/blog/" posts={related} />
 
       <CtaBlock />
     </div>

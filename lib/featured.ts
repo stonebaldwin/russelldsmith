@@ -12,7 +12,7 @@ const FEATURED: { slug: string; blurb: string }[] = [
   {
     slug: "va-appraisal-fees",
     blurb:
-      "Current caps for the Carolinas and Virginia, and the charges a veteran never pays.",
+      "The most an appraiser can charge in the Carolinas and Virginia, by county.",
   },
   {
     slug: "mortgage-credit-score",
@@ -20,7 +20,7 @@ const FEATURED: { slug: string; blurb: string }[] = [
   },
   {
     slug: "usda-eligibility-map",
-    blurb: "How to check whether an address counts as rural, step by step.",
+    blurb: "How to check whether an address counts as rural.",
   },
   {
     slug: "manufactured-home-foundation",
@@ -28,7 +28,7 @@ const FEATURED: { slug: string; blurb: string }[] = [
   },
   {
     slug: "construction-loan-process",
-    blurb: "What happens in what order when you build, from application to moving in.",
+    blurb: "Each step in a construction loan, from the application to moving in.",
   },
 ];
 

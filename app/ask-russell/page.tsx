@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
-import { AUTHOR } from "@/lib/site";
-import { ASK_RUSSELL, EXAMPLE_QUESTIONS, slotLabel, sortedRecordings } from "@/lib/ask-russell";
+import {
+  ASK_RUSSELL,
+  EXAMPLE_QUESTIONS,
+  slotLabel,
+  sortedRecordings,
+  weekdayName,
+} from "@/lib/ask-russell";
 import {
   CalendarOptions,
   JoinButton,
@@ -22,8 +27,7 @@ import { SectionHead } from "@/components/SectionHead";
  */
 
 const TITLE = "Ask Russell — Weekly Live Mortgage Q&A | Russell Smith";
-const DESCRIPTION =
-  "A free weekly live Q&A on Microsoft Teams for bankers, Realtors, investors, CPAs, and real-estate partners. Bring any mortgage scenario and get a straight answer from Russell Smith.";
+const DESCRIPTION = `A free live mortgage Q&A on Microsoft Teams every ${weekdayName()}. Realtors, bankers, investors and CPAs bring loan questions and Russell Smith answers them.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -34,16 +38,16 @@ export const metadata: Metadata = {
 
 const STEPS = [
   {
-    title: "Register once",
-    body: "Tell us who you are and, if you like, the scenario you want Russell to tackle.",
+    title: "Register if you like",
+    body: "Fill in the short form below. You can put your question on it.",
   },
   {
-    title: "Put the series on your calendar",
-    body: "One entry covers every weekly session, with reminders.",
+    title: "Put it on your calendar",
+    body: "One entry covers every week, with reminders.",
   },
   {
-    title: "Join live and ask",
-    body: "Bring your question to the call, or send it on the form ahead of time.",
+    title: "Join and ask",
+    body: `Open the Teams link on ${weekdayName()} and ask your question on the call.`,
   },
 ];
 
@@ -55,11 +59,11 @@ const FAQ = [
   },
   {
     q: "Can I submit a question without attending?",
-    a: "Yes. Add it to the registration form and Russell will cover it on the call. The recording is posted here afterward.",
+    a: "Yes. Put it on the registration form and Russell will cover it on the call.",
   },
   {
     q: "Will sessions be recorded?",
-    a: "Yes. Sessions are recorded and posted on this page, so you can catch up on any you miss.",
+    a: "Yes. The recordings go on this page.",
   },
 ];
 
@@ -71,13 +75,7 @@ export default function AskRussellPage() {
       <div>
         <PageHead
           title="Ask Russell"
-          intro={
-            <>
-              A free weekly live Q&amp;A for bankers, Realtors, investors, CPAs and other real-estate
-              partners. Bring any mortgage scenario and get a straight answer from {AUTHOR.name},{" "}
-              {AUTHOR.role}.
-            </>
-          }
+          intro={`A free hour on Microsoft Teams every ${weekdayName()}. Realtors, bankers, investors and CPAs bring loan questions and Russell answers them.`}
         >
           <a href="#register" className="btn btn-primary">
             Register
@@ -109,7 +107,7 @@ export default function AskRussellPage() {
       </div>
 
       <section aria-labelledby="how">
-        <SectionHead id="how" title="How it works" />
+        <SectionHead id="how" title="Joining a session" />
         <ol className="rows">
           {STEPS.map((s) => (
             <li key={s.title} className="cols gap-y-1! py-5">
@@ -124,14 +122,13 @@ export default function AskRussellPage() {
         <SectionHead id="who" title="Who it&rsquo;s for" />
         <div className="cols mt-6 gap-y-10!">
           <p className="max-w-[28rem] text-lg lg:col-span-2">
-            Bankers, Realtors, investors, CPAs, financial advisors, and anyone else who helps clients
-            buy, sell or finance real estate.{" "}
+            Anyone who helps people buy, sell or finance real estate.{" "}
             <span className="dim">
-              If a mortgage question is holding up a deal or a conversation, bring it.
+              That includes Realtors, bankers, investors, CPAs and financial advisors.
             </span>
           </p>
           <div className="lg:col-span-2">
-            <h3 className="h-sub">Questions like these</h3>
+            <h3 className="h-sub">Example questions</h3>
             <ul className="ticks mt-4 space-y-3 text-ink-dim">
               {EXAMPLE_QUESTIONS.map((q) => (
                 <li key={q} className="lg:pl-0! lg:before:-left-6!">
@@ -147,8 +144,8 @@ export default function AskRussellPage() {
         <SectionHead id="calendar-h" title="Add it to your calendar" />
         <div className="cols mt-6">
           <p className="max-w-[28rem] text-lg lg:col-span-2">
-            One entry covers every session, {slotLabel()}, with the join link inside and reminders a
-            day and an hour before.
+            One entry covers every session, {slotLabel()}. The join link is in it, and it reminds
+            you a day before and an hour before.
           </p>
           <div className="lg:col-span-2">
             <CalendarOptions />
@@ -160,10 +157,9 @@ export default function AskRussellPage() {
         <SectionHead id="register-h" title="Register" />
         <div className="cols mt-6 gap-y-10!">
           <p className="max-w-[28rem] text-lg lg:col-span-2">
-            Registration is optional, and the join link above works without it.{" "}
+            You don&rsquo;t have to register. The join link above works without it.{" "}
             <span className="dim">
-              Registering lets Russell know you&rsquo;re coming and gives you a place to send your
-              question in advance.
+              If you do, Russell knows you&rsquo;re coming and sees your question ahead of time.
             </span>
           </p>
           <div className="lg:col-span-2">
@@ -182,14 +178,11 @@ export default function AskRussellPage() {
           </div>
         ) : (
           <p className="mt-6 max-w-[35rem] text-lg">
-            No recordings are posted yet.{" "}
-            <span className="dim">
-              When one is, it will appear here with the questions it covers.
-            </span>
+            No recordings yet. <span className="dim">They&rsquo;ll go here.</span>
           </p>
         )}
         <p className="mt-6 text-sm text-ink-dim">
-          Sessions are general education, not financial or legal advice for your specific situation.
+          Sessions are general education, not financial or legal advice.
         </p>
       </section>
 

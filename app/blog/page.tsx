@@ -6,7 +6,7 @@ import { BlogListing } from "@/components/BlogListing";
 export const metadata: Metadata = {
   title: "Mortgage Guides",
   description:
-    "In-depth mortgage guides from Russell Smith on VA, USDA, FHA, first-time buyer, construction and investment property loans.",
+    "Mortgage guides from Russell Smith on VA, USDA, FHA, first-time buyer, construction and investment property loans.",
   alternates: { canonical: "/blog/" },
 };
 
@@ -15,8 +15,8 @@ export default function BlogIndexPage() {
   const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
   return (
     <BlogListing
-      title="Mortgage Guides"
-      description="Straight answers on VA, USDA, FHA, first-time buyer, construction, jumbo, and investment property loans."
+      title="Mortgage guides"
+      description={`${posts.length} guides, newest first. A guide marked Reviewed was checked on that date.`}
       posts={posts.slice(0, POSTS_PER_PAGE)}
       page={1}
       totalPages={totalPages}
