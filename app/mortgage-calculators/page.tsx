@@ -70,7 +70,7 @@ export default function CalculatorsHub() {
 
       <PageHead
         title="Mortgage calculators"
-        intro="Free, and you don’t have to sign up. The payment calculator is first and the other six are below it."
+        intro="Estimate monthly payments, VA loans, affordability, refinancing, rental cash flow and seller proceeds. Free, with no sign-up."
       />
 
       <section aria-labelledby="payment-h" className="mt-10! lg:mt-16!">
@@ -93,7 +93,7 @@ export default function CalculatorsHub() {
 
       <CtaBlock
         title="Check your numbers with Russell"
-        body="Call or text him and he’ll go over them with you."
+        body="Call or text Russell to go over your numbers."
       />
     </div>
   );

@@ -4,6 +4,7 @@ import { CONTACT } from "@/lib/site";
 import { weekdayName } from "@/lib/ask-russell";
 import { formatEventDate, pastEvents, upcomingEvents } from "@/lib/events";
 import { NextSessionText } from "@/components/AskRussell";
+import { Arrow } from "@/components/Arrow";
 import { EventRegistrationForm } from "@/components/EventRegistration";
 import { PageHead } from "@/components/PageHead";
 import { SectionHead } from "@/components/SectionHead";
@@ -32,7 +33,7 @@ export default function EventsPage() {
     <div id="events" className="wrap stack pb-16 lg:pb-28">
       <PageHead
         title="Events"
-        intro={`Free in-person classes when there is one on the calendar, and Ask Russell online every ${weekdayName()}.`}
+        intro={`Free in-person classes when scheduled, and Ask Russell online every ${weekdayName()}.`}
       >
         {upcoming.length > 0 ? (
           <a href="#register" className="btn btn-primary">
@@ -102,18 +103,23 @@ export default function EventsPage() {
           </div>
         ) : (
           <div className="on-dark cell mt-6 rounded-sm lg:min-h-80">
-            <p className="text-ink-dim">Nothing in person is scheduled. The next online session is</p>
+            <p className="text-ink-dim">Next online session</p>
             <h3 className="h-section mt-1 text-wrap">
               <NextSessionText />
             </h3>
             <div className="mt-auto pt-12">
-              <p className="text-ink-dim">Ask Russell is free and anyone can join.</p>
+              <p className="text-ink-dim">
+                No in-person events are scheduled right now. Ask Russell is free and open to
+                anyone.
+              </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href="/ask-russell/" className="btn btn-primary">
                   See how to join
+                  <Arrow />
                 </Link>
                 <Link href="/contact/" className="btn btn-key">
                   Ask about the next event
+                  <Arrow />
                 </Link>
               </div>
             </div>

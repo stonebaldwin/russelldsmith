@@ -28,9 +28,9 @@ export function ArchiveNotice({ post }: { post: Pick<Post, "date" | "supersededB
             </Link>
             , or{" "}
             <Link href="/contact/" className="link">
-              ask Russell
+              contact Russell
             </Link>{" "}
-            what applies now.
+            to check what applies now.
           </>
         )}
       </p>

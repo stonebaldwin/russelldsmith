@@ -63,7 +63,7 @@ const FAQ = [
   },
   {
     q: "Will sessions be recorded?",
-    a: "Yes. The recordings go on this page.",
+    a: "Yes. Recordings are posted on this page.",
   },
 ];
 
@@ -178,7 +178,7 @@ export default function AskRussellPage() {
           </div>
         ) : (
           <p className="mt-6 max-w-[35rem] text-lg">
-            No recordings yet. <span className="dim">They&rsquo;ll go here.</span>
+            No recordings yet. <span className="dim">Past sessions will be posted here.</span>
           </p>
         )}
         <p className="mt-6 text-sm text-ink-dim">

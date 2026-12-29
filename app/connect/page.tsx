@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const QUICK_LINKS: { label: string; note: string; href: string }[] = [
   {
     label: "About Russell",
-    note: "32 years in mortgages, living in Whiteville, NC",
+    note: "Mortgage loan officer in Whiteville, NC, 32 years in the business",
     href: "/about/",
   },
   {
@@ -42,7 +42,7 @@ const QUICK_LINKS: { label: string; note: string; href: string }[] = [
     href: "/ask-russell/",
   },
   {
-    label: "Payment calculators",
+    label: "Mortgage calculators",
     note: "Monthly payment, affordability, refinance, DSCR and seller net",
     href: "/mortgage-calculators/",
   },
@@ -58,7 +58,7 @@ const QUICK_LINKS: { label: string; note: string; href: string }[] = [
   },
   {
     label: "Events",
-    note: "In-person sessions when there is one on the calendar",
+    note: "In-person classes when scheduled",
     href: "/events/",
   },
 ];

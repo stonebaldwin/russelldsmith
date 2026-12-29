@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LANDING_PAGES, LANDING_SLUGS, sentenceCase } from "@/lib/routes";
-import { CTA } from "@/lib/site";
 import { getPostsMatching } from "@/lib/content";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
-import { ApplyLink } from "@/components/ApplyLink";
-import { Arrow } from "@/components/Arrow";
 import { PageHead } from "@/components/PageHead";
 import { CalculatorLinks } from "@/components/CalculatorCards";
 import { VAFundingFeeTable } from "@/components/VAFundingFeeTable";
@@ -76,12 +73,7 @@ export default async function LandingPage({
       />
 
       <div>
-        <PageHead title={sentenceCase(page.title)} intro={page.description}>
-          <ApplyLink className="btn btn-primary">
-            {CTA.label}
-            <Arrow />
-          </ApplyLink>
-        </PageHead>
+        <PageHead title={sentenceCase(page.title)} intro={page.description} />
         {/* Natural aspect, width-constrained: these are real photos where the
             subject (a banner, a sign) is often the point, and a fixed-ratio crop
             slices the very thing worth showing. */}

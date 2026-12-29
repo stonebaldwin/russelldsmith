@@ -38,7 +38,7 @@ export default async function CategoryPage({
     <BlogListing
       title={categoryLabel(category)}
       description={`${countOf(posts.length)}. ${
-        reviewed ? "Reviewed ones come first, then the newest." : "The newest come first."
+        reviewed ? "Reviewed guides come first, then the newest." : "The newest come first."
       }`}
       posts={posts}
       rootPath={`/blog/category/${category}/`}

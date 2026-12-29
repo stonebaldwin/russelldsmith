@@ -39,7 +39,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "USDA Loans",
     nav: "USDA",
     description:
-      "USDA rural development loans offer 100% financing in eligible areas. See the income limits, and how to check an address in NC or SC.",
+      "USDA rural development loans offer 100% financing in eligible areas. See the income limits and how to check an address in NC or SC.",
     category: "usda",
     kind: "loan",
     calculators: ["payment", "home-affordability"],

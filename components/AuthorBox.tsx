@@ -35,8 +35,8 @@ export function AuthorBox() {
           {AUTHOR.role}, NMLS #{AUTHOR.nmls}
         </p>
         <p className="mt-4">
-          Russell has been doing mortgages for 32 years. He lives in Whiteville and works with
-          buyers in North Carolina, South Carolina and Virginia.
+          Russell has been doing mortgages for 32 years. He lives in Whiteville, North Carolina,
+          and works with buyers across the Carolinas and Virginia.
         </p>
         <Link
           href="/about/"

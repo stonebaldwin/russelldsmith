@@ -96,7 +96,7 @@ export default function Home() {
           <SectionHead
             id="calculators-h"
             title="Calculators"
-            sub="Free, and no sign-up"
+            sub="Free, with no sign-up"
             action={allCalculators}
           />
           <div className="cols mt-6 gap-y-8!">

@@ -34,7 +34,7 @@ export default function ContactPage() {
     <div className="wrap pb-16 lg:pb-28">
       <PageHead
         title="Contact Russell"
-        intro="Call or text him about a home loan in North Carolina, South Carolina or Virginia."
+        intro="Call or text about a home loan in North Carolina, South Carolina or Virginia."
       />
 
       <div className="cols mt-6 gap-y-10!">

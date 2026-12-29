@@ -335,14 +335,31 @@ export function getPostsByTag(slug: string): Post[] {
   return mostUsefulFirst(getAllPosts().filter((p) => p.tags.includes(slug)));
 }
 
-/** Related posts: same category, then fill with recent, excluding self. */
+/** Broad catch-all categories that shouldn't outrank a specific loan program match. */
+const GENERIC_CATEGORIES = new Set([
+  "frequently-asked-questions",
+  "general-info",
+  "tips",
+  "interesting",
+  "products",
+]);
+
+/** Related posts: match specific loan/topic categories when present, then reviewed/evergreen, then newest. */
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
+  const specific = post.categories.filter((c) => !GENERIC_CATEGORIES.has(c));
+  const matchPool = specific.length ? specific : post.categories;
   const others = getAllPosts().filter((p) => p.slug !== post.slug);
   const scored = others
     .map((p) => ({
       p,
-      score: p.categories.filter((c) => post.categories.includes(c)).length,
+      score: p.categories.filter((c) => matchPool.includes(c)).length,
     }))
-    .sort((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date));
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        shelf(a.p) - shelf(b.p) ||
+        (b.p.reviewed ?? "").localeCompare(a.p.reviewed ?? "") ||
+        b.p.date.localeCompare(a.p.date),
+    );
   return scored.slice(0, limit).map((s) => s.p);
 }

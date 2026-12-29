@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
+import { Arrow } from "./Arrow";
 import {
   ASK_RUSSELL,
   buildIcs,
@@ -68,6 +69,7 @@ export function JoinButton({ className }: { className?: string }) {
       className={cn("btn", className)}
     >
       Join the meeting
+      <Arrow out />
     </a>
   );
 }
@@ -97,6 +99,7 @@ export function CalendarOptions() {
         className="btn btn-key"
       >
         Google Calendar
+        <Arrow out />
       </a>
       <button type="button" onClick={downloadIcs} className="btn btn-key cursor-pointer">
         Outlook (.ics)

@@ -6,6 +6,7 @@ import {
   getPublishedSlugs,
   getRelatedPosts,
   categoryLabel,
+  plainText,
 } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { extractToc } from "@/lib/toc";
@@ -149,7 +150,7 @@ export default async function ArticlePage({
             items={related.map((p) => ({
               href: p.url,
               title: p.title,
-              note: p.description,
+              note: plainText(p.description),
               meta: <ReviewDate post={p} className="mt-3" />,
             }))}
             small
