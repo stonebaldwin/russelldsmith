@@ -592,12 +592,21 @@
     background: var(--key);
     color: var(--ink);
   }
+  /* White, for the play label over a video still. On dark bands the main button
+     is .btn-primary, as everywhere else. */
+  .btn-invert {
+    background: #fff;
+    color: #0a0a0a;
+  }
   @media (hover: hover) {
     .btn-primary:hover {
       background: var(--brand-hover);
     }
     .btn-key:hover {
       background: var(--key-hover);
+    }
+    .btn-invert:hover {
+      background: #e4e4e4;
     }
   }
 

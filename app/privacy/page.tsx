@@ -69,8 +69,8 @@ export default function PrivacyPage() {
         <h2>Embedded media and outside sites</h2>
         <p>
           This site links to YouTube, social media, review sites and Microsoft Teams. Those services
-          have their own privacy practices. If we post a recorded session, playing it loads YouTube,
-          which may receive technical information and use its own cookies.
+          have their own privacy practices. Video thumbnails load from YouTube. Playing a video
+          loads the YouTube player. YouTube may receive technical information and use its own cookies.
         </p>
 
         <h2>Your choices and questions</h2>

@@ -7,6 +7,7 @@ import { CtaBlock } from "@/components/CtaBlock";
 import { PageHead } from "@/components/PageHead";
 import { CalculatorLinks } from "@/components/CalculatorCards";
 import { VAFundingFeeTable } from "@/components/VAFundingFeeTable";
+import { TopicVideos } from "@/components/TopicVideos";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -47,6 +48,11 @@ const KEYWORDS: Record<string, string[]> = {
   "jumbo-loans": ["jumbo", "conforming loan limit", "high balance"],
   "investment-property-loans": ["rental", "investment", "dscr", "multifamily", "brrrr"],
   "va-funding-fee-tables": ["va", "funding fee", "irrrl"],
+};
+
+/** Per-page heading for the video section (falls back to the page title). */
+const VIDEO_HEADINGS: Record<string, string> = {
+  "investment-property-loans": "Watch: Russell’s real estate investor series",
 };
 
 export default async function LandingPage({
@@ -91,6 +97,12 @@ export default async function LandingPage({
       {page.slug === "va-funding-fee-tables" ? <VAFundingFeeTable /> : null}
 
       {page.calculators?.length ? <CalculatorLinks slugs={page.calculators} /> : null}
+
+      {/* Video ahead of the article rail: it's Russell's newest content. */}
+      <TopicVideos
+        topic={page.slug}
+        heading={VIDEO_HEADINGS[page.slug] ?? `Watch: ${page.title} on video`}
+      />
 
       <SectionRail
         title="Guides"

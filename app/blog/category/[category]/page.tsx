@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllCategories, getPostsByCategory, categoryLabel, categoryTitle } from "@/lib/content";
 import { BlogListing } from "@/components/BlogListing";
+import { TopicVideos } from "@/components/TopicVideos";
 
 export const dynamicParams = false;
 
@@ -42,6 +43,7 @@ export default async function CategoryPage({
       }`}
       posts={posts}
       rootPath={`/blog/category/${category}/`}
+      aboveGrid={<TopicVideos className="border-b border-line pt-10 pb-12 lg:pt-16 lg:pb-16" topic={category} />}
     />
   );
 }

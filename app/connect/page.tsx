@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR, CONTACT, SOCIAL, COMPLIANCE } from "@/lib/site";
+import { getPlaylists, getChannel } from "@/lib/youtube";
 import { weekdayName } from "@/lib/ask-russell";
 import { Arrow } from "@/components/Arrow";
 import { SectionHead } from "@/components/SectionHead";
+import { Thumb } from "@/components/Thumb";
 
 /**
  * /connect — the one-page resource hub Russell points audiences to.
@@ -29,6 +31,9 @@ export const metadata: Metadata = {
     type: "profile",
   },
 };
+
+/** Playlist to lead with — the investor series matches the Realtor/REO talks. */
+const FEATURED_PLAYLIST = "PLodXDSBT4h5573or_KBO0OUN_aPuF8QAM";
 
 const QUICK_LINKS: { label: string; note: string; href: string }[] = [
   {
@@ -71,6 +76,11 @@ const SOCIALS: { label: string; href: string }[] = [
 ];
 
 export default function ConnectPage() {
+  const channel = getChannel();
+  const playlists = getPlaylists().filter((p) => p.videos.length);
+  const featured = playlists.find((p) => p.id === FEATURED_PLAYLIST) ?? playlists[0];
+  const rest = playlists.filter((p) => p.id !== featured?.id).slice(0, 6);
+
   return (
     <div className="wrap stack pb-16 lg:pb-28">
       <header className="rule cols items-end gap-y-6! pt-6 pb-8 lg:pt-20 lg:pb-10">
@@ -129,6 +139,59 @@ export default function ConnectPage() {
           ))}
         </ul>
       </section>
+
+      {featured ? (
+        <section>
+          <SectionHead
+            title="Videos"
+            sub="Free, and fine to share with your clients"
+            action={
+              <a
+                href={`${channel.url}/playlists`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-key"
+              >
+                All playlists on YouTube
+              </a>
+            }
+          />
+          <div className="cols mt-6 gap-y-8!">
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cell self-start overflow-hidden rounded-sm p-0! lg:col-span-2"
+            >
+              <Thumb src={featured.thumb} alt="" ratio="16/9" />
+              <div className="p-6">
+                <h3 className="h-section is-small">{featured.title.split("|")[0].trim()}</h3>
+                <p className="mt-1 text-ink-dim">
+                  {featured.count} videos. A good one to start with.
+                </p>
+              </div>
+            </a>
+            <ul className="rows border-t border-line lg:col-span-2">
+              {rest.map((p) => (
+                <li key={p.id}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="row grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4! py-3! before:inset-x-0!"
+                  >
+                    <Thumb src={p.thumb} alt="" ratio="16/9" className="rounded-sm" />
+                    <div>
+                      <h3 className="h-sub">{p.title.split("|")[0].trim()}</h3>
+                      <p className="text-sm text-ink-dim">{p.count} videos</p>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section>
         <SectionHead title="Social media" />

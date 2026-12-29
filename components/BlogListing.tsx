@@ -11,6 +11,7 @@ export function BlogListing({
   page = 1,
   totalPages = 1,
   rootPath = "/blog/",
+  aboveGrid,
 }: {
   title: string;
   description?: string;
@@ -18,11 +19,16 @@ export function BlogListing({
   page?: number;
   totalPages?: number;
   rootPath?: string;
+  /** Optional section rendered between the header and the list of guides, used
+   *  to put a topic video playlist above them. Rendered bare, so it must bring
+   *  its own margins (and can render nothing). */
+  aboveGrid?: React.ReactNode;
 }) {
   return (
     <div className="wrap stack">
       <div>
         <PageHead title={title} intro={description} />
+        {aboveGrid}
         {posts.length ? (
           <ul className="rows">
             {posts.map((post) => (

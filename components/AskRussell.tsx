@@ -14,6 +14,7 @@ import {
   youTubeId,
   type Recording,
 } from "@/lib/ask-russell";
+import { PlayLabel } from "./PlayLabel";
 
 /**
  * Client pieces of /ask-russell/. The next-session date is computed in the
@@ -303,10 +304,7 @@ export function RegistrationForm() {
 
 const YT_ORIGIN = "https://www.youtube-nocookie.com";
 
-/**
- * A plain dark panel with a play button; nothing loads from YouTube until it is
- * pressed. No YouTube thumbnail: those can carry a lender's logo.
- */
+/** Thumbnail first; the iframe only loads when the viewer presses play. */
 function RecordingVideo({ url, title }: { url: string; title: string }) {
   const [started, setStarted] = useState(false);
   const id = youTubeId(url);
@@ -327,9 +325,11 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
             type="button"
             onClick={() => setStarted(true)}
             aria-label={`Play recording: ${title}`}
-            className="on-dark absolute inset-0 flex h-full w-full cursor-pointer items-end bg-ground p-4"
+            className="group absolute inset-0 h-full w-full cursor-pointer"
           >
-            <span className="btn btn-key">Play recording</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}
+            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <PlayLabel>Play recording</PlayLabel>
           </button>
         )}
       </div>
