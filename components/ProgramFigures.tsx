@@ -22,8 +22,8 @@ function Figure({ value }: { value: string }) {
  */
 export function ProgramFigures() {
   return (
-    <section aria-labelledby="figures-h" className="on-dark border-t border-line bg-ground">
-      <div className="wrap pt-16 lg:pt-24">
+    <section aria-labelledby="figures-h" className="on-dark bg-ground">
+      <div className="wrap pt-16 lg:pt-20">
         <SectionHead
           id="figures-h"
           title={`${FIGURES_YEAR} loan limits and fees`}
@@ -41,16 +41,16 @@ export function ProgramFigures() {
             const [name, which] = f.label.split(", ");
             return (
               <div key={f.id} className={cn("tile", large && "is-large")}>
-                <dt className="h-sub pr-14 text-pretty">
+                <dt className="h-sub text-pretty sm:pr-14">
                   {name}
                   <span className="sr-only">,</span>{" "}
                   <span className="block font-normal text-ink-dim first-letter:uppercase">{which}</span>
                 </dt>
-                <dd className="num figure">
+                <dd className="kpi figure">
                   <Figure value={f.value} />
                 </dd>
-                <dd className="text-sm text-pretty text-ink-dim">{f.note}</dd>
-                <dd className="absolute top-5 right-0 sm:top-6 sm:right-6 lg:max-xl:right-3">
+                <dd className={cn("text-sm text-ink-dim", large ? "text-pretty" : "text-balance")}>{f.note}</dd>
+                <dd className="figure-source">
                   <a
                     href={f.source.url}
                     target="_blank"

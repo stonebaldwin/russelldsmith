@@ -22,9 +22,17 @@ const SITE_LINKS = [
 
 const QUIET_LINK = "inline-block py-1 text-ink-dim hover:text-ink";
 
-function FooterList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+function FooterList({
+  title,
+  links,
+  className,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+  className?: string;
+}) {
   return (
-    <nav aria-label={title}>
+    <nav aria-label={title} className={className}>
       <h2 className="h-sub">{title}</h2>
       <ul className="mt-2">
         {links.map((l) => (
@@ -63,7 +71,8 @@ export function SiteFooter() {
               </p>
             ) : null}
           </div>
-          <FooterList title="Loan programs" links={LOAN_NAV} />
+          {/* On phones this long list takes the left column, the two short ones the right. */}
+          <FooterList title="Loan programs" links={LOAN_NAV} className="max-lg:row-span-2" />
           <FooterList title="Guides" links={GUIDE_LINKS} />
           <FooterList title="This site" links={SITE_LINKS} />
         </div>
@@ -91,7 +100,7 @@ export function SiteFooter() {
               href="https://solagon.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-line-strong underline-offset-3 hover:text-ink"
+              className="-my-0.5 inline-block py-0.5 underline decoration-line-strong underline-offset-3 hover:text-ink"
             >
               Solagon
             </a>

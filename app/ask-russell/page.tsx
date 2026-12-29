@@ -94,7 +94,7 @@ export default function AskRussellPage() {
               <NextSessionText />
             </p>
             <div className="mt-auto pt-12">
-              <JoinButton className="btn-invert" />
+              <JoinButton className="btn-primary" />
             </div>
           </div>
           <div className="cell justify-between gap-6">
@@ -132,9 +132,9 @@ export default function AskRussellPage() {
           </p>
           <div className="lg:col-span-2">
             <h3 className="h-sub">Questions like these</h3>
-            <ul className="rows mt-3 border-t border-line">
+            <ul className="ticks mt-4 space-y-3 text-ink-dim">
               {EXAMPLE_QUESTIONS.map((q) => (
-                <li key={q} className="py-3 text-ink-dim">
+                <li key={q} className="lg:pl-0! lg:before:-left-6!">
                   {q}
                 </li>
               ))}

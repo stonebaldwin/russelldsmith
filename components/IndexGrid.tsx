@@ -23,7 +23,7 @@ export function IndexTile({ item, className }: { item: IndexItem; className?: st
         <Arrow className="mt-1 text-ink-dim" />
       </div>
       <div className="mt-2 text-ink-dim sm:mt-auto sm:pt-8">
-        {item.note ? <p className="line-clamp-3 max-w-64">{item.note}</p> : null}
+        {item.note ? <p className="line-clamp-3 sm:max-w-64">{item.note}</p> : null}
         {item.meta}
       </div>
     </li>

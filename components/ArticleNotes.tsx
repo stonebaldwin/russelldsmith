@@ -43,15 +43,12 @@ export function KeyTakeaways({ items }: { items: string[] }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby="takeaways-h" className="rounded-sm border border-line-strong">
-      <h2 id="takeaways-h" className="h-item border-b border-line px-5 py-4 sm:px-6">
+      <h2 id="takeaways-h" className="h-item border-b border-line px-5 py-3 sm:px-6">
         Key takeaways
       </h2>
-      <ul className="divide-y divide-line px-5 sm:px-6">
+      <ul className="ticks divide-y divide-line px-5 sm:px-6">
         {items.map((t) => (
-          <li
-            key={t}
-            className="relative py-4 pl-6 text-pretty before:absolute before:top-[1.6875rem] before:left-0 before:h-0.5 before:w-2 before:bg-brand"
-          >
+          <li key={t} className="py-3">
             {t}
           </li>
         ))}

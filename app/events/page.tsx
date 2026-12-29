@@ -108,7 +108,7 @@ export default function EventsPage() {
             <div className="mt-auto pt-12">
               <p className="text-ink-dim">Ask Russell runs every week, and anyone can join.</p>
               <div className="mt-6 flex flex-wrap gap-2">
-                <Link href="/ask-russell/" className="btn btn-invert">
+                <Link href="/ask-russell/" className="btn btn-primary">
                   See how to join
                 </Link>
                 <Link href="/contact/" className="btn btn-key">

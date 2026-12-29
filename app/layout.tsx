@@ -9,7 +9,8 @@ import { ADSENSE_ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 
 // Both are variable fonts, downloaded and self-hosted at build time. The mono
-// is only for figures: limits, rates, fees and calculator results.
+// is only for figures in text, tables and inputs; the largest ones use the sans
+// (.kpi in globals.css).
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],

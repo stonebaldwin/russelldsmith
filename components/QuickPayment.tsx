@@ -46,15 +46,18 @@ export function QuickPayment() {
   const href = `${calculatorPath("payment")}${query ? `?${query}` : ""}`;
 
   return (
-    <div className="flex h-full flex-col rounded-sm border border-line-strong">
-      <div className="p-5 sm:p-8">
+    <div className="flex h-full flex-col overflow-hidden rounded-sm border border-line-strong">
+      <div className="bg-deck p-5 sm:p-8">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="h-sub">Estimated monthly payment</h3>
-          <p className="text-sm text-ink-dim">{usd(r.loanAmount)} loan</p>
+          <p className="text-ink-dim">
+            <span className="num">{usd(r.loanAmount)}</span> loan
+          </p>
         </div>
-        <output className="num mt-4 block text-[3.5rem] leading-none tracking-[-0.06em] sm:text-[5rem]">
+        <output className="kpi mt-4 block">
           <span className="text-ink-dim">$</span>
           {Math.round(r.total).toLocaleString("en-US")}
+          <span className="ml-1.5 text-[1.25rem] font-normal tracking-normal text-ink-dim">/mo</span>
         </output>
 
         <div className="mt-8 flex h-2 gap-px" aria-hidden="true">
@@ -66,10 +69,10 @@ export function QuickPayment() {
             />
           ))}
         </div>
-        <dl className="mt-4 grid gap-x-6 sm:grid-cols-2">
+        <dl className="mt-4 grid gap-x-6 sm:grid-cols-2 lg:max-xl:grid-cols-1">
           {parts.map((p) => (
-            <div key={p.label} className="flex items-baseline justify-between gap-3 py-1">
-              <dt className="flex items-baseline gap-2 text-ink-dim">
+            <div key={p.label} className="flex items-center justify-between gap-3 py-1">
+              <dt className="flex items-center gap-2 text-ink-dim">
                 <span className={`${p.fill} size-2 shrink-0`} aria-hidden="true" />
                 {p.label}
               </dt>

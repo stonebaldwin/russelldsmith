@@ -20,7 +20,7 @@ export function ArticleFacts({
     <ul className="grid grid-cols-2 gap-x-6 border-b border-line lg:grid-cols-4">
       <li
         className={cn(
-          "col-span-2 flex items-center gap-4 py-5 max-lg:border-b max-lg:border-line",
+          "col-span-2 flex items-center gap-4 py-3.5 max-lg:border-b lg:py-3 max-lg:border-line",
           sources ? "lg:col-span-1" : null,
         )}
       >
@@ -28,16 +28,18 @@ export function ArticleFacts({
         <img
           src={AUTHOR.studioPhoto}
           alt=""
-          width={64}
-          height={64}
-          className="size-16 shrink-0 rounded-sm"
+          width={48}
+          height={48}
+          className="size-12 shrink-0 rounded-sm"
         />
         <div>
-          <p className="font-medium">{AUTHOR.name}</p>
+          <p className="font-medium lg:leading-5">{AUTHOR.name}</p>
           <p className="text-sm text-ink-dim">
-            {AUTHOR.role}
-            <br />
-            NMLS #{AUTHOR.nmls}
+            <span className="lg:block">
+              {AUTHOR.role}
+              <span className="lg:hidden">,</span>
+            </span>{" "}
+            <span className="whitespace-nowrap">NMLS #{AUTHOR.nmls}</span>
           </p>
         </div>
       </li>
@@ -52,7 +54,7 @@ export function ArticleFacts({
           label="Sources"
           className="max-lg:col-span-2 max-lg:border-t lg:-ml-6 lg:border-l lg:pl-6"
         >
-          <a href="#sources-h" className="link">
+          <a href="#sources-h" className="link inline-block">
             {sources} listed below
           </a>
         </Fact>
@@ -71,7 +73,7 @@ function Fact({
   children: React.ReactNode;
 }) {
   return (
-    <li className={cn("flex flex-col justify-center border-line py-5", className)}>
+    <li className={cn("flex flex-col justify-center border-line py-3.5", className)}>
       <p className="text-sm text-ink-dim">{label}</p>
       <p className="font-medium">{children}</p>
     </li>

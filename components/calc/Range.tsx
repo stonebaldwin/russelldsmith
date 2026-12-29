@@ -1,6 +1,6 @@
 "use client";
 
-/** The slider itself: thin track, blue fill, square handle. Name it with `label` or `id` + a <label>. */
+/** The slider itself: thin track, blue fill, small handle. Name it with `label` or `id` + a <label>. */
 export function Range({
   id,
   label,
@@ -22,10 +22,11 @@ export function Range({
   onChange: (n: number) => void;
 }) {
   const shown = Math.min(Math.max(value, min), max);
+  const share = (shown - min) / (max - min);
   return (
     <div className="range">
       <span className="w-full bg-well" />
-      <span className="bg-brand" style={{ width: `${((shown - min) / (max - min)) * 100}%` }} />
+      <span className="bg-brand" style={{ width: `calc((100% - var(--handle)) * ${share} + var(--handle) / 2)` }} />
       <input
         id={id}
         type="range"

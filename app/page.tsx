@@ -123,18 +123,16 @@ export default function Home() {
           />
           <div className="cols gap-y-12! pt-8 pb-12 lg:pt-10 lg:pb-20">
             <div className="flex flex-col lg:col-span-2 lg:pr-12">
-              <h3 className="h-page max-lg:min-h-40">
-                <span className="mb-4 block text-base font-normal tracking-normal text-ink-dim">
-                  Next session
-                </span>
+              <h3 className="text-ink-dim">Next session</h3>
+              <p className="h-section mt-3 text-wrap">
                 <NextSessionText />
-              </h3>
-              <div className="mt-8 lg:mt-auto lg:pt-16">
+              </p>
+              <div className="mt-8 lg:mt-auto lg:pt-12">
                 <p className="max-w-[28rem] text-ink-dim">
                   For Realtors, bankers, investors and CPAs. Bring the scenario that is holding up a
                   deal and work it through on the call.
                 </p>
-                <Link href="/ask-russell/" className="btn btn-large btn-invert mt-6">
+                <Link href="/ask-russell/" className="btn btn-large btn-primary mt-6">
                   See how to join
                   <Arrow />
                 </Link>
@@ -142,9 +140,13 @@ export default function Home() {
             </div>
             <div className="lg:col-span-2">
               <h3 className="text-ink-dim">Questions like these</h3>
-              <ul className="rows mt-4 border-t border-line">
+              {/* On desktop the ticks hang in the gutter, so the questions keep to the column. */}
+              <ul className="ticks mt-4 space-y-5">
                 {EXAMPLE_QUESTIONS.slice(0, 4).map((q) => (
-                  <li key={q} className="h-item py-5 text-pretty">
+                  <li
+                    key={q}
+                    className="h-item lg:pl-0! lg:before:-left-6!"
+                  >
                     {q}
                   </li>
                 ))}
@@ -168,7 +170,7 @@ export default function Home() {
         <SectionHead
           id="guides-h"
           title="Guides to start with"
-          sub="Older articles say so at the top"
+          sub="Fees, credit, eligibility and construction"
           action={
             <Link href="/blog/" className="btn btn-key">
               All {archiveCount} guides
@@ -180,12 +182,12 @@ export default function Home() {
         {/* The lead guide, beside real figures from its own first table. */}
         <article className="tile lead-guide">
           <div className="flex flex-col lg:col-span-2 lg:py-10 lg:pr-6">
-            <h3 className="h-page">
+            <h3 className="h-section">
               <Link href={lead.post.url} className="cell-link">
                 {lead.post.title}
               </Link>
             </h3>
-            <p className="mt-4 max-w-[30rem] text-ink-dim lg:mt-6">{lead.blurb}</p>
+            <p className="h-section text-ink-dim!">{lead.blurb}</p>
             <p className="mt-6 flex items-center gap-2 font-medium lg:mt-auto lg:pt-10">
               Read the guide
               <Arrow className="text-ink-dim" />
@@ -211,12 +213,15 @@ export default function Home() {
         </ul>
 
         <h3 className="h-item mt-12 lg:mt-16">By topic</h3>
-        <ul className="mt-4 grid border-t border-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
+        <ul className="mt-4 grid sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
           {TOPICS.map((slug) => (
-            <li key={slug} className="border-b border-line">
+            <li
+              key={slug}
+              className="border-b border-line first:border-t sm:nth-[2]:border-t lg:nth-[-n+4]:border-t"
+            >
               <Link
                 href={`/blog/category/${slug}/`}
-                className="row grid-cols-[minmax(0,1fr)_auto] sm:before:-inset-x-3!"
+                className="row grid-cols-[minmax(0,1fr)_auto] max-sm:py-3! sm:before:-inset-x-3!"
               >
                 <span>{categoryLabel(slug)}</span>
                 <span className="num text-ink-dim">{getPostsByCategory(slug).length}</span>
@@ -226,22 +231,26 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* The hero turned around: photo to the window's left edge, words on the right. */}
-      <section aria-labelledby="about-h" className="border-t border-line lg:grid lg:min-h-[46rem] lg:grid-cols-2">
+      {/* The hero turned around: photo from the window's left edge to the end of the
+          second column, words on the third and fourth. */}
+      <section
+        aria-labelledby="about-h"
+        className="border-t border-line lg:grid lg:min-h-[46rem] lg:grid-cols-[calc(50%-0.75rem)_minmax(0,1fr)]"
+      >
         <div className="relative h-[24rem] sm:h-[36rem] lg:h-auto">
           {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local photo */}
           <img
             src="/media/site/russell-smith-office-bw-720.webp"
-            srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1084w"
+            srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1024w"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1084}
-            height={1084}
+            width={1024}
+            height={1024}
             loading="lazy"
             alt="Russell Smith leaning forward on a sofa, chin on his hand"
-            className="absolute inset-0 size-full object-cover object-[60%_30%]"
+            className="absolute inset-0 size-full object-cover object-[50%_30%]"
           />
         </div>
-        <div className="flex flex-col px-4 pt-12 pb-12 sm:px-6 lg:pt-24 lg:pr-[max(1.5rem,calc(100%-38.5rem))] lg:pb-16 lg:pl-9">
+        <div className="flex flex-col px-4 pt-12 pb-12 sm:px-6 lg:pt-24 lg:pr-[max(1.5rem,calc(100%-39.25rem))] lg:pb-16 lg:pl-6">
           <SectionHead
             id="about-h"
             title="About Russell"
@@ -260,13 +269,24 @@ export default function Home() {
             </span>
           </p>
           <figure className="mt-12 border-t border-line pt-6 lg:mt-auto">
-            <blockquote className="max-w-[33rem] text-[1.0625rem] leading-7">
+            <blockquote className="max-w-[33rem]">
               &ldquo;{HOME_TESTIMONIAL.body}&rdquo;
             </blockquote>
             <figcaption className="mt-3 text-sm text-ink-dim">{HOME_TESTIMONIAL.author}</figcaption>
           </figure>
         </div>
       </section>
+    </>
+  );
+}
+
+/** "Virginia, 5 higher-fee counties": when it needs two lines, it breaks after the state. */
+function Place({ name }: { name: string }) {
+  const [state, ...rest] = name.split(", ");
+  if (!rest.length) return name;
+  return (
+    <>
+      {state}, <span className="inline-block">{rest.join(", ")}</span>
     </>
   );
 }
@@ -300,7 +320,7 @@ function LeadTable({ excerpt }: { excerpt: TableExcerpt }) {
                   key={col}
                   className={`py-3.5 align-baseline ${i ? "num pl-4 text-right whitespace-nowrap lg:text-[1.25rem]" : "pr-2"}`}
                 >
-                  {row[col]}
+                  {i ? row[col] : <Place name={row[col]} />}
                 </td>
               ))}
             </tr>

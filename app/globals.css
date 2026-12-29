@@ -79,9 +79,11 @@
 }
 
 /* The type steps: 68/68 opening line on the homepage, 52/56 page titles, 32/40
-   section titles, 20/26 tile titles, 15/24 normal (17/28 in articles) and 13/20
-   small. Titles step down on phones. Figures are JetBrains Mono at the size the
-   number needs. The CMS keeps its own small steps (admin.css). */
+   section titles, 20/26 tile titles, 15/24 normal and 13/20 small. Articles read
+   at 17/28 under 28/34 headings. Titles step down on phones. Figures in text and
+   tables are JetBrains Mono; from 40px up they are Instrument Sans (.kpi), whose
+   comma and zero stay tight at that size. The CMS keeps its own small steps
+   (admin.css). */
 @theme {
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.25rem;
@@ -161,8 +163,8 @@
     letter-spacing: -0.016em;
   }
   .h-section {
-    font-size: 1.625rem;
-    line-height: 2rem;
+    font-size: 1.75rem;
+    line-height: 2.125rem;
   }
   .h-sub {
     font-size: 0.9375rem;
@@ -232,7 +234,9 @@
 
   /* Tiles joined by hairlines. Text sits on the page's columns; each divider
      runs down the left edge of the gutter, and the shade fills divider to
-     divider. The --1 to --4 classes say how many go across on desktop. */
+     divider. The last tile in a row runs to the column's right edge, so its arrow
+     lines up with everything else on the page. The -3 and -4 classes say how many
+     go across on desktop. */
   .tiles {
     display: grid;
     column-gap: 1.5rem;
@@ -281,6 +285,12 @@
       left: -1.5rem;
       border-left: 1px solid var(--line);
     }
+    .tiles > .tile:nth-child(even) {
+      padding-right: 0;
+    }
+    .tiles > .tile:nth-child(even)::before {
+      right: -1.5rem;
+    }
   }
   @media (min-width: 1024px) {
     .bleed {
@@ -295,6 +305,20 @@
     :is(.tiles-3, .tiles-4) > .tile::after {
       left: -1.5rem;
       border-left: 1px solid var(--line);
+    }
+    :is(.tiles-3, .tiles-4) > .tile:nth-child(even) {
+      padding-right: 1.5rem;
+    }
+    :is(.tiles-3, .tiles-4) > .tile:nth-child(even)::before {
+      right: 0;
+    }
+    .tiles-3 > .tile:nth-child(3n),
+    .tiles-4 > .tile:nth-child(4n) {
+      padding-right: 0;
+    }
+    .tiles-3 > .tile:nth-child(3n)::before,
+    .tiles-4 > .tile:nth-child(4n)::before {
+      right: -1.5rem;
     }
     .tiles-3:not(.is-inset) > .tile:nth-child(3n + 1)::after,
     .tiles-4 > .tile:nth-child(4n + 1)::after {
@@ -339,15 +363,28 @@
     grid-column: span 2;
   }
   .figure {
-    margin-block: 1.5rem 0.75rem;
-    font-size: 2.5rem;
-    line-height: 1;
-    letter-spacing: -0.06em;
-    /* The digits carry their own side space; this puts them on the column edge. */
-    text-indent: -0.07em;
+    margin-block: 1.25rem 0.75rem;
   }
   .is-large .figure {
-    font-size: clamp(3.75rem, 17vw, 5.5rem);
+    font-size: clamp(3.75rem, 20vw, 6rem);
+  }
+  /* The agency: at the tile's top right, or under the note in a phone's half tile. */
+  .figure-source {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+  }
+  @media (max-width: 639px) {
+    .tile:not(.is-large) > .figure-source {
+      position: static;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+  }
+  @media (min-width: 640px) {
+    .figure-source {
+      top: 1.5rem;
+    }
   }
   .figures .tile::after {
     left: 0;
@@ -372,6 +409,16 @@
     .figures .tile:nth-child(n + 3) {
       padding-bottom: 4rem;
     }
+    /* Second limit, fourth fee: the ends of the two rows. */
+    .figures .tile:is(:nth-child(2), :nth-child(6)) {
+      padding-right: 0;
+    }
+    .figures .tile:is(:nth-child(2), :nth-child(6))::before {
+      right: -1.5rem;
+    }
+    .figures .tile:not(:nth-child(2), :nth-child(6)) > .figure-source {
+      right: clamp(0.75rem, 2.4vw - 0.875rem, 1.5rem);
+    }
     .figures .tile:not(:first-child, :nth-child(3))::after {
       left: -1.5rem;
       border-left: 1px solid var(--line);
@@ -380,12 +427,11 @@
       border-bottom: 0;
     }
     .figure {
-      margin-block: 4rem 1rem;
-      font-size: clamp(3rem, 4.45vw, 4.25rem);
+      margin-block: 2.5rem 0.75rem;
     }
     .is-large .figure {
-      margin-block: 5rem 1.25rem;
-      font-size: clamp(5.25rem, 7.6vw, 7rem);
+      margin-block: 3rem 1rem;
+      font-size: clamp(5.5rem, 7.78vw, 7rem);
     }
   }
 
@@ -457,11 +503,15 @@
   }
   @media (min-width: 640px) {
     .calc-row {
-      grid-template-columns: minmax(0, 1fr) 10rem auto;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      column-gap: 1rem;
     }
     .calc-row > p,
     .calc-row > .arrow {
       grid-area: auto;
+    }
+    .calc-row > p {
+      text-align: right;
     }
   }
 
@@ -540,6 +590,8 @@
     box-shadow: inset 0 0 0 1px var(--line-strong);
     color: var(--ink);
   }
+  /* White, for the play label over a video still. On dark bands the main button
+     is .btn-primary, as everywhere else. */
   .btn-invert {
     background: #fff;
     color: #0a0a0a;
@@ -608,9 +660,11 @@
     color: var(--ink);
   }
 
-  /* A slider: a thin track, a blue fill and a square handle. The input itself is
-     44px tall, so it is easy to grab. The fill is a separate element. */
+  /* A slider: a thin track, a blue fill and a small handle that breaks the track.
+     The input itself is 44px tall, so it is easy to grab. The fill is a separate
+     element, and ends at the middle of the handle (Range.tsx). */
   .range {
+    --handle: 0.625rem;
     position: relative;
     height: 2.75rem;
   }
@@ -633,19 +687,21 @@
   }
   .range > input::-webkit-slider-thumb {
     appearance: none;
-    width: 0.75rem;
-    height: 1.5rem;
+    width: var(--handle);
+    height: 1.125rem;
     border: 0;
-    border-radius: 2px;
+    border-radius: 3px;
     background: var(--brand);
+    box-shadow: 0 0 0 2px var(--ground);
     transition: background-color 150ms var(--settle);
   }
   .range > input::-moz-range-thumb {
-    width: 0.75rem;
-    height: 1.5rem;
+    width: var(--handle);
+    height: 1.125rem;
     border: 0;
-    border-radius: 2px;
+    border-radius: 3px;
     background: var(--brand);
+    box-shadow: 0 0 0 2px var(--ground);
   }
   .range > input:hover::-webkit-slider-thumb,
   .range > input:active::-webkit-slider-thumb {
@@ -660,6 +716,36 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.03em;
+  }
+  /* A list to read, not to click: the title's tick in place of row lines. */
+  .ticks > li {
+    position: relative;
+    padding-left: 1.5rem;
+    text-wrap: pretty;
+  }
+  .ticks > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 0.5rem;
+    height: 2px;
+    margin-top: 0.6875rem;
+    margin-top: calc(0.5lh - 1px);
+    background: var(--tick);
+  }
+  /* The one number a panel is about. Figures stay the same width as they change. */
+  .kpi {
+    font-size: min(3.5rem, 16vw);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.02em; /* as tight as the zeros go before they touch */
+    margin-left: -0.03em; /* the first figure's own side space, so it starts on the column */
+  }
+  @media (min-width: 1024px) {
+    .kpi {
+      font-size: 4rem;
+    }
   }
 }
 
@@ -927,7 +1013,7 @@
   }
   .article-body .data-table:has(thead abbr) :is(th, td):not(:last-child) {
     min-width: 0;
-    padding-right: 0.5rem;
+    padding-right: 0.75rem;
   }
 }
 

@@ -112,7 +112,7 @@ export function ResultCard({
   return (
     <div className="on-dark rounded-sm bg-ground p-6 sm:p-8">
       <p className="text-ink-dim">{label}</p>
-      <p className="num mt-3 text-[2.75rem] leading-none tracking-[-0.06em] sm:text-[4rem]">{value}</p>
+      <p className="kpi mt-3 text-[2.75rem]! sm:text-[4rem]!">{value}</p>
       {sub ? <p className="mt-3 text-ink-dim">{sub}</p> : null}
       {children ? <dl className="mt-8 divide-y divide-line border-t border-line">{children}</dl> : null}
       {note ? <p className="mt-4 border-t border-line pt-4 text-sm text-ink-dim">{note}</p> : null}
@@ -159,7 +159,7 @@ export function StatTile({
   return (
     <div>
       <p className="text-ink-dim">{label}</p>
-      <p className={cn("num mt-1 text-[1.625rem] leading-8", toneClass)}>{value}</p>
+      <p className={cn("num mt-1 text-[1.75rem] leading-8", toneClass)}>{value}</p>
       {hint ? <p className="mt-1 text-sm text-ink-dim">{hint}</p> : null}
     </div>
   );

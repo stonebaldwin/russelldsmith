@@ -94,7 +94,7 @@ export default async function ArticlePage({
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
 
-      <nav aria-label="Breadcrumb" className="pt-6 text-sm text-ink-dim">
+      <nav aria-label="Breadcrumb" className="pt-6 text-sm text-ink-dim lg:pt-4">
         <ol className="flex flex-wrap items-center gap-x-2">
           {crumbs.slice(0, -1).map((c, i) => (
             <li key={c.url} className="flex items-center gap-x-2">
@@ -107,10 +107,10 @@ export default async function ArticlePage({
         </ol>
       </nav>
 
-      <header className="rule cols gap-y-5! pt-6 pb-8 lg:pt-12 lg:pb-12">
+      <header className="rule cols gap-y-5! pt-6 pb-8 lg:pb-7">
         <h1 className="h-page lg:col-span-3">{post.title}</h1>
         {post.description ? (
-          <p className="max-w-[42rem] text-[1.0625rem] leading-7 text-balance text-ink-dim lg:col-span-3 lg:col-start-1 lg:text-[1.25rem] lg:leading-[1.875rem]">
+          <p className="max-w-[50rem] text-[1.0625rem] leading-7 text-balance text-ink-dim lg:col-span-3 lg:col-start-1 lg:text-[1.25rem]">
             {post.description}
           </p>
         ) : null}
@@ -119,7 +119,7 @@ export default async function ArticlePage({
       <MobileTableOfContents items={toc} />
 
       {/* Contents in the first column; everything you read starts at the second. */}
-      <div className="cols mt-8 lg:mt-16">
+      <div className="cols mt-8">
         <aside className="hidden lg:block">
           <div className="sticky top-24 -ml-1 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-4 pb-4 pl-1">
             <TableOfContents items={toc} />
@@ -127,7 +127,7 @@ export default async function ArticlePage({
         </aside>
 
         <div className="mx-auto w-full max-w-[35rem] min-w-0 lg:col-span-2 lg:mx-0 lg:max-w-none">
-          <div className="mb-10 space-y-6 empty:hidden">
+          <div className="mb-8 space-y-6 empty:hidden">
             {post.archived ? <ArchiveNotice post={post} /> : null}
             {post.reviewed ? <KeyTakeaways items={post.keyTakeaways} /> : null}
           </div>

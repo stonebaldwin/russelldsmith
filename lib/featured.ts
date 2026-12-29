@@ -12,7 +12,7 @@ const FEATURED: { slug: string; blurb: string }[] = [
   {
     slug: "va-appraisal-fees",
     blurb:
-      "VA caps what an appraiser can charge, by state and by type of property. Here are the current amounts for North Carolina, South Carolina and Virginia, and the charges a veteran never pays.",
+      "Current caps for the Carolinas and Virginia, and the charges a veteran never pays.",
   },
   {
     slug: "mortgage-credit-score",

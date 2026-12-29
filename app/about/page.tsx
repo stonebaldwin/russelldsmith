@@ -64,12 +64,14 @@ export default function AboutPage() {
         <div className="cols mt-6 gap-y-8!">
           {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
           <img
-            src="/media/site/russell-smith-portrait.webp"
-            width={1100}
-            height={900}
+            src="/media/site/russell-smith-portrait-bw-720.webp"
+            srcSet="/media/site/russell-smith-portrait-bw-720.webp 720w, /media/site/russell-smith-portrait-bw.webp 1232w"
+            sizes="(min-width: 1024px) 604px, 100vw"
+            width={1232}
+            height={1008}
             fetchPriority="high"
             alt="Russell Smith, smiling, sitting on a gray sofa in his office"
-            className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] grayscale lg:col-span-2 lg:aspect-[11/9]"
+            className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:col-span-2 lg:aspect-[11/9]"
           />
           <div className="flex flex-col lg:col-span-2">
             <div className="max-w-[35rem] space-y-5 text-lg">

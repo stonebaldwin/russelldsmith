@@ -22,7 +22,7 @@ export function HomeHero() {
           Buying a home in the Carolinas or&nbsp;Virginia?{" "}
           <span className="dim block">Start with a straight&nbsp;answer.</span>
         </h1>
-        <p className="mt-6 max-w-[32rem] text-[1.0625rem] leading-7 lg:mt-8">
+        <p className="mt-6 max-w-[30rem] lg:mt-8">
           I&rsquo;m Russell Smith.{" "}
           <span className="dim">
             I&rsquo;ve spent 32 years working out mortgages for first-time buyers, veterans, farm
@@ -41,20 +41,22 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="on-dark relative h-[27rem] overflow-hidden bg-ground sm:h-[36rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto">
-        {/* Kept centered on his face; the photo's own ground is the panel's #0a0a0a. */}
+      <div className="on-dark relative h-80 overflow-hidden bg-ground sm:h-[30rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto">
+        {/* Kept centered on his face, which sits 59.4% of the way across the photo. On
+            phones it moves right to clear the caption, and in, so his whole face is on
+            the first screen. The photo ends in the panel's own #0a0a0a. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
         <img
           src="/media/site/russell-smith-studio-1024.webp"
           srcSet="/media/site/russell-smith-studio-1024.webp 1024w, /media/site/russell-smith-studio.webp 2048w"
-          sizes="(min-width: 1024px) 1040px, (min-width: 640px) 715px, 536px"
+          sizes="(min-width: 1024px) 1240px, (min-width: 640px) 702px, 608px"
           width={2048}
-          height={1650}
+          height={1400}
           alt="Russell Smith, smiling, in an open-collared checked shirt"
           fetchPriority="high"
-          className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-[54%] sm:-translate-x-[59.6%]"
+          className="absolute -top-8 left-[max(62%,14.5rem)] h-[26rem] w-auto max-w-none -translate-x-[59.4%] sm:top-0 sm:left-1/2 sm:h-full"
         />
-        <p className="absolute top-6 left-4 text-sm sm:left-6">
+        <p className="absolute top-6 left-4 text-sm sm:left-6 lg:left-3">
           {AUTHOR.name}
           <span className="block text-ink-dim">
             {AUTHOR.role}
@@ -64,12 +66,14 @@ export function HomeHero() {
         </p>
       </div>
 
-      {/* Two whole-cell links, on one line that runs up to the portrait. */}
+      {/* Two whole-cell links on the page's first two columns, under one line that
+          runs on to the portrait. */}
       <div className={LEFT_HALF}>
-        <div className="tiles border-line *:after:border-b-0 lg:-mr-6 lg:border-t">
+        <div className="tiles border-line *:after:border-b-0 lg:-mr-6 lg:border-t lg:pr-3">
           <div className="tile gap-1 max-sm:border-b max-sm:border-line">
-            <p className="text-sm text-ink-dim">
+            <p className="flex justify-between gap-4 text-sm text-ink-dim">
               {RATING.count.toLocaleString("en-US")} reviews on {RATING.source}
+              <Arrow out />
             </p>
             <a
               href={RATING.url}
@@ -77,14 +81,19 @@ export function HomeHero() {
               rel="noopener noreferrer"
               className="cell-link h-item flex flex-wrap items-center gap-x-3"
             >
-              {RATING.value} out of {RATING.max}
-              <Stars value={RATING.value} className="h-4 w-20" />
+              <span>
+                <span className="num">{RATING.value}</span> out of {RATING.max}
+              </span>
+              <Stars value={RATING.value} className="h-3.5 w-[4.375rem]" />
               <span className="sr-only">on {RATING.source}</span>
             </a>
           </div>
-          <div className="tile gap-1">
-            <p className="text-sm text-ink-dim">Call or text</p>
-            <a href={CONTACT.phoneHref} className="cell-link h-item w-fit">
+          <div className="tile gap-1 lg:before:-right-3!">
+            <p className="flex justify-between gap-4 text-sm text-ink-dim">
+              Call or text
+              <Arrow />
+            </p>
+            <a href={CONTACT.phoneHref} className="cell-link h-item num w-fit">
               {CONTACT.phone}
             </a>
           </div>

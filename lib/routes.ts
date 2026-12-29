@@ -147,10 +147,14 @@ export const CORE_ROUTES = ["/", "/blog/", "/about/", "/contact/"];
 /** Posts per page on the /blog index. */
 export const POSTS_PER_PAGE = 24;
 
+/** "Construction-to-Perm Loans" reads "Construction-to-perm loans" in a menu. VA, USDA and FHA stay. */
+const sentenceCase = (title: string) =>
+  title.replace(/(?<=[ -])[A-Z][a-z]+/g, (word) => word.toLowerCase());
+
 /** Loan program pages, shown under "Loan programs" in the header and in the footer. */
 export const LOAN_NAV: { label: string; href: string }[] = LANDING_PAGES.filter(
   (p) => p.kind === "loan",
-).map((p) => ({ label: p.title, href: `/${p.slug}/` }));
+).map((p) => ({ label: sentenceCase(p.title), href: `/${p.slug}/` }));
 
 /**
  * Primary nav, after the "Loan programs" menu. Six items in total is the limit:

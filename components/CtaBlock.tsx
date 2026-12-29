@@ -18,7 +18,7 @@ export function CtaBlock({
       <div className="cols items-end gap-y-8!">
         <div className="lg:col-span-2">
           <h2 className="h-page">{title}</h2>
-          <p className="mt-4 max-w-[36rem] text-[1.0625rem] leading-7 text-ink-dim">{body}</p>
+          <p className="mt-4 max-w-[30rem] text-ink-dim">{body}</p>
         </div>
         <div className="flex flex-wrap gap-2 lg:col-span-2 lg:justify-end">
           <ApplyLink className="btn btn-large btn-primary">
