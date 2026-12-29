@@ -17592,6 +17592,7 @@
     "/construction-perm/",
     "/contact/",
     "/down-payment-assistance/",
+    "/editorial-disclosure/",
     "/fha-loans/",
     "/investment-property-loans/",
     "/jumbo-loans/",
@@ -17603,8 +17604,10 @@
     "/mortgage-calculators/rent-vs-buy/",
     "/mortgage-calculators/seller-net-proceeds/",
     "/mortgage-calculators/va-loan/",
+    "/privacy/",
     "/renovation-loans/",
     "/reverse-mortgages/",
+    "/terms/",
     "/usda-loans/",
     "/va-funding-fee-tables/",
     "/va-loans/"

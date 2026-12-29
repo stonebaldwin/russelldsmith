@@ -7,11 +7,14 @@ import {
   getRelatedPosts,
   categoryLabel,
   plainText,
+  isIndexedPost,
+  NOINDEX_FOLLOW,
 } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { extractToc } from "@/lib/toc";
 import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, lastModified } from "@/lib/seo";
 import { MarkdownBody } from "@/components/MarkdownBody";
+import { ArticleAdSlot } from "@/components/ArticleAdSlot";
 import { AuthorBox } from "@/components/AuthorBox";
 import { ArticleFacts } from "@/components/ArticleFacts";
 import { ArchiveNotice, KeyTakeaways, Sources } from "@/components/ArticleNotes";
@@ -44,6 +47,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.description,
     alternates: { canonical: post.canonical || url },
+    robots: isIndexedPost(slug) ? undefined : NOINDEX_FOLLOW,
     openGraph: {
       type: "article",
       url,
@@ -134,6 +138,7 @@ export default async function ArticlePage({
           </div>
 
           <MarkdownBody markdown={post.body} />
+          <ArticleAdSlot reviewed={post.reviewed} />
 
           <div className="mt-16 max-w-[40rem] space-y-12 lg:mt-20">
             <Sources items={post.sources} />

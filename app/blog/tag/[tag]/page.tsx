@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllTags, getPostsByTag, tagLabel } from "@/lib/content";
+import { getAllTags, getPostsByTag, tagLabel, NOINDEX_FOLLOW } from "@/lib/content";
 import { BlogListing } from "@/components/BlogListing";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata({
     // Tag archives are thin/near-duplicate (most have a single post) and carry no
     // redirect equity — keep them usable for readers but out of the index.
     // Links are still followed so the posts they list stay well-crawled.
-    robots: { index: false, follow: true },
+    robots: NOINDEX_FOLLOW,
   };
 }
 

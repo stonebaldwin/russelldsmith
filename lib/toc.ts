@@ -1,4 +1,5 @@
 import GithubSlugger from "github-slugger";
+import { stripShortcodes } from "./shortcodes";
 
 export interface TocItem {
   depth: 2 | 3;
@@ -25,7 +26,7 @@ function stripInlineMd(s: string): string {
 export function extractToc(markdown: string): TocItem[] {
   const slugger = new GithubSlugger();
   const items: TocItem[] = [];
-  const lines = markdown.split("\n");
+  const lines = stripShortcodes(markdown).split("\n");
   let inFence = false;
   for (const line of lines) {
     if (/^\s*(```|~~~)/.test(line)) {

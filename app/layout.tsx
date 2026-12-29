@@ -5,8 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ChromeGate } from "@/components/ChromeGate";
-import { ADSENSE_ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
-import { AdSenseLoader } from "@/components/AdSenseLoader";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { SITE } from "@/lib/site";
 
 // The one typeface on the site: a variable font, downloaded and self-hosted at build time.
@@ -67,9 +66,6 @@ export default function RootLayout({
         <ChromeGate>
           <SiteFooter />
         </ChromeGate>
-        {ADSENSE_ADS_ENABLED && ADSENSE_CLIENT ? (
-          <AdSenseLoader client={ADSENSE_CLIENT} />
-        ) : null}
         {/* Ahrefs Web Analytics */}
         <Script
           src="https://analytics.ahrefs.com/analytics.js"

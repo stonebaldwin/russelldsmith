@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LANDING_PAGES, LANDING_SLUGS, sentenceCase } from "@/lib/routes";
 import { getPostsMatching } from "@/lib/content";
+import { getLoanGuide } from "@/lib/loan-guides";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
 import { PageHead } from "@/components/PageHead";
 import { CalculatorLinks } from "@/components/CalculatorCards";
+import { LoanGuide } from "@/components/LoanGuide";
 import { VAFundingFeeTable } from "@/components/VAFundingFeeTable";
 import { TopicVideos } from "@/components/TopicVideos";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,17 +38,9 @@ export async function generateMetadata({
   };
 }
 
-// Extra keyword hints for surfacing related guides per landing page.
+// Keywords that pick the guides on a page with no hand-picked list of its own
+// (the loan pages have theirs in content/loans).
 const KEYWORDS: Record<string, string[]> = {
-  "va-loans": ["va", "veteran", "irrrl", "funding fee"],
-  "usda-loans": ["usda", "rural", "income limit"],
-  "fha-loans": ["fha", "pmi", "credit score"],
-  "renovation-loans": ["renovation", "rehab", "203k", "construction"],
-  "construction-perm": ["construction", "build", "lot", "modular", "manufactured"],
-  "down-payment-assistance": ["down payment", "assistance", "dpa", "grant", "first-time"],
-  "reverse-mortgages": ["reverse", "hecm", "62"],
-  "jumbo-loans": ["jumbo", "conforming loan limit", "high balance"],
-  "investment-property-loans": ["rental", "investment", "dscr", "multifamily", "brrrr"],
   "va-funding-fee-tables": ["va", "funding fee", "irrrl"],
 };
 
@@ -64,7 +58,8 @@ export default async function LandingPage({
   const page = findPage(landing);
   if (!page) notFound();
 
-  const related = getPostsMatching(KEYWORDS[page.slug] ?? [page.slug.replace(/-/g, " ")], {
+  const guide = getLoanGuide(page.slug);
+  const related = guide?.posts ?? getPostsMatching(KEYWORDS[page.slug] ?? [page.slug.replace(/-/g, " ")], {
     category: page.category,
     limit: 6,
   });
@@ -92,6 +87,7 @@ export default async function LandingPage({
             ) : null}
           </figure>
         ) : null}
+        {guide ? <LoanGuide guide={guide} /> : null}
       </div>
 
       {page.slug === "va-funding-fee-tables" ? <VAFundingFeeTable /> : null}

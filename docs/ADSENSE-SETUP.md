@@ -27,17 +27,38 @@ The ID is public, not a secret. The shell's existing `CLOUDFLARE_API_TOKEN` belo
 
 After deployment, inspect the homepage HTML for `<meta name="google-adsense-account" content="ca-pub-...">` and check `https://russelldsmith.com/ads.txt` contains exactly the authorized `google.com, pub-..., DIRECT, f08c47fec0942fa0` line. Without a valid ID, `/ads.txt` intentionally returns 404 and no verification tag is rendered. In AdSense, select **meta tag** as the connection method, then verify and request review. The account holder must complete payment/contact verification requested by Google.
 
+## How ads are placed
+
+There is one ad on the site: a labeled unit after the text of a **reviewed** blog article (`components/ArticleAdSlot.tsx`). It renders only when all of these are true at build time:
+
+| Condition | Where it is set |
+|---|---|
+| `NEXT_PUBLIC_ADSENSE_ENABLE_ADS` is exactly `true` | Build command |
+| `NEXT_PUBLIC_ADSENSE_ARTICLE_SLOT` holds the ad unit's number | Build command |
+| The article has a `reviewed` date | Post frontmatter |
+
+When any of them is missing the page has no ad markup and does not load `adsbygoogle.js`. The script tag is part of the unit, not the layout, so loan pages, calculators, policy pages, lists, search and `/admin` never ask for it. Today one article is reviewed (`va-appraisal-fees`), so ads would run on that page only. More appear as articles are reviewed.
+
+The old layout-level loader is gone. It ran Google's Auto ads, and once loaded it stayed active as a visitor moved to pages it was meant to skip. **Keep Auto ads off for this site in AdSense** (Ads → By site). With Auto ads on, Google could add its own placements on any page where the script has loaded, and for the rest of that visit.
+
 ## Consent and ads after approval
 
-The European and US state messages are published in **AdSense → Privacy & messaging**. Review the privacy policy against the actual providers and settings in the AdSense account before turning on ads.
+The European and US state messages are published in **AdSense → Privacy & messaging**. They appear through the AdSense script, so visitors see them on pages that carry an ad. They do not control Google Analytics or Ahrefs, which load on every page.
 
-Once the site is approved and consent messages are published, enable the AdSense loader and Auto ads in the account, then rebuild/deploy:
+Before turning ads on:
+
+1. Have Russell and compliance approve the [privacy policy](https://russelldsmith.com/privacy/), [terms](https://russelldsmith.com/terms/) and [editorial and financial disclosure](https://russelldsmith.com/editorial-disclosure/). Compare the privacy policy with the providers and settings in the AdSense account.
+2. In AdSense, turn Auto ads off and create one responsive **display** unit under Ads → By ad unit. Copy the number in its `data-ad-slot`.
+3. In Blocking controls, decide which categories to block. A loan officer's site may not want ads from other lenders.
+4. In `app/privacy/page.tsx` and `app/editorial-disclosure/page.tsx`, change "This site doesn't show ads today" and the sentences after it to the present tense, and update the date on both.
+
+Then build and deploy with the slot number in place of `0000000000`:
 
 ```bash
-env -u CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID=91ae5452938b90ad0d9e77533875a0ec NEXT_PUBLIC_ADSENSE_ENABLE_ADS=true npm run deploy
+env -u CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID=91ae5452938b90ad0d9e77533875a0ec NEXT_PUBLIC_ADSENSE_ENABLE_ADS=true NEXT_PUBLIC_ADSENSE_ARTICLE_SLOT=0000000000 npm run deploy
 ```
 
-The loader uses the account's `ca-pub-...` ID. Keep the ID consistent across the meta tag, loader, and `ads.txt`. It is omitted from admin, search, privacy, contact, connect, and tag archive pages. Review Auto ads placements in the AdSense dashboard and exclude any other pages where ads do not fit. Check ad behavior on desktop and mobile.
+Keep the publisher ID the same in the meta tag, the ad unit and `ads.txt`. Check the article on a phone and a desktop. Never click your own ads.
 
 ## If review needs attention
 

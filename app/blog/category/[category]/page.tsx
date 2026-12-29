@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllCategories, getPostsByCategory, categoryLabel, categoryTitle } from "@/lib/content";
+import {
+  getAllCategories,
+  getPostsByCategory,
+  categoryLabel,
+  categoryTitle,
+  isIndexedCategory,
+  NOINDEX_FOLLOW,
+} from "@/lib/content";
 import { BlogListing } from "@/components/BlogListing";
 import { TopicVideos } from "@/components/TopicVideos";
 
@@ -21,6 +28,7 @@ export async function generateMetadata({
     title: categoryTitle(category),
     description: `${countOf(count)} from Russell Smith's mortgage blog, filed under ${categoryLabel(category)}.`,
     alternates: { canonical: `/blog/category/${category}/` },
+    robots: isIndexedCategory(category) ? undefined : NOINDEX_FOLLOW,
   };
 }
 

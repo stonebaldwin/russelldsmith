@@ -59,23 +59,25 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Renovation Loans",
     nav: "Renovation",
     description:
-      "An FHA 203k or conventional renovation loan pays for the house and the repairs with one mortgage.",
+      "An FHA 203(k) or conventional renovation loan pays for the house and the repairs with one mortgage.",
     kind: "loan",
+    calculators: ["payment", "home-affordability"],
   },
   {
     slug: "construction-perm",
     title: "Construction-to-Perm Loans",
     nav: "Construction",
     description:
-      "One-time-close construction-to-permanent loans for building a house, and loans for the lot or land.",
+      "How to borrow to build a house: one closing or two, what each loan program allows, and how land you own counts.",
     kind: "loan",
+    calculators: ["payment", "home-affordability"],
   },
   {
     slug: "down-payment-assistance",
     title: "Down Payment Assistance",
     nav: "Down Payment Help",
     description:
-      "Down payment assistance programs and grants for buyers in North and South Carolina.",
+      "Down payment help from the state housing agencies in North Carolina, South Carolina and Virginia, and what it costs to pay back.",
     kind: "loan",
     calculators: ["home-affordability", "payment"],
   },
@@ -86,14 +88,16 @@ export const LANDING_PAGES: LandingPage[] = [
     description:
       "How a reverse mortgage (HECM) works for homeowners 62 and older, who can get one and what to think about first.",
     kind: "loan",
+    calculators: ["seller-net-proceeds", "refinance"],
   },
   {
     slug: "jumbo-loans",
     title: "Jumbo Loans",
     nav: "Jumbo",
     description:
-      "Jumbo mortgages are for loan amounts above the conforming limit. See the down payments and guidelines to expect.",
+      "A jumbo loan is bigger than the limit for its county. See the 2027 limits, ways to stay under them and what to ask a lender.",
     kind: "loan",
+    calculators: ["payment", "home-affordability"],
   },
   {
     // Kept at this slug on purpose: it's the 301 destination for the old
@@ -103,7 +107,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Real Estate Investor Loans",
     nav: "Real Estate Investors",
     description:
-      "Loans for buying, fixing up and refinancing rental property, including HELOCs and DSCR loans that qualify on the property's own rent.",
+      "Loans for buying and refinancing rental property: down payments, reserves, how lenders count rent, and DSCR loans.",
     kind: "loan",
     calculators: ["dscr", "payment"],
   },
@@ -141,8 +145,21 @@ export const LANDING_SLUGS = LANDING_PAGES.filter(
   (p) => !CUSTOM_LANDING_ROUTES.includes(p.slug),
 ).map((p) => p.slug);
 
+/** Linked from the footer and from each other. */
+export const POLICY_PAGES = [
+  { label: "Terms of use", href: "/terms/" },
+  { label: "Privacy policy", href: "/privacy/" },
+  { label: "Editorial and financial disclosure", href: "/editorial-disclosure/" },
+];
+
 /** Core (non-landing, non-blog) routes that must exist. */
-export const CORE_ROUTES = ["/", "/blog/", "/about/", "/contact/"];
+export const CORE_ROUTES = [
+  "/",
+  "/blog/",
+  "/about/",
+  "/contact/",
+  ...POLICY_PAGES.map((p) => p.href),
+];
 
 /** Posts per page on the /blog index. */
 export const POSTS_PER_PAGE = 24;

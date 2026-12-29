@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LOAN_NAV } from "@/lib/routes";
+import { LOAN_NAV, POLICY_PAGES } from "@/lib/routes";
 import { SITE, AUTHOR, CONTACT, COMPLIANCE } from "@/lib/site";
 
 const GUIDE_LINKS = [
@@ -17,7 +17,7 @@ const SITE_LINKS = [
   { label: "Calculators", href: "/mortgage-calculators/" },
   { label: "Events", href: "/events/" },
   { label: "Contact", href: "/contact/" },
-  { label: "Privacy policy", href: "/privacy/" },
+  ...POLICY_PAGES,
 ];
 
 const QUIET_LINK = "inline-block py-1 text-ink-dim hover:text-ink";

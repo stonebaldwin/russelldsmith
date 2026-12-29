@@ -226,7 +226,7 @@ function normalizeDate(d: string | Date): string {
 }
 
 /** "Label | https://… | YYYY-MM-DD" from the `sources` list. */
-function parseSource(raw: string): Source | null {
+export function parseSource(raw: string): Source | null {
   const [label, url, checked] = String(raw)
     .split("|")
     .map((s) => s.trim());
@@ -317,6 +317,7 @@ export function getPostsMatching(
 ): Post[] {
   const needles = terms.map((t) => t.toLowerCase()).filter(Boolean);
   const matches = getAllPosts().filter((p) => {
+    if (!isIndexedPost(p.slug)) return false;
     if (category && p.categories.includes(category)) return true;
     const hay = `${p.slug} ${p.title} ${p.tags.join(" ")} ${p.categories.join(" ")}`.toLowerCase();
     return needles.some((n) => hay.includes(n));
@@ -335,6 +336,51 @@ export function getPostsByTag(slug: string): Post[] {
   return mostUsefulFirst(getAllPosts().filter((p) => p.tags.includes(slug)));
 }
 
+/**
+ * Category pages kept out of search results: they hold a handful of posts, or mostly
+ * the same posts as another category. They stay live and their links are followed.
+ */
+const NOINDEX_CATEGORIES = new Set([
+  "condos",
+  "constuction-to-perm",
+  "data",
+  "general-info",
+  "guest-blog-contribution",
+  "interesting",
+  "jumbo",
+  "market-updates",
+  "pmi",
+  "recent-changes",
+  "regulation",
+  "rehabrenovation",
+  "success-stories",
+  "team-news",
+  "training",
+]);
+
+/**
+ * Guest, recruiting and marketing posts that are not about getting a mortgage. They
+ * stay live for their old links, but out of search results and off other guides.
+ */
+const OFF_TOPIC_POSTS = new Set([
+  "best-mortgage-articles",
+  "home-security",
+  "how-our-communication-and-updates-help-buyers-and-realtors",
+  "landlord-insurance",
+  "pests-hvac",
+  "real-estate-seo",
+  "realtor-reviews",
+  "team-move-offers-financing-dreams-realtor-continuing-education-class",
+  "we-are-hiring-loan-officers-join-team-move-to-build-your-own-success-story",
+  "wood-destroying-insect-report-wdir-important",
+]);
+
+export const isIndexedCategory = (slug: string) => !NOINDEX_CATEGORIES.has(slug);
+export const isIndexedPost = (slug: string) => !OFF_TOPIC_POSTS.has(slug);
+
+/** Robots tag for a page that stays live and crawlable but out of search results. */
+export const NOINDEX_FOLLOW = { index: false, follow: true } as const;
+
 /** Broad catch-all categories that shouldn't outrank a specific loan program match. */
 const GENERIC_CATEGORIES = new Set([
   "frequently-asked-questions",
@@ -348,7 +394,7 @@ const GENERIC_CATEGORIES = new Set([
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
   const specific = post.categories.filter((c) => !GENERIC_CATEGORIES.has(c));
   const matchPool = specific.length ? specific : post.categories;
-  const others = getAllPosts().filter((p) => p.slug !== post.slug);
+  const others = getAllPosts().filter((p) => p.slug !== post.slug && isIndexedPost(p.slug));
   const scored = others
     .map((p) => ({
       p,
