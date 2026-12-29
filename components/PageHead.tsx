@@ -17,7 +17,7 @@ export function PageHead({
   className?: string;
 }) {
   return (
-    <header className={cn("rule cols items-baseline pt-12 pb-8 lg:pt-20 lg:pb-10", className)}>
+    <header className={cn("page-intro rule cols items-baseline pt-9 pb-7 lg:pt-14 lg:pb-10", className)}>
       <h1 className="h-page lg:col-span-2">{title}</h1>
       {intro || children ? (
         <div className="lg:col-span-2">

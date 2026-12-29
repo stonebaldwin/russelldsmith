@@ -27,7 +27,6 @@ export function ProgramFigures() {
         <SectionHead
           id="figures-h"
           title={`${FIGURES_YEAR} loan limits and fees`}
-          sub="Each figure links to the agency that sets it"
           action={
             <p>
               Checked <time dateTime={FIGURES_CHECKED}>{formatDate(FIGURES_CHECKED)}</time>

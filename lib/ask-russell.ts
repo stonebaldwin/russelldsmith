@@ -59,9 +59,9 @@ export interface Recording {
 export const EXAMPLE_QUESTIONS = [
   "How do you count commission or bonus income for a borrower who just changed jobs?",
   "My self-employed client wrote off most of their income. What are the options?",
-  "VA or FHA: which works better for this buyer, and what will the appraisal flag?",
+  "My buyer is using a VA loan. Does the seller have to fix the peeling paint?",
   "Can my investor client qualify on rental income instead of personal income?",
-  "Second home or investment property: how does lending treat each one?",
+  "Can I rent out a second home when I’m not there?",
   "We have a 21-day close. What needs to happen this week to make it?",
 ];
 

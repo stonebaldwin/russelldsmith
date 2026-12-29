@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { categoryLabel, getAllPosts, getPostsByCategory } from "@/lib/content";
 import { getFeaturedGuides } from "@/lib/featured";
-import { CALCULATORS, calculatorPath } from "@/lib/calculators";
+import { CALCULATORS } from "@/lib/calculators";
 import { EXAMPLE_QUESTIONS, weekdayName } from "@/lib/ask-russell";
 import { HOME_TESTIMONIAL } from "@/lib/reviews";
 import { upcomingEvents } from "@/lib/events";
 import { firstTable, type TableExcerpt } from "@/lib/first-table";
 import { websiteJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { HomeHero } from "@/components/HomeHero";
+import { LoanFinder } from "@/components/LoanFinder";
+import { RatingBadge } from "@/components/RatingBadge";
 import { ProgramFigures } from "@/components/ProgramFigures";
 import { NextSessionText } from "@/components/AskRussell";
 import { Arrow } from "@/components/Arrow";
 import { allCalculators, CalculatorRows } from "@/components/CalculatorCards";
 import { EventTeaser } from "@/components/EventCard";
-import { IndexGrid, IndexTile } from "@/components/IndexGrid";
+import { IndexTile } from "@/components/IndexGrid";
 import { ReviewDate } from "@/components/PostMeta";
 import { QuickPayment } from "@/components/QuickPayment";
 import { SectionHead } from "@/components/SectionHead";
@@ -23,31 +25,6 @@ import { JsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
-
-const TASKS = [
-  {
-    title: "Buying a first home",
-    note: "How much cash you need and what lenders look at",
-    href: "/blog/category/1st-time-buyers/",
-  },
-  { title: "Using a VA loan", note: "Who can get one, and what the funding fee costs", href: "/va-loans/" },
-  {
-    title: "Buying in the country",
-    note: "USDA loans, and how to tell if an address qualifies",
-    href: "/usda-loans/",
-  },
-  { title: "Building on your own land", note: "Loans for the lot and for building the house", href: "/construction-perm/" },
-  {
-    title: "Refinancing or taking cash out",
-    note: "How long it takes to earn back the closing costs",
-    href: calculatorPath("refinance"),
-  },
-  {
-    title: "Helping a client",
-    note: "Guides for Realtors and builders",
-    href: "/blog/category/real-estate-professionals/",
-  },
-];
 
 const TOPICS = [
   "va-loans",
@@ -71,9 +48,9 @@ export default function Home() {
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={localBusinessJsonLd()} />
       <HomeHero />
-      <ProgramFigures />
+      <LoanFinder />
 
-      <div className="wrap stack py-16 lg:py-28">
+      <div className="wrap stack pb-16 lg:pb-24">
         {/* Only when an event is ahead (lib/events.ts). */}
         {events.length > 0 ? (
           <section aria-labelledby="events-h">
@@ -86,17 +63,10 @@ export default function Home() {
           </section>
         ) : null}
 
-        <IndexGrid
-          id="tasks-h"
-          title="Where to start"
-          items={TASKS}
-        />
-
-        <section aria-labelledby="calculators-h">
+        <section id="payment" className="scroll-mt-24" aria-labelledby="calculators-h">
           <SectionHead
             id="calculators-h"
-            title="Calculators"
-            sub="Free, with no sign-up"
+            title="What would the payment be?"
             action={allCalculators}
           />
           <div className="cols mt-6 gap-y-8!">
@@ -113,63 +83,12 @@ export default function Home() {
         </section>
       </div>
 
-      <section aria-labelledby="ask-h" className="on-dark bg-ground">
-        <div className="wrap pt-16 lg:pt-24">
-          <SectionHead
-            id="ask-h"
-            title="Ask Russell"
-            sub={`Free every ${weekdayName()} on Microsoft Teams`}
-          />
-          <div className="cols gap-y-12! pt-8 pb-12 lg:pt-10 lg:pb-20">
-            <div className="flex flex-col lg:col-span-2 lg:pr-12">
-              <h3 className="text-ink-dim">Next session</h3>
-              <p className="h-section mt-3 text-wrap">
-                <NextSessionText />
-              </p>
-              <div className="mt-8 lg:mt-auto lg:pt-12">
-                <p className="max-w-[28rem] text-ink-dim">
-                  It&rsquo;s for Realtors, bankers, investors and CPAs. Bring a loan you&rsquo;re
-                  stuck on and Russell will go through it with you.
-                </p>
-                <Link href="/ask-russell/" className="btn btn-large btn-primary mt-6">
-                  See how to join
-                  <Arrow />
-                </Link>
-              </div>
-            </div>
-            <div className="lg:col-span-2">
-              <h3 className="text-ink-dim">Example questions</h3>
-              {/* On desktop the ticks hang in the gutter, so the questions keep to the column. */}
-              <ul className="ticks mt-4 space-y-5">
-                {EXAMPLE_QUESTIONS.slice(0, 4).map((q) => (
-                  <li
-                    key={q}
-                    className="h-item lg:pl-0! lg:before:-left-6!"
-                  >
-                    {q}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="cols items-center gap-y-4! border-t border-line py-8 lg:py-10">
-            <h3 className="h-item">Buying a home yourself</h3>
-            <p className="max-w-[30rem] text-ink-dim lg:col-span-2">
-              Call or text Russell about the property and the loan.
-            </p>
-            <Link href="/contact/" className="btn btn-key w-fit lg:justify-self-end">
-              Contact Russell
-              <Arrow />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ProgramFigures />
 
       <section aria-labelledby="guides-h" className="wrap py-16 lg:py-28">
         <SectionHead
           id="guides-h"
-          title="Guides"
-          sub="A few to start with"
+          title="Mortgage guides"
           action={
             <Link href="/blog/" className="btn btn-key">
               All {archiveCount} guides
@@ -186,7 +105,7 @@ export default function Home() {
                 {lead.post.title}
               </Link>
             </h3>
-            <p className="h-section text-ink-dim!">{lead.blurb}</p>
+            <p className="mt-4 max-w-[28rem] text-lg text-ink-dim">{lead.blurb}</p>
             <p className="mt-6 flex items-center gap-2 font-medium lg:mt-auto lg:pt-10">
               Read the guide
               <Arrow className="text-ink-dim" />
@@ -230,48 +149,85 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* The hero turned around: photo from the window's left edge to the end of the
-          second column, words on the third and fourth. */}
-      <section
-        aria-labelledby="about-h"
-        className="border-t border-line lg:grid lg:min-h-[46rem] lg:grid-cols-[calc(50%-0.75rem)_minmax(0,1fr)]"
-      >
-        <div className="relative h-[24rem] sm:h-[36rem] lg:h-auto">
-          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized local photo */}
+      <section aria-labelledby="ask-h" className="on-dark bg-ground border-t border-line">
+        <div className="wrap pt-16 lg:pt-24">
+          <SectionHead
+            id="ask-h"
+            title="Ask Russell"
+            sub={`Every ${weekdayName()} on Microsoft Teams`}
+          />
+          <div className="cols gap-y-12! pt-8 pb-12 lg:pt-10 lg:pb-20">
+            <div className="flex flex-col lg:col-span-2 lg:pr-12">
+              <h3 className="text-ink-dim">Next session</h3>
+              <p className="h-section mt-3 text-wrap">
+                <NextSessionText />
+              </p>
+              <div className="mt-8 lg:mt-auto lg:pt-12">
+                <p className="max-w-[28rem] text-ink-dim">
+                  If you’re working on a sale and the financing gets tricky, bring your question
+                  to the call. We’ll talk through it together. Please leave out client names.
+                </p>
+                <Link href="/ask-russell/" className="btn btn-large btn-primary mt-6">
+                  See how to join
+                  <Arrow />
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-2">
+              <h3 className="text-ink-dim">Questions for the call</h3>
+              {/* On desktop the ticks hang in the gutter, so the questions keep to the column. */}
+              <ul className="ticks mt-4 space-y-5">
+                {EXAMPLE_QUESTIONS.slice(0, 4).map((q) => (
+                  <li
+                    key={q}
+                    className="h-item lg:pl-0! lg:before:-left-6!"
+                  >
+                    {q}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="cols items-center gap-y-4! border-t border-line py-8 lg:py-10">
+            <h3 className="h-item">Buying a home?</h3>
+            <p className="max-w-[30rem] text-ink-dim lg:col-span-2">
+              You can call or text me directly about a house you’re looking at.
+            </p>
+            <Link href="/contact/" className="btn btn-key w-fit lg:justify-self-end">
+              Contact Russell
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-h" className="home-about">
+        <div className="wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element -- real office photo */}
           <img
-            src="/media/site/russell-smith-office-bw-720.webp"
-            srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1080w"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1080}
-            height={1080}
+            src="/media/site/russell-smith-mortgage-strategist-office.webp"
+            width={1536}
+            height={2048}
             loading="lazy"
             alt="Russell Smith in his office"
-            className="absolute inset-0 size-full object-cover object-[50%_30%]"
+            className="office-photo"
           />
-        </div>
-        <div className="flex flex-col px-4 pt-12 pb-12 sm:px-6 lg:pt-24 lg:pr-[max(1.5rem,calc(100%-39.25rem))] lg:pb-16 lg:pl-6">
-          <SectionHead
-            id="about-h"
-            title="About Russell"
-            action={
-              <Link href="/about/" className="btn btn-key">
-                More about Russell
-                <Arrow />
-              </Link>
-            }
-          />
-          <p className="h-section mt-8">
-            Russell lives in Whiteville, North Carolina.{" "}
-            <span className="dim">
-              He&rsquo;s known for financing farmland, large acreage and unusual properties.
-            </span>
-          </p>
-          <figure className="mt-12 border-t border-line pt-6 lg:mt-auto">
-            <blockquote className="max-w-[33rem]">
-              &ldquo;{HOME_TESTIMONIAL.body}&rdquo;
-            </blockquote>
-            <figcaption className="mt-3 text-sm text-ink-dim">{HOME_TESTIMONIAL.author}</figcaption>
-          </figure>
+          <div>
+            <h2 id="about-h" className="h-section">I’m Russell Smith.</h2>
+            <p className="mt-5 max-w-[34rem] text-lg">
+              I grew up in southeastern North Carolina and live in Whiteville. I work
+              with people buying their first home and families building on land they’ve
+              owned for years.
+            </p>
+            <Link href="/about/" className="mt-6 inline-flex items-center gap-2 font-medium text-link">
+              More about me <Arrow />
+            </Link>
+            <figure className="mt-8 border-t border-line pt-6">
+              <blockquote className="max-w-[33rem]">“{HOME_TESTIMONIAL.body}”</blockquote>
+              <figcaption className="mt-2 text-sm text-ink-dim">{HOME_TESTIMONIAL.author}</figcaption>
+            </figure>
+            <RatingBadge className="mt-6" />
+          </div>
         </div>
       </section>
     </>

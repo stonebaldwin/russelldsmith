@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 
 const STEPS = [
   {
-    title: "Register if you like",
-    body: "Fill in the short form below. You can put your question on it.",
+    title: "Send a question ahead of time",
+    body: "Use the registration form if you’d like me to take a look before the call.",
   },
   {
     title: "Put it on your calendar",
@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: "Can I submit a question without attending?",
-    a: "Yes. Put it on the registration form and Russell will cover it on the call.",
+    a: "Yes. Send it in with your registration and I’ll cover it on the call.",
   },
   {
     q: "Will sessions be recorded?",
@@ -75,7 +75,7 @@ export default function AskRussellPage() {
       <div>
         <PageHead
           title="Ask Russell"
-          intro={`A free hour on Microsoft Teams every ${weekdayName()}. Realtors, bankers, investors and CPAs bring loan questions and Russell answers them.`}
+          intro={`Every ${weekdayName()} I spend an hour on Teams answering mortgage questions. Bring a deal you’re working on or just listen in. It’s free.`}
         >
           <a href="#register" className="btn btn-primary">
             Register
@@ -157,9 +157,9 @@ export default function AskRussellPage() {
         <SectionHead id="register-h" title="Register" />
         <div className="cols mt-6 gap-y-10!">
           <p className="max-w-[28rem] text-lg lg:col-span-2">
-            You don&rsquo;t have to register. The join link above works without it.{" "}
+            Registration is optional.{" "}
             <span className="dim">
-              If you do, Russell knows you&rsquo;re coming and sees your question ahead of time.
+              Use this form to send me a question or get reminders. Leave out names and private financial details.
             </span>
           </p>
           <div className="lg:col-span-2">
@@ -178,7 +178,7 @@ export default function AskRussellPage() {
           </div>
         ) : (
           <p className="mt-6 max-w-[35rem] text-lg">
-            No recordings yet. <span className="dim">Past sessions will be posted here.</span>
+            No recordings yet.
           </p>
         )}
         <p className="mt-6 text-sm text-ink-dim">

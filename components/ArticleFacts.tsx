@@ -26,11 +26,11 @@ export function ArticleFacts({
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- small static headshot */}
         <img
-          src={AUTHOR.photoBw}
+          src={AUTHOR.photo}
           alt=""
           width={48}
           height={48}
-          className="size-12 shrink-0 rounded-sm"
+          className="size-12 shrink-0 rounded-full"
         />
         <div>
           <p className="font-medium lg:leading-5">{AUTHOR.name}</p>

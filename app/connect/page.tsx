@@ -38,7 +38,7 @@ const FEATURED_PLAYLIST = "PLodXDSBT4h5573or_KBO0OUN_aPuF8QAM";
 const QUICK_LINKS: { label: string; note: string; href: string }[] = [
   {
     label: "About Russell",
-    note: "Mortgage loan officer in Whiteville, NC, 32 years in the business",
+    note: "A little about my family and my work in Whiteville",
     href: "/about/",
   },
   {
@@ -58,7 +58,7 @@ const QUICK_LINKS: { label: string; note: string; href: string }[] = [
   },
   {
     label: "Guides and articles",
-    note: "More than 300, by loan type",
+    note: "Browse by loan type",
     href: "/blog/",
   },
   {
@@ -91,7 +91,7 @@ export default function ConnectPage() {
             alt={AUTHOR.name}
             width={320}
             height={320}
-            className="size-24 shrink-0 rounded-sm lg:size-32"
+            className="size-20 shrink-0 rounded-full lg:size-28"
           />
           <div>
             <h1 className="h-page">{AUTHOR.name}</h1>
@@ -144,7 +144,7 @@ export default function ConnectPage() {
         <section>
           <SectionHead
             title="Videos"
-            sub="Free, and fine to share with your clients"
+            sub="Share a playlist with a client"
             action={
               <a
                 href={`${channel.url}/playlists`}
@@ -167,7 +167,7 @@ export default function ConnectPage() {
               <div className="p-6">
                 <h3 className="h-section is-small">{featured.title.split("|")[0].trim()}</h3>
                 <p className="mt-1 text-ink-dim">
-                  {featured.count} videos. A good one to start with.
+                  {featured.count} videos
                 </p>
               </div>
             </a>

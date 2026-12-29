@@ -54,7 +54,7 @@ export function VideoPlayer({ playlist }: { playlist: Playlist }) {
             <button
               type="button"
               onClick={() => setStarted(true)}
-              aria-label={`Play: ${active.title}`}
+              aria-label={`Play video: ${active.title}`}
               className="group absolute inset-0 h-full w-full cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}

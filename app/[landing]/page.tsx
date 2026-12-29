@@ -46,7 +46,7 @@ const KEYWORDS: Record<string, string[]> = {
 
 /** Per-page heading for the video section (falls back to the page title). */
 const VIDEO_HEADINGS: Record<string, string> = {
-  "investment-property-loans": "Watch: Russell’s real estate investor series",
+  "investment-property-loans": "Real estate investing videos",
 };
 
 export default async function LandingPage({
@@ -97,7 +97,7 @@ export default async function LandingPage({
       {/* Video ahead of the article rail: it's Russell's newest content. */}
       <TopicVideos
         topic={page.slug}
-        heading={VIDEO_HEADINGS[page.slug] ?? `Watch: ${page.title} on video`}
+        heading={VIDEO_HEADINGS[page.slug] ?? `${sentenceCase(page.title)} on video`}
       />
 
       <SectionRail
