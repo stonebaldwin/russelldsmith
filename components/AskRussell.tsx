@@ -41,12 +41,14 @@ function useSession() {
 export function NextSessionText({ className }: { className?: string }) {
   const session = useSession();
   if (!session) return <span className={className}>{slotLabel()}</span>;
-  // Break the line between the date and the time, never inside either.
+  // Lines break after the weekday and before the time, never inside a date.
   const [date, time] = formatSession(session.start).split(" at ");
+  const [weekday, day] = date.split(/, (.*)/);
   return (
     <span className={cn("text-wrap", className)}>
       {session.live ? "Live now: " : ""}
-      {date} <span className="whitespace-nowrap">at {time}</span>
+      {weekday}, <span className="whitespace-nowrap">{day}</span>{" "}
+      <span className="whitespace-nowrap">at {time}</span>
     </span>
   );
 }

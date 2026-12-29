@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Post } from "@/lib/content";
+import { Arrow } from "./Arrow";
 import { ReviewDate } from "./PostMeta";
 
 /** One guide in a list: title and what it covers, with its date on the right. One link. */
@@ -20,7 +21,10 @@ export function ArticleRow({
           <Title className="h-sub text-pretty">{post.title}</Title>
           {blurb ? <p className="line-clamp-2 text-ink-dim lg:line-clamp-1">{blurb}</p> : null}
         </div>
-        <ReviewDate post={post} className="lg:text-base" />
+        <div className="flex items-start justify-between gap-4">
+          <ReviewDate post={post} className="lg:text-base" />
+          <Arrow className="mt-1 text-ink-dim max-lg:hidden" />
+        </div>
       </Link>
     </li>
   );

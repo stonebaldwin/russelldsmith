@@ -7,6 +7,7 @@ import {
   getRelatedPosts,
   categoryLabel,
 } from "@/lib/content";
+import { cn } from "@/lib/cn";
 import { extractToc } from "@/lib/toc";
 import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, lastModified } from "@/lib/seo";
 import { MarkdownBody } from "@/components/MarkdownBody";
@@ -14,7 +15,8 @@ import { AuthorBox } from "@/components/AuthorBox";
 import { ArticleFacts } from "@/components/ArticleFacts";
 import { ArchiveNotice, KeyTakeaways, Sources } from "@/components/ArticleNotes";
 import { MobileTableOfContents, TableOfContents } from "@/components/TableOfContents";
-import { SectionRail } from "@/components/SectionRail";
+import { IndexGrid } from "@/components/IndexGrid";
+import { ReviewDate } from "@/components/PostMeta";
 import { CtaBlock } from "@/components/CtaBlock";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -88,7 +90,7 @@ export default async function ArticlePage({
   ];
 
   return (
-    <article className="wrap pb-16 lg:pb-28">
+    <article className={cn("wrap", post.archived && "pb-16 lg:pb-28")}>
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
 
@@ -105,47 +107,57 @@ export default async function ArticlePage({
         </ol>
       </nav>
 
-      <header className="rule cols gap-y-4! pt-6 pb-8 lg:pt-10 lg:pb-10">
+      <header className="rule cols gap-y-5! pt-6 pb-8 lg:pt-12 lg:pb-12">
         <h1 className="h-page lg:col-span-3">{post.title}</h1>
         {post.description ? (
-          <p className="max-w-[42rem] text-lg text-pretty text-ink-dim lg:col-span-3 lg:col-start-1">
+          <p className="max-w-[42rem] text-[1.0625rem] leading-7 text-balance text-ink-dim lg:col-span-3 lg:col-start-1 lg:text-[1.25rem] lg:leading-[1.875rem]">
             {post.description}
           </p>
         ) : null}
       </header>
       <ArticleFacts post={post} />
+      <MobileTableOfContents items={toc} />
 
       {/* Contents in the first column; everything you read starts at the second. */}
       <div className="cols mt-8 lg:mt-16">
         <aside className="hidden lg:block">
-          <div className="sticky top-24 -ml-4 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-4 pb-4 pl-4">
+          <div className="sticky top-24 -ml-1 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-4 pb-4 pl-1">
             <TableOfContents items={toc} />
           </div>
         </aside>
 
         <div className="mx-auto w-full max-w-[35rem] min-w-0 lg:col-span-2 lg:mx-0 lg:max-w-none">
           <div className="mb-10 space-y-6 empty:hidden">
-            <MobileTableOfContents items={toc} />
             {post.archived ? <ArchiveNotice post={post} /> : null}
             {post.reviewed ? <KeyTakeaways items={post.keyTakeaways} /> : null}
           </div>
 
           <MarkdownBody markdown={post.body} />
 
-          <div className="mt-16 space-y-12">
+          <div className="mt-16 max-w-[40rem] space-y-12 lg:mt-20">
             <Sources items={post.sources} />
             <AuthorBox />
           </div>
         </div>
       </div>
 
-      {post.archived ? null : <CtaBlock className="mt-16 lg:mt-24" />}
-
       {related.length ? (
         <div className="mt-16 lg:mt-28">
-          <SectionRail title="Related guides" posts={related} small />
+          <IndexGrid
+            id="related-h"
+            title="Related guides"
+            items={related.map((p) => ({
+              href: p.url,
+              title: p.title,
+              note: p.description,
+              meta: <ReviewDate post={p} className="mt-3" />,
+            }))}
+            small
+          />
         </div>
       ) : null}
+
+      {post.archived ? null : <CtaBlock className="mt-16 lg:mt-28" />}
     </article>
   );
 }

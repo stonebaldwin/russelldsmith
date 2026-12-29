@@ -32,7 +32,7 @@ export function Stars({ value, className }: { value: number; className?: string 
 export function RatingBadge({ className }: { className?: string }) {
   return (
     <p className={cn("text-sm text-ink-dim", className)}>
-      <Stars value={RATING.value} className="mb-1.5 h-4 w-20" />
+      <Stars value={RATING.value} className="mb-1 h-4 w-20" />
       <a
         href={RATING.url}
         target="_blank"

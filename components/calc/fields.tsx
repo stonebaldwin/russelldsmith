@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { groupDigits, parseNumber } from "@/lib/calc/format";
 import { Chevron } from "@/components/Chevron";
+import { Range } from "./Range";
 import { CHOICE, CHOSEN, NOT_CHOSEN } from "@/components/choice";
 
 /* ------------------------------------------------------------------ */
@@ -196,16 +197,7 @@ export function SliderField({
     <div>
       <Label htmlFor={id}>{label}</Label>
       <NumberInput id={id} value={value} onChange={onChange} suffix={suffix} />
-      <input
-        type="range"
-        aria-label={`${label} slider`}
-        min={min}
-        max={max}
-        step={step}
-        value={Math.min(Math.max(value, min), max)}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="mt-3 h-6 w-full cursor-pointer accent-brand"
-      />
+      <Range label={`${label} slider`} value={value} min={min} max={max} step={step} onChange={onChange} />
       {hint ? <Hint>{hint}</Hint> : null}
     </div>
   );

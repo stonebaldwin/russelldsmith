@@ -110,10 +110,10 @@ export function ResultCard({
   note?: React.ReactNode;
 }) {
   return (
-    <div className="on-dark rounded-sm bg-ground p-6">
+    <div className="on-dark rounded-sm bg-ground p-6 sm:p-8">
       <p className="text-ink-dim">{label}</p>
-      <p className="num mt-1 text-4xl leading-10 font-medium sm:text-[2.75rem] sm:leading-12">{value}</p>
-      {sub ? <p className="mt-2 text-ink-dim">{sub}</p> : null}
+      <p className="num mt-3 text-[2.75rem] leading-none tracking-[-0.06em] sm:text-[4rem]">{value}</p>
+      {sub ? <p className="mt-3 text-ink-dim">{sub}</p> : null}
       {children ? <dl className="mt-8 divide-y divide-line border-t border-line">{children}</dl> : null}
       {note ? <p className="mt-4 border-t border-line pt-4 text-sm text-ink-dim">{note}</p> : null}
     </div>

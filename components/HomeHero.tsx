@@ -1,53 +1,94 @@
 import Link from "next/link";
+import { RATING } from "@/lib/reviews";
+import { AUTHOR, CONTACT } from "@/lib/site";
 import { ApplyLink } from "./ApplyLink";
-import { RatingBadge } from "./RatingBadge";
+import { Arrow } from "./Arrow";
+import { Stars } from "./RatingBadge";
+
+/** Starts on the page grid's left edge at every width: half the window less half of .wrap. */
+const LEFT_HALF = "px-4 sm:px-6 lg:pl-[max(1.5rem,calc(100%-38.5rem))]";
 
 /**
- * Homepage introduction, in Russell's own voice, beside his portrait.
+ * Homepage introduction, in Russell's own voice, beside his portrait. On a
+ * desktop the two halves fill the first screen, and the portrait's dark half
+ * runs on into the band of figures below it.
  * TODO(verification): Russell confirms the 32 years and the three states.
  */
 export function HomeHero() {
   return (
-    <section>
-      <div className="rule pt-12 pb-8 lg:pt-20 lg:pb-10">
-        <h1 className="h-page">
-          Buying a home in the Carolinas or Virginia?{" "}
-          <span className="dim block">Start with a straight answer.</span>
+    <section className="grid lg:min-h-[clamp(40rem,calc(100svh-4rem),53rem)] lg:grid-cols-2 lg:grid-rows-[1fr_auto]">
+      <div className={`${LEFT_HALF} py-12 lg:self-center`}>
+        <h1 className="h-display">
+          Buying a home in the Carolinas or&nbsp;Virginia?{" "}
+          <span className="dim block">Start with a straight&nbsp;answer.</span>
         </h1>
+        <p className="mt-6 max-w-[32rem] text-[1.0625rem] leading-7 lg:mt-8">
+          I&rsquo;m Russell Smith.{" "}
+          <span className="dim">
+            I&rsquo;ve spent 32 years working out mortgages for first-time buyers, veterans, farm
+            owners and people building on their own land. Read the guides, run your numbers, or ask
+            me.
+          </span>
+        </p>
+        <div className="mt-8 flex flex-wrap gap-2">
+          <ApplyLink className="btn btn-large btn-primary">
+            Ask Russell a question
+            <Arrow className="max-sm:hidden" />
+          </ApplyLink>
+          <Link href="/mortgage-calculators/" className="btn btn-large btn-key">
+            Run your numbers
+          </Link>
+        </div>
       </div>
 
-      <div className="cols pt-6">
-        <div className="flex flex-col gap-8 md:max-lg:flex-row md:max-lg:items-end md:max-lg:justify-between lg:col-span-2">
-          <div className="max-w-[30rem]">
-            <p>
-              I&rsquo;m Russell Smith.{" "}
-              <span className="dim">
-                I&rsquo;ve spent 32 years working out mortgages for first-time buyers, veterans, farm
-                owners and people building on their own land. Read the guides, run your numbers, or
-                ask me.
-              </span>
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <ApplyLink className="btn btn-primary">Ask Russell a question</ApplyLink>
-              <Link href="/mortgage-calculators/" className="btn btn-key">
-                Run your numbers
-              </Link>
-            </div>
-          </div>
-          <RatingBadge className="lg:mt-auto" />
-        </div>
-
+      <div className="on-dark relative h-[27rem] overflow-hidden bg-ground sm:h-[36rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto">
+        {/* Kept centered on his face; the photo's own ground is the panel's #0a0a0a. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
         <img
-          src="/media/site/russell-smith-portrait-640.webp"
-          srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
-          sizes="(min-width: 1280px) 604px, (min-width: 1024px) 50vw, 100vw"
-          width={1100}
-          height={900}
-          alt="Russell Smith, smiling, sitting on a gray sofa in his office"
+          src="/media/site/russell-smith-studio-1024.webp"
+          srcSet="/media/site/russell-smith-studio-1024.webp 1024w, /media/site/russell-smith-studio.webp 2048w"
+          sizes="(min-width: 1024px) 1040px, (min-width: 640px) 715px, 536px"
+          width={2048}
+          height={1650}
+          alt="Russell Smith, smiling, in an open-collared checked shirt"
           fetchPriority="high"
-          className="aspect-[11/9] w-full rounded-sm object-cover object-[50%_20%] lg:col-span-2"
+          className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-[54%] sm:-translate-x-[59.6%]"
         />
+        <p className="absolute top-6 left-4 text-sm sm:left-6">
+          {AUTHOR.name}
+          <span className="block text-ink-dim">
+            {AUTHOR.role}
+            <br />
+            NMLS #{AUTHOR.nmls}
+          </span>
+        </p>
+      </div>
+
+      {/* Two whole-cell links, on one line that runs up to the portrait. */}
+      <div className={LEFT_HALF}>
+        <div className="tiles border-line *:after:border-b-0 lg:-mr-6 lg:border-t">
+          <div className="tile gap-1 max-sm:border-b max-sm:border-line">
+            <p className="text-sm text-ink-dim">
+              {RATING.count.toLocaleString("en-US")} reviews on {RATING.source}
+            </p>
+            <a
+              href={RATING.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cell-link h-item flex flex-wrap items-center gap-x-3"
+            >
+              {RATING.value} out of {RATING.max}
+              <Stars value={RATING.value} className="h-4 w-20" />
+              <span className="sr-only">on {RATING.source}</span>
+            </a>
+          </div>
+          <div className="tile gap-1">
+            <p className="text-sm text-ink-dim">Call or text</p>
+            <a href={CONTACT.phoneHref} className="cell-link h-item w-fit">
+              {CONTACT.phone}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

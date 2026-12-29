@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: Strong level, light. Neutral greys carry the page and */
-/* one blue does the signalling (ticks, links, selected items, the main */
-/* button). Ratios are WCAG 2.2 on white; text needs 4.5:1.             */
+/* Design tokens. White bands and full-bleed #0a0a0a bands take turns;  */
+/* hairlines do the dividing, and one blue does the signalling (ticks,  */
+/* links, selected items, the main button). Ratios are WCAG 2.2 on      */
+/* white; text needs 4.5:1.                                             */
 /* ------------------------------------------------------------------ */
 :root {
   --ground: #fff;
@@ -21,24 +22,30 @@
   --brand: #00589d; /* 7.29, and 6.11 on --card-hover */
   --brand-hover: #004a84; /* white on it: 9.05 */
   --link: var(--brand);
+  --tick: var(--brand);
+  --shade: #f6f6f6; /* hovered tiles and table rows; links on it: 6.75 */
   --danger: #b3261e; /* 6.54 */
   --warn: #7a5300; /* 6.82 */
   --radius: 4px;
   --settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* A dark panel swaps the ink and the paper. Everything inside follows. */
+/* A dark band or panel swaps the ink and the paper. Everything inside follows.
+   #00589d is only 2.7:1 here, so links and ticks use a lighter tint of it.
+   #00589d stays the fill of the main button, with white words on it. */
 .on-dark {
   --ground: #0a0a0a;
   --deck: #0a0a0a;
   --card: #0a0a0a;
   --card-hover: #1f1f1f;
   --well: #292929;
-  --line: rgb(255 255 255 / 14%);
+  --line: rgb(255 255 255 / 12%);
   --line-strong: rgb(255 255 255 / 24%);
   --ink: #fff;
-  --ink-dim: rgb(255 255 255 / 66%);
-  --link: #fff;
+  --ink-dim: rgb(255 255 255 / 66%); /* 8.6 */
+  --link: #5eb0ff; /* 8.6, and 8.0 on --shade */
+  --tick: #5eb0ff;
+  --shade: #141414;
   color: var(--ink);
 }
 
@@ -59,6 +66,8 @@
   --color-ink-dim: var(--ink-dim);
   --color-main: var(--main);
   --color-on-main: var(--on-main);
+  --color-link: var(--link);
+  --color-shade: var(--shade);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-danger: var(--danger);
@@ -69,9 +78,10 @@
   --default-transition-timing-function: var(--settle);
 }
 
-/* Four sizes of text: 44/48 page titles, 32/40 section titles, 15/24 normal
-   (16/26 in articles) and 13/20 small. Titles step down to 36/40 and 26/32 on
-   phones and inside articles. The CMS keeps its own small steps (admin.css). */
+/* The type steps: 68/68 opening line on the homepage, 52/56 page titles, 32/40
+   section titles, 20/26 tile titles, 15/24 normal (17/28 in articles) and 13/20
+   small. Titles step down on phones. Figures are JetBrains Mono at the size the
+   number needs. The CMS keeps its own small steps (admin.css). */
 @theme {
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.25rem;
@@ -124,16 +134,31 @@
     margin-top: 4rem;
   }
 
+  .h-display,
   .h-page,
-  .h-section {
+  .h-section,
+  .h-item {
     font-weight: 500;
-    letter-spacing: -0.022em;
     color: var(--ink);
     text-wrap: balance;
+  }
+  .h-display {
+    font-size: 2.625rem;
+    line-height: 2.75rem;
+    letter-spacing: -0.04em;
   }
   .h-page {
     font-size: 2.25rem;
     line-height: 2.5rem;
+    letter-spacing: -0.032em;
+  }
+  .h-section {
+    letter-spacing: -0.024em;
+  }
+  .h-item {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+    letter-spacing: -0.016em;
   }
   .h-section {
     font-size: 1.625rem;
@@ -162,9 +187,13 @@
     .stack > :not(script) ~ :not(script) {
       margin-top: 7rem;
     }
+    .h-display {
+      font-size: clamp(3.25rem, 4.72vw, 4.5rem);
+      line-height: 1;
+    }
     .h-page {
-      font-size: 2.75rem;
-      line-height: 3rem;
+      font-size: 3.25rem;
+      line-height: 3.5rem;
     }
     .h-section:not(.is-small) {
       font-size: 2rem;
@@ -184,7 +213,206 @@
     bottom: -1px;
     width: 8px;
     height: 2px;
-    background: var(--brand);
+    background: var(--tick);
+  }
+
+  /* A dark band inside a page column, painted out to both edges of the window.
+     The shadow adds no width, so nothing scrolls sideways. */
+  .bleed {
+    background: var(--ground);
+    box-shadow: 0 0 0 100vmax var(--ground);
+    /* One pixel in, so the band and its shadow share a single clean edge. */
+    clip-path: inset(1px -100vmax);
+    padding-block: 4rem;
+  }
+  /* Outranks the page's own pb- utility: a closing band meets the footer. */
+  .stack:has(> .bleed:last-child) {
+    padding-bottom: 0 !important;
+  }
+
+  /* Tiles joined by hairlines. Text sits on the page's columns; each divider
+     runs down the left edge of the gutter, and the shade fills divider to
+     divider. The --1 to --4 classes say how many go across on desktop. */
+  .tiles {
+    display: grid;
+    column-gap: 1.5rem;
+  }
+  .tile {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.25rem;
+  }
+  .tile::before,
+  .tile::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .tile::before {
+    inset: 0 -1rem;
+    transition: background-color 150ms var(--settle);
+  }
+  .tile::after {
+    inset: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tile:has(.cell-link:active)::before {
+    background: var(--shade);
+  }
+  @media (hover: hover) {
+    .tile:has(.cell-link:hover)::before {
+      background: var(--shade);
+    }
+  }
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tile {
+      padding: 1.5rem 1.5rem 1.5rem 0;
+    }
+    .tile::before {
+      inset: 0 0 0 -1.5rem;
+    }
+    .tile:nth-child(even)::after {
+      left: -1.5rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+  @media (min-width: 1024px) {
+    .bleed {
+      padding-block: 6rem;
+    }
+    .tiles-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tiles-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    :is(.tiles-3, .tiles-4) > .tile::after {
+      left: -1.5rem;
+      border-left: 1px solid var(--line);
+    }
+    .tiles-3:not(.is-inset) > .tile:nth-child(3n + 1)::after,
+    .tiles-4 > .tile:nth-child(4n + 1)::after {
+      left: 0;
+      border-left: 0;
+    }
+  }
+
+  /* The guide that leads the homepage list: one wide tile. */
+  .lead-guide {
+    padding: 2rem 0;
+  }
+  .tile.lead-guide::before {
+    inset-inline: -1rem;
+  }
+  .tile.lead-guide::after {
+    left: 0;
+    border-left: 0;
+  }
+  @media (min-width: 1024px) {
+    .lead-guide {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      padding: 0;
+    }
+    .tile.lead-guide::before {
+      inset-inline: -1.5rem;
+    }
+  }
+
+  /* The homepage figures: two limits across the top, four fees under them. */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .figures .tile {
+    padding-right: 0;
+  }
+  .figures .is-large {
+    grid-column: span 2;
+  }
+  .figure {
+    margin-block: 1.5rem 0.75rem;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    /* The digits carry their own side space; this puts them on the column edge. */
+    text-indent: -0.07em;
+  }
+  .is-large .figure {
+    font-size: clamp(3.75rem, 17vw, 5.5rem);
+  }
+  .figures .tile::after {
+    left: 0;
+    border-left: 0;
+  }
+  @media (max-width: 1023px) {
+    .figures .tile:not(.is-large):nth-child(even)::after {
+      left: -0.75rem;
+      border-left: 1px solid var(--line);
+    }
+    .figures .tile:nth-child(n + 5)::after {
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .figures {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .figures .tile {
+      padding: 1.5rem 1.5rem 2rem 0;
+    }
+    .figures .tile:nth-child(n + 3) {
+      padding-bottom: 4rem;
+    }
+    .figures .tile:not(:first-child, :nth-child(3))::after {
+      left: -1.5rem;
+      border-left: 1px solid var(--line);
+    }
+    .figures .tile:nth-child(n + 3)::after {
+      border-bottom: 0;
+    }
+    .figure {
+      margin-block: 4rem 1rem;
+      font-size: clamp(3rem, 4.45vw, 4.25rem);
+    }
+    .is-large .figure {
+      margin-block: 5rem 1.25rem;
+      font-size: clamp(5.25rem, 7.6vw, 7rem);
+    }
+  }
+
+  /* An arrow says where a link goes, and leans that way when you point at it. */
+  .arrow {
+    flex-shrink: 0;
+    transition:
+      transform 150ms var(--settle),
+      color 150ms var(--settle);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(a, button):hover > .arrow,
+    :is(a, button):hover > * > .arrow,
+    .tile:has(.cell-link:hover) .arrow {
+      transform: translateX(3px);
+    }
+    :is(a, button):hover > .arrow.is-out,
+    :is(a, button):hover > * > .arrow.is-out,
+    .tile:has(.cell-link:hover) .arrow.is-out {
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (hover: hover) {
+    a.row:hover .arrow,
+    .tile:has(.cell-link:hover) .arrow {
+      color: var(--link);
+    }
   }
 
   /* A row that is one link: name on the left, a few quiet words on the right.
@@ -208,28 +436,55 @@
     transition: background-color 150ms var(--settle);
   }
   a.row:active::before {
-    background: var(--card-hover);
+    background: var(--shade);
   }
   @media (hover: hover) {
     a.row:hover::before {
-      background: var(--card-hover);
+      background: var(--shade);
     }
   }
 
-  /* A cell that is one link. Cells join with a 1px gap; nothing floats. */
+  /* Question, short name, arrow. On phones the name drops under the question. */
+  .calc-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .calc-row > p {
+    grid-row: 2;
+  }
+  .calc-row > .arrow {
+    grid-area: 1 / 2 / span 2;
+  }
+  @media (min-width: 640px) {
+    .calc-row {
+      grid-template-columns: minmax(0, 1fr) 10rem auto;
+    }
+    .calc-row > p,
+    .calc-row > .arrow {
+      grid-area: auto;
+    }
+  }
+
+  /* A framed cell. Cells join along 1px lines; nothing floats and nothing is
+     filled in grey. */
   .cells {
     display: grid;
     gap: 1px;
     overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: var(--line);
   }
   .cell {
     position: relative;
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
-    background: var(--card);
+    background: var(--ground);
     transition: background-color 150ms var(--settle);
+  }
+  :not(.cells, li) > .cell:not(.on-dark) {
+    border: 1px solid var(--line);
   }
   .cell-link::after {
     content: "";
@@ -238,12 +493,12 @@
   }
   a.cell:active,
   .cell:has(.cell-link:active) {
-    background: var(--card-hover);
+    background: var(--shade);
   }
   @media (hover: hover) {
     a.cell:hover,
     .cell:has(.cell-link:hover) {
-      background: var(--card-hover);
+      background: var(--shade);
     }
   }
   a.cell:focus-visible {
@@ -254,6 +509,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.375rem 1rem;
     border-radius: var(--radius);
@@ -262,12 +518,18 @@
     line-height: 1.5rem;
     text-align: center;
     white-space: nowrap;
-    transition: background-color 150ms var(--settle);
+    transition:
+      background-color 150ms var(--settle),
+      box-shadow 150ms var(--settle);
   }
   @media (min-width: 1024px) and (pointer: fine) {
     .btn {
       min-height: 2.25rem;
       padding-inline: 0.875rem;
+    }
+    .btn-large {
+      min-height: 2.75rem;
+      padding-inline: 1.125rem;
     }
   }
   .btn-primary {
@@ -275,7 +537,7 @@
     color: #fff;
   }
   .btn-key {
-    background: var(--well);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
     color: var(--ink);
   }
   .btn-invert {
@@ -287,10 +549,8 @@
       background: var(--brand-hover);
     }
     .btn-key:hover {
-      background: #d8d8d8;
-    }
-    .on-dark .btn-key:hover {
-      background: #3b3b3b;
+      background: var(--shade);
+      box-shadow: inset 0 0 0 1px var(--ink);
     }
     .btn-invert:hover {
       background: #e4e4e4;
@@ -332,12 +592,67 @@
     outline: 2px solid var(--brand);
     outline-offset: -1px;
   }
+  /* The same chevron as the menus, in place of the browser's own. */
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%230a0a0a' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
   .field[aria-invalid="true"] {
     border-color: var(--danger);
   }
   .field-label {
     font-weight: 500;
     color: var(--ink);
+  }
+
+  /* A slider: a thin track, a blue fill and a square handle. The input itself is
+     44px tall, so it is easy to grab. The fill is a separate element. */
+  .range {
+    position: relative;
+    height: 2.75rem;
+  }
+  .range > span {
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 0;
+    height: 2px;
+    pointer-events: none;
+  }
+  .range > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range > input::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.75rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--brand);
+    transition: background-color 150ms var(--settle);
+  }
+  .range > input::-moz-range-thumb {
+    width: 0.75rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--brand);
+  }
+  .range > input:hover::-webkit-slider-thumb,
+  .range > input:active::-webkit-slider-thumb {
+    background: var(--ink);
+  }
+  .range > input:focus-visible {
+    outline-offset: -4px;
   }
 
   /* Limits, rates, fees and calculator results. */
@@ -389,8 +704,10 @@
   padding-right: 0;
 }
 .data-table thead th {
-  padding-block: 0.5rem;
-  border-bottom-color: var(--ink);
+  padding-block: 0.625rem;
+  border-bottom: 0;
+  /* A shadow, because a collapsed border does not travel with a sticky heading. */
+  box-shadow: inset 0 -1px 0 var(--ink);
   vertical-align: bottom;
   font-size: 0.8125rem;
   line-height: 1.25rem;
@@ -410,6 +727,26 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
   white-space: nowrap;
+}
+@media (hover: hover) {
+  .data-table tbody tr {
+    transition: background-color 150ms var(--settle);
+  }
+  .data-table tbody tr:hover {
+    background: var(--shade);
+  }
+}
+/* Desktop: the column headings stay in view, under the site header, down a long table. */
+@media (min-width: 1024px) {
+  .table-scroll {
+    overflow: visible;
+  }
+  .data-table thead th {
+    position: sticky;
+    top: 4rem;
+    z-index: 1;
+    background: var(--ground);
+  }
 }
 .data-table abbr[title] {
   text-decoration: none;
@@ -433,12 +770,12 @@
 
 /* ------------------------------------------------------------------ */
 /* Article body: rendered post markdown.                               */
-/* 35rem at 16px runs about 70 characters to the line.                 */
+/* 35rem at 17px runs about 66 characters to the line.                 */
 /* ------------------------------------------------------------------ */
 .article-body {
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.75rem;
   overflow-wrap: break-word;
 }
 .article-body > :not(.table-scroll) {
@@ -457,14 +794,20 @@
   scroll-margin-top: 6rem;
 }
 .article-body h2 {
-  margin-top: 3.5rem;
-  font-size: 1.625rem;
-  line-height: 2rem;
-  letter-spacing: -0.022em;
+  margin-top: 4rem;
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  letter-spacing: -0.026em;
 }
 .article-body :is(h3, h4) {
   margin-top: 2.5rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  letter-spacing: -0.016em;
+}
+.article-body h4 {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
 }
 .article-body > :first-child {
   margin-top: 0;
@@ -547,13 +890,13 @@
   color: var(--ink-dim);
 }
 .article-body .table-scroll {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 .article-body .table-scroll + * {
   margin-top: 1.5rem;
 }
 .article-body .table-scroll + :is(h2, h3) {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
 }
 /* On desktop a table with five or more columns spans columns 2-4 cleanly. */
 @media (min-width: 1024px) {
@@ -609,10 +952,13 @@
   transform: rotate(180deg);
 }
 
-/* /ask-russell/ and /events/: smooth-scroll the Register and Calendar jumps. */
+/* Smooth jumps where a page links down to its own sections: Register and Calendar
+   on /ask-russell/ and /events/, and the contents list beside an article. Next
+   turns it off while changing pages (data-scroll-behavior in the root layout). */
 @media (prefers-reduced-motion: no-preference) {
   html:has(#ask-russell),
-  html:has(#events) {
+  html:has(#events),
+  html:has(.article-body) {
     scroll-behavior: smooth;
   }
 }

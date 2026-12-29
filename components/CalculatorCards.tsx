@@ -6,19 +6,28 @@ import {
   getCalculators,
   type Calculator,
 } from "@/lib/calculators";
+import { cn } from "@/lib/cn";
+import { Arrow } from "./Arrow";
 import { SectionHead } from "./SectionHead";
 
-function CalculatorRows({ list }: { list: Calculator[] }) {
+/** Each calculator by the question it answers, then its short name. */
+export function CalculatorRows({
+  list,
+  className,
+  rowClassName,
+}: {
+  list: Calculator[];
+  className?: string;
+  rowClassName?: string;
+}) {
   return (
-    <ul className="rows">
+    <ul className={cn("rows", className)}>
       {list.map((c) => (
         <li key={c.slug}>
-          <Link
-            href={calculatorPath(c.slug)}
-            className="row grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-4"
-          >
-            <h3 className="h-sub sm:col-span-3">{c.answers}</h3>
-            <p className="text-ink-dim max-sm:text-right">{c.nav}</p>
+          <Link href={calculatorPath(c.slug)} className={cn("row calc-row", rowClassName)}>
+            <h3 className="h-sub">{c.answers}</h3>
+            <p className="text-ink-dim">{c.nav}</p>
+            <Arrow className="text-ink-dim" />
           </Link>
         </li>
       ))}
@@ -26,9 +35,10 @@ function CalculatorRows({ list }: { list: Calculator[] }) {
   );
 }
 
-const allCalculators = (
+export const allCalculators = (
   <Link href={`${CALCULATORS_ROOT}/`} className="btn btn-key">
     All calculators
+    <Arrow />
   </Link>
 );
 
