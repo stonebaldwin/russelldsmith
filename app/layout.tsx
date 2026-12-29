@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Besley, Public_Sans } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -8,14 +8,15 @@ import { ChromeGate } from "@/components/ChromeGate";
 import { ADSENSE_ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 
-// Both faces are variable fonts, downloaded and self-hosted at build time.
-const besley = Besley({
-  variable: "--font-besley",
+// Both are variable fonts, downloaded and self-hosted at build time. The mono
+// is only for figures: limits, rates, fees and calculator results.
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
 });
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -58,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${besley.variable} ${publicSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content

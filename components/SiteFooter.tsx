@@ -20,17 +20,16 @@ const SITE_LINKS = [
   { label: "Privacy policy", href: "/privacy/" },
 ];
 
+const QUIET_LINK = "inline-block py-1 text-ink-dim hover:text-ink";
+
 function FooterList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className="font-serif text-lg font-semibold text-white">{title}</h2>
-      <ul className="mt-3">
+      <h2 className="h-sub">{title}</h2>
+      <ul className="mt-2">
         {links.map((l) => (
           <li key={l.href}>
-            <Link
-              href={l.href}
-              className="inline-block py-1.5 text-base text-accent-light hover:text-white hover:underline hover:underline-offset-3"
-            >
+            <Link href={l.href} className={QUIET_LINK}>
               {l.label}
             </Link>
           </li>
@@ -43,22 +42,22 @@ function FooterList({ title, links }: { title: string; links: { label: string; h
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="on-dark bg-accent-deep text-accent-light">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1fr_1fr]">
-          <div>
-            <p className="font-serif text-2xl font-bold tracking-[-0.02em] text-white">{SITE.wordmark}</p>
-            <p className="mt-3 max-w-xs text-base">
+    <footer className="overflow-hidden border-t border-line">
+      <div className="wrap pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          <div className="max-lg:col-span-2">
+            <p className="h-sub">{SITE.wordmark}</p>
+            <p className="mt-3 max-w-60 text-ink-dim">
               Home loan guides and tools for buyers in North Carolina, South Carolina and Virginia.
             </p>
-            <p className="mt-4 text-base">
-              <a href={CONTACT.phoneHref} className="link">
+            <p className="mt-3">
+              <a href={CONTACT.phoneHref} className={QUIET_LINK}>
                 {CONTACT.phone}
               </a>
             </p>
             {CONTACT.email && CONTACT.emailHref ? (
-              <p className="mt-1 text-base">
-                <a href={CONTACT.emailHref} className="link break-words">
+              <p>
+                <a href={CONTACT.emailHref} className={`${QUIET_LINK} break-words`}>
                   {CONTACT.email}
                 </a>
               </p>
@@ -72,31 +71,42 @@ export function SiteFooter() {
         {/* Individual licensing and educational disclosure.
             TODO(compliance): NMLS #78989, the job title and the Equal Housing Lender
             notice are pending sign-off. Wording lives in lib/site.ts. */}
-        <div className="mt-12 border-t border-line-dark pt-8">
-          <div className="flex items-start gap-4">
+        <div className="rule mt-16" />
+        <div className="cols pt-6 text-sm text-ink-dim">
+          <p className="flex items-start gap-3 text-ink">
             {/* eslint-disable-next-line @next/next/no-img-element -- neutral Equal Housing Lender mark */}
             <img
               src="/media/site/equal-housing-lender.png"
               alt=""
-              className="mt-0.5 h-8 w-auto shrink-0 brightness-0 invert"
+              className="mt-0.5 h-8 w-auto shrink-0 brightness-0"
             />
-            <p className="text-base font-medium text-white">
+            <span>
               {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.equalHousing}.
-            </p>
-          </div>
-          <p className="mt-5 max-w-4xl text-sm text-mist">{COMPLIANCE.disclaimer}</p>
-          <div className="mt-6 flex flex-col gap-1 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {year} {SITE.wordmark}
-            </p>
-            <p>
-              Built by{" "}
-              <a href="https://solagon.com" target="_blank" rel="noopener noreferrer" className="link">
-                Solagon
-              </a>
-            </p>
-          </div>
+            </span>
+          </p>
+          <p className="lg:col-span-2">{COMPLIANCE.disclaimer}</p>
+          <p>
+            © {year} {SITE.wordmark}. Built by{" "}
+            <a
+              href="https://solagon.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-line-strong underline-offset-3 hover:text-ink"
+            >
+              Solagon
+            </a>
+          </p>
         </div>
+
+        {/* eslint-disable-next-line @next/next/no-img-element -- the site name as an outline, drawn by scripts/gen-wordmark.ts */}
+        <img
+          src="/media/site/wordmark-outline.svg"
+          alt=""
+          width={1232}
+          height={134}
+          loading="lazy"
+          className="-mx-1 mt-16 mb-8 h-auto w-[calc(100%+8px)] max-w-none lg:mt-28 lg:mb-10"
+        />
       </div>
     </footer>
   );

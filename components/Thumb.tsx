@@ -20,7 +20,7 @@ export function Thumb({
   priority?: boolean;
 }) {
   return (
-    <div className={cn("overflow-hidden bg-accent-light", className)} style={{ aspectRatio: ratio }}>
+    <div className={cn("overflow-hidden bg-card", className)} style={{ aspectRatio: ratio }}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element -- static local images, no next/image optimizer dependency at launch
         <img

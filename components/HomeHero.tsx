@@ -8,36 +8,47 @@ import { RatingBadge } from "./RatingBadge";
  */
 export function HomeHero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_29.375rem] lg:gap-16 lg:pt-14 lg:pb-16">
-      <div>
-        <h1 className="h-home">
-          Buying a home in the Carolinas or Virginia? Start with a straight answer.
+    <section>
+      <div className="rule pt-12 pb-8 lg:pt-20 lg:pb-10">
+        <h1 className="h-page">
+          Buying a home in the Carolinas or Virginia?{" "}
+          <span className="dim lg:block">Start with a straight answer.</span>
         </h1>
-        <p className="lead mt-6 max-w-[34em]">
-          I&rsquo;m Russell Smith. I&rsquo;ve spent 32 years working out mortgages for first-time
-          buyers, veterans, farm owners and people building on their own land. Read the guides, run
-          your numbers, or ask me.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <ApplyLink className="btn btn-primary">Ask Russell a question</ApplyLink>
-          <Link href="/mortgage-calculators/" className="link inline-flex min-h-11 items-center font-medium">
-            Run your numbers
-          </Link>
-        </div>
-        <RatingBadge className="mt-8" />
       </div>
 
-      {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
-      <img
-        src="/media/site/russell-smith-portrait-640.webp"
-        srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
-        sizes="(min-width: 1024px) 526px, 100vw"
-        width={1100}
-        height={900}
-        alt="Russell Smith, smiling, sitting on a gray sofa in his office"
-        fetchPriority="high"
-        className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:aspect-auto lg:h-[27rem]"
-      />
+      <div className="cols pt-6">
+        <div className="flex flex-col gap-8 md:max-lg:flex-row md:max-lg:items-start md:max-lg:justify-between">
+          <div className="max-w-[35rem]">
+            <p>
+              I&rsquo;m Russell Smith.{" "}
+              <span className="dim">
+                I&rsquo;ve spent 32 years working out mortgages for first-time buyers, veterans, farm
+                owners and people building on their own land. Read the guides, run your numbers, or
+                ask me.
+              </span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <ApplyLink className="btn btn-primary">Ask Russell a question</ApplyLink>
+              <Link href="/mortgage-calculators/" className="btn btn-key">
+                Run your numbers
+              </Link>
+            </div>
+          </div>
+          <RatingBadge className="lg:mt-auto" />
+        </div>
+
+        {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
+        <img
+          src="/media/site/russell-smith-portrait-640.webp"
+          srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
+          sizes="(min-width: 1280px) 918px, (min-width: 1024px) 75vw, 100vw"
+          width={1100}
+          height={900}
+          alt="Russell Smith, smiling, sitting on a gray sofa in his office"
+          fetchPriority="high"
+          className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] sm:aspect-video lg:col-span-3 lg:object-[50%_30%]"
+        />
+      </div>
     </section>
   );
 }

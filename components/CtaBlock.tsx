@@ -1,6 +1,6 @@
-import { CTA } from "@/lib/site";
-import { cn } from "@/lib/cn";
+import { CONTACT, CTA } from "@/lib/site";
 import { ApplyLink } from "./ApplyLink";
+import { SectionHead } from "./SectionHead";
 
 /** The one next step at the end of a page. */
 export function CtaBlock({
@@ -13,10 +13,14 @@ export function CtaBlock({
   className?: string;
 }) {
   return (
-    <aside className={cn("border-t border-line pt-8", className)}>
-      <h2 className="h-section">{title}</h2>
-      <p className="mt-3 max-w-xl text-lg text-ink-soft">{body}</p>
-      <ApplyLink className="btn btn-primary mt-5">{CTA.label}</ApplyLink>
+    <aside className={className}>
+      <SectionHead title={title} sub={body} small />
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <ApplyLink className="btn btn-primary">{CTA.label}</ApplyLink>
+        <a href={CONTACT.phoneHref} className="btn btn-key">
+          {CONTACT.phone}
+        </a>
+      </div>
     </aside>
   );
 }

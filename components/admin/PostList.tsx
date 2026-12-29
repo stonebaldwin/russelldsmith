@@ -52,7 +52,7 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
       {/* Controls */}
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <div className="relative flex-1 min-w-[220px]">
-          <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="1.7">
+          <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim" fill="none" stroke="currentColor" strokeWidth="1.7">
             <circle cx="9" cy="9" r="6" />
             <path d="M14 14l3 3" strokeLinecap="round" />
           </svg>
@@ -60,13 +60,13 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search posts…"
-            className="w-full rounded-lg border border-line bg-white py-2 pl-9 pr-3 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-sm border border-line bg-ground py-2 pl-9 pr-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           />
         </div>
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value as typeof status)}
-          className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink-soft outline-none focus:border-accent"
+          className="rounded-sm border border-line bg-ground px-3 py-2 text-sm text-ink-dim outline-none focus:border-brand"
         >
           <option value="all">All statuses</option>
           <option value="published">Published</option>
@@ -75,7 +75,7 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="max-w-[200px] rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink-soft outline-none focus:border-accent"
+          className="max-w-[200px] rounded-sm border border-line bg-ground px-3 py-2 text-sm text-ink-dim outline-none focus:border-brand"
         >
           <option value="all">All categories</option>
           {categories.map((c) => (
@@ -87,10 +87,10 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
       </div>
 
       {/* Table */}
-      <div className="admin-scroll overflow-x-auto rounded-xl border border-line bg-white">
+      <div className="admin-scroll overflow-x-auto rounded-sm border border-line bg-ground">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
+            <tr className="border-b border-line text-xs text-ink-dim">
               <th className="px-4 py-3 font-semibold">Title</th>
               <th className="px-4 py-3 font-semibold">Status</th>
               <th className="px-4 py-3 font-semibold">Categories</th>
@@ -100,45 +100,45 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
           </thead>
           <tbody>
             {filtered.map((p) => (
-              <tr key={p.slug} className="border-b border-line/70 last:border-0 hover:bg-accent-pale/40">
+              <tr key={p.slug} className="border-b border-line/70 last:border-0 hover:bg-card-hover/40">
                 <td className="px-4 py-3">
-                  <Link href={`/admin/posts/${p.slug}/edit`} className="font-medium text-ink hover:text-accent">
+                  <Link href={`/admin/posts/${p.slug}/edit`} className="font-medium text-ink hover:text-brand">
                     {p.title || p.slug}
                   </Link>
-                  <div className="mt-0.5 font-mono text-xs text-muted">/{p.slug}/</div>
+                  <div className="mt-0.5 font-mono text-xs text-ink-dim">/{p.slug}/</div>
                 </td>
                 <td className="px-4 py-3">
                   {p.draft ? (
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Draft</span>
+                    <span className="rounded-sm bg-well px-2 py-0.5 text-xs font-medium text-ink">Draft</span>
                   ) : (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Published</span>
+                    <span className="rounded-sm bg-card px-2 py-0.5 text-xs font-medium text-brand">Published</span>
                   )}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-1">
                     {(p.categories ?? []).slice(0, 3).map((c) => (
-                      <span key={c} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-ink-soft">
+                      <span key={c} className="rounded-sm bg-card px-1.5 py-0.5 text-xs text-ink-dim">
                         {categoryLabel(c)}
                       </span>
                     ))}
                     {(p.categories?.length ?? 0) > 3 ? (
-                      <span className="text-xs text-muted">+{(p.categories!.length ?? 0) - 3}</span>
+                      <span className="text-xs text-ink-dim">+{(p.categories!.length ?? 0) - 3}</span>
                     ) : null}
                   </div>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-ink-soft">{p.date || "—"}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-ink-dim">{p.date || "—"}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-1">
-                    <Link href={`/admin/posts/${p.slug}/edit`} className="rounded-md p-1.5 text-muted hover:bg-accent-pale hover:text-accent" title="Edit">
+                    <Link href={`/admin/posts/${p.slug}/edit`} className="rounded-sm p-1.5 text-ink-dim hover:bg-card-hover hover:text-brand" title="Edit">
                       <EditIcon />
                     </Link>
-                    <a href={`/blog/${p.slug}/`} target="_blank" rel="noreferrer" className="rounded-md p-1.5 text-muted hover:bg-accent-pale hover:text-accent" title="View live">
+                    <a href={`/blog/${p.slug}/`} target="_blank" rel="noreferrer" className="rounded-sm p-1.5 text-ink-dim hover:bg-card-hover hover:text-brand" title="View live">
                       <EyeIcon />
                     </a>
                     <button
                       onClick={() => setConfirm(p)}
                       disabled={deleting === p.slug}
-                      className="rounded-md p-1.5 text-muted hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                      className="rounded-sm p-1.5 text-ink-dim hover:bg-card-hover hover:text-danger disabled:opacity-50"
                       title="Delete"
                     >
                       <TrashIcon />
@@ -150,7 +150,7 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
           </tbody>
         </table>
         {filtered.length === 0 ? (
-          <div className="px-4 py-16 text-center text-sm text-muted">
+          <div className="px-4 py-16 text-center text-sm text-ink-dim">
             {posts.length === 0 ? "No posts yet — create your first one." : "No posts match your filters."}
           </div>
         ) : null}
@@ -159,24 +159,24 @@ export function PostList({ posts }: { posts: PostIndexEntry[] }) {
       {/* Delete confirm */}
       {confirm ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setConfirm(null)}>
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md rounded-sm bg-ground p-6" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-semibold text-ink">Delete this post?</h3>
-            <p className="mt-2 text-sm text-ink-soft">
+            <p className="mt-2 text-sm text-ink-dim">
               <strong>{confirm.title || confirm.slug}</strong> will be removed from the site on the
               next deploy.
             </p>
-            <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-              ⚠ If this post has inbound links or 301 redirects pointing to it, deleting it may create
+            <div className="mt-3 rounded-sm border border-line-strong bg-ground p-3 text-xs text-ink">
+              If this post has inbound links or 301 redirects pointing to it, deleting it may create
               broken links. Consider keeping it as a draft instead.
             </div>
             <div className="mt-5 flex justify-end gap-2">
-              <button onClick={() => setConfirm(null)} className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-ink-soft hover:bg-slate-50">
+              <button onClick={() => setConfirm(null)} className="rounded-sm border border-line px-4 py-2 text-sm font-medium text-ink-dim hover:bg-card-hover">
                 Cancel
               </button>
               <button
                 onClick={() => doDelete(confirm.slug)}
                 disabled={deleting === confirm.slug}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-sm bg-danger px-4 py-2 text-sm font-medium text-white hover:bg-ink disabled:opacity-50"
               >
                 {deleting === confirm.slug ? "Deleting…" : "Delete post"}
               </button>

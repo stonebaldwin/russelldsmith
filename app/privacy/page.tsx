@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/PageHead";
 import { CONTACT, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,26 +11,30 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
-      <h1 className="h-page">Privacy Policy</h1>
-      <p className="lead mt-4">
-        This policy describes how {SITE.name} handles information when you visit this website.
-        For questions, visit our{" "}
-        <Link className="link" href="/contact/">
-          contact page
-        </Link>
-        {CONTACT.email && CONTACT.emailHref ? (
+    <div className="wrap pb-16 lg:pb-28">
+      <PageHead
+        title="Privacy Policy"
+        intro={
           <>
-            {" "}or email{" "}
-            <a className="link" href={CONTACT.emailHref}>
-              {CONTACT.email}
-            </a>
+            This policy describes how {SITE.name} handles information when you visit this website.
+            For questions, visit our{" "}
+            <Link className="link" href="/contact/">
+              contact page
+            </Link>
+            {CONTACT.email && CONTACT.emailHref ? (
+              <>
+                {" "}or email{" "}
+                <a className="link" href={CONTACT.emailHref}>
+                  {CONTACT.email}
+                </a>
+              </>
+            ) : null}
+            .
           </>
-        ) : null}
-        .
-      </p>
+        }
+      />
 
-      <div className="article-body mt-10">
+      <div className="article-body mt-10 lg:ml-[calc(50%+12px)]">
         <h2>Information you provide</h2>
         <p>
           This site provides phone contact information and optional registration forms for live

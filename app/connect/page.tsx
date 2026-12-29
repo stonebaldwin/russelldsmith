@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR, CONTACT, SOCIAL, COMPLIANCE } from "@/lib/site";
 import { getPlaylists, getChannel } from "@/lib/youtube";
+import { SectionHead } from "@/components/SectionHead";
 import { Thumb } from "@/components/Thumb";
 
 /**
@@ -69,153 +70,146 @@ export default function ConnectPage() {
   const rest = playlists.filter((p) => p.id !== featured?.id).slice(0, 6);
 
   return (
-    <div>
-      <section className="on-dark bg-accent-deep text-white">
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-          <div className="flex items-center gap-5 sm:gap-7">
-            {/* eslint-disable-next-line @next/next/no-img-element -- small static asset, no optimizer dependency */}
-            <img
-              src={AUTHOR.photo}
-              alt={AUTHOR.name}
-              width={320}
-              height={320}
-              className="h-24 w-24 shrink-0 rounded-sm sm:h-32 sm:w-32"
-            />
-            <div>
-              <h1 className="h-page">{AUTHOR.name}</h1>
-              <p className="mt-1 text-lg text-accent-light">{AUTHOR.tagline}</p>
-            </div>
+    <div className="wrap stack pb-16 lg:pb-28">
+      <header className="rule cols items-end gap-y-6! pt-6 pb-8 lg:pt-20 lg:pb-10">
+        <div className="flex items-center gap-4 lg:col-span-2 lg:gap-6">
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static asset, no optimizer dependency */}
+          <img
+            src={AUTHOR.photo}
+            alt={AUTHOR.name}
+            width={320}
+            height={320}
+            className="size-24 shrink-0 rounded-sm lg:size-32"
+          />
+          <div>
+            <h1 className="h-page">{AUTHOR.name}</h1>
+            <p className="text-lg text-ink-dim">{AUTHOR.tagline}</p>
           </div>
-          <p className="mt-5 text-base text-mist">
-            {AUTHOR.role}, NMLS #{AUTHOR.nmls}. {AUTHOR.servingArea}.
-          </p>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <a href={CONTACT.phoneHref} className="btn btn-on-dark">
+        </div>
+        <div className="lg:col-span-2">
+          <div className="grid gap-2 sm:grid-cols-3 lg:flex">
+            <a href={CONTACT.phoneHref} className="btn btn-primary">
               Call {CONTACT.phone}
             </a>
-            <Link href="/contact/" className="btn btn-outline-on-dark">
+            <Link href="/contact/" className="btn btn-key">
               Contact Russell
             </Link>
             {CONTACT.email && CONTACT.emailHref ? (
-              <a href={CONTACT.emailHref} className="btn btn-outline-on-dark">
+              <a href={CONTACT.emailHref} className="btn btn-key">
                 Email me
               </a>
             ) : (
-              <Link href="/ask-russell/" className="btn btn-outline-on-dark">
+              <Link href="/ask-russell/" className="btn btn-key">
                 Ask Russell Q&amp;A
               </Link>
             )}
           </div>
+          <p className="mt-4 text-sm text-ink-dim">
+            {AUTHOR.role}, NMLS #{AUTHOR.nmls}. {AUTHOR.servingArea}.
+          </p>
         </div>
+      </header>
+
+      <section className="mt-10! lg:mt-16!">
+        <SectionHead title="Start here" />
+        <ul className="rows">
+          {QUICK_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="row lg:grid-cols-4">
+                <h3 className="h-sub lg:col-span-2">{l.label}</h3>
+                <p className="text-ink-dim lg:col-span-2">{l.note}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      {featured ? (
         <section>
-          <h2 className="h-section">Start here</h2>
-          <ul className="mt-5 border-b border-line">
-            {QUICK_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="group block border-t border-line py-4">
-                  <span className="block font-serif text-xl font-semibold text-accent-2 underline decoration-1 underline-offset-4 group-hover:text-accent-deep group-hover:decoration-2">
-                    {l.label}
-                  </span>
-                  <span className="mt-1 block text-base text-muted">{l.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {featured ? (
-          <section className="mt-14">
-            <h2 className="h-section">Videos</h2>
-            <p className="mt-3 text-lg text-ink-soft">
-              Video series by loan type. They&rsquo;re free, and fine to share with your clients.
-            </p>
-
+          <SectionHead
+            title="Videos"
+            sub="Free, and fine to share with your clients"
+            action={
+              <a
+                href={`${channel.url}/playlists`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-key"
+              >
+                All playlists on YouTube
+              </a>
+            }
+          />
+          <div className="cols mt-6 gap-y-8!">
             <a
               href={featured.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-6 block"
+              className="cell self-start overflow-hidden rounded-sm p-0! lg:col-span-2"
             >
-              <Thumb src={featured.thumb} alt="" ratio="16/9" className="rounded-sm" />
-              <span className="mt-3 block font-serif text-xl leading-snug font-semibold text-accent-2 underline decoration-1 underline-offset-4 group-hover:text-accent-deep group-hover:decoration-2">
-                {featured.title}
-              </span>
-              <span className="mt-1 block text-base text-muted">
-                {featured.count} videos. A good one to start with.
-              </span>
+              <Thumb src={featured.thumb} alt="" ratio="16/9" />
+              <div className="p-6">
+                <h3 className="h-section is-small">{featured.title.split("|")[0].trim()}</h3>
+                <p className="mt-1 text-ink-dim">
+                  {featured.count} videos. A good one to start with.
+                </p>
+              </div>
             </a>
-
-            <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <ul className="rows border-t border-line lg:col-span-2">
               {rest.map((p) => (
                 <li key={p.id}>
                   <a
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex gap-4"
+                    className="row grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4! py-3! before:inset-x-0!"
                   >
-                    <Thumb src={p.thumb} alt="" ratio="16/9" className="h-fit w-32 shrink-0 rounded-sm" />
-                    <span className="min-w-0">
-                      <span className="block text-base leading-snug font-semibold text-accent-2 underline decoration-1 underline-offset-[3px] group-hover:text-accent-deep">
-                        {p.title.split("|")[0].trim()}
-                      </span>
-                      <span className="mt-1 block text-sm text-muted">{p.count} videos</span>
-                    </span>
+                    <Thumb src={p.thumb} alt="" ratio="16/9" className="rounded-sm" />
+                    <div>
+                      <h3 className="h-sub">{p.title.split("|")[0].trim()}</h3>
+                      <p className="text-sm text-ink-dim">{p.count} videos</p>
+                    </div>
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-7">
+          </div>
+        </section>
+      ) : null}
+
+      <section>
+        <SectionHead title="Follow along" />
+        <ul className="cells mt-6 grid-cols-2 lg:grid-cols-4">
+          {SOCIALS.map((s) => (
+            <li key={s.label} className="flex">
               <a
-                href={`${channel.url}/playlists`}
+                href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link font-medium"
+                className="cell h-sub w-full"
               >
-                All playlists on YouTube
+                {s.label}
               </a>
-            </p>
-          </section>
-        ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section className="mt-14">
-          <h2 className="h-section">Follow along</h2>
-          <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-1">
-            {SOCIALS.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link inline-flex min-h-11 items-center text-lg"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-14 border-t border-line pt-8">
-          <h2 className="h-section">Realtor or investor?</h2>
-          <p className="mt-3 text-lg text-ink-soft">
-            Call before the offer goes in and we&rsquo;ll talk through the financing.
-          </p>
-          <a href={CONTACT.phoneHref} className="btn btn-primary mt-5">
-            Call {CONTACT.phone}
-          </a>
-        </section>
-
+      <section>
+        <SectionHead
+          title="Realtor or investor?"
+          sub="Call before the offer goes in and we&rsquo;ll talk through the financing."
+          small
+        />
+        <a href={CONTACT.phoneHref} className="btn btn-primary mt-6">
+          Call {CONTACT.phone}
+        </a>
         {/* Individual NMLS #78989 disclosure, pending compliance sign-off (see lib/site.ts). */}
-        <p className="mt-12 text-sm text-muted">
+        <p className="mt-12 max-w-[45rem] text-sm text-ink-dim">
           {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.equalHousing}.{" "}
           {COMPLIANCE.disclaimer}
         </p>
-      </div>
+      </section>
     </div>
   );
 }

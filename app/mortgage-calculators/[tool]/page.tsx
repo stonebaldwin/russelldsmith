@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { CALCULATOR_SLUGS, calculatorPath, getCalculator } from "@/lib/calculators";
 import { getPostsMatching } from "@/lib/content";
 import { renderCalculator } from "@/components/calc/renderCalculator";
-import { CalculatorList } from "@/components/CalculatorCards";
+import { CalculatorSection } from "@/components/CalculatorCards";
+import { PageHead } from "@/components/PageHead";
+import { SectionHead } from "@/components/SectionHead";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
 import { JsonLd } from "@/components/JsonLd";
@@ -46,7 +48,7 @@ export default async function CalculatorPage({
   const related = getPostsMatching(calc.keywords, { limit: 3 });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-10 lg:pb-24">
+    <div className="wrap stack pb-16 lg:pb-28">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
@@ -55,44 +57,40 @@ export default async function CalculatorPage({
         ])}
       />
 
-      <nav aria-label="Breadcrumb" className="text-base">
-        <Link href="/mortgage-calculators/" className="link inline-flex min-h-11 items-center">
-          All calculators
-        </Link>
-      </nav>
+      <div>
+        <nav aria-label="Breadcrumb" className="pt-6 text-sm text-ink-dim">
+          <Link href="/mortgage-calculators/" className="inline-block py-1 hover:text-ink">
+            All calculators
+          </Link>
+        </nav>
+        <PageHead title={calc.title} intro={calc.description} className="pt-6! lg:pt-10!" />
 
-      <header className="mt-3 max-w-3xl">
-        <h1 className="h-page">{calc.title}</h1>
-        <p className="lead mt-4">{calc.description}</p>
-      </header>
-
-      <section className="mt-10" aria-labelledby="calc-h">
-        <h2 id="calc-h" className="sr-only">
-          {calc.answers}
-        </h2>
-        {calculator}
-      </section>
-
-      <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
-        <section aria-labelledby="shows-h">
-          <h2 id="shows-h" className="h-sub">
-            What this calculator covers
+        <section className="mt-8" aria-labelledby="calc-h">
+          <h2 id="calc-h" className="sr-only">
+            {calc.answers}
           </h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg text-ink-soft marker:text-muted">
+          {calculator}
+        </section>
+      </div>
+
+      <div className="cols gap-y-12!">
+        <section className="lg:col-span-2">
+          <SectionHead title="What this calculator covers" small className="pb-4!" />
+          <ul className="rows">
             {calc.highlights.map((h) => (
-              <li key={h}>{h}</li>
+              <li key={h} className="py-3 text-ink-dim">
+                {h}
+              </li>
             ))}
           </ul>
         </section>
         {calc.seeAlso?.length ? (
-          <section aria-labelledby="read-h">
-            <h2 id="read-h" className="h-sub">
-              Read next
-            </h2>
-            <ul className="mt-3 border-b border-line">
+          <section className="lg:col-span-2">
+            <SectionHead title="Read next" small className="pb-4!" />
+            <ul className="rows">
               {calc.seeAlso.map((s) => (
-                <li key={s.href} className="border-t border-line py-3">
-                  <Link href={s.href} className="link text-lg font-medium">
+                <li key={s.href}>
+                  <Link href={s.href} className="row h-sub py-3! before:inset-x-0!">
                     {s.label}
                   </Link>
                 </li>
@@ -102,22 +100,11 @@ export default async function CalculatorPage({
         ) : null}
       </div>
 
-      <section className="mt-16" aria-labelledby="others-h">
-        <h2 id="others-h" className="h-section">
-          Other questions you can answer here
-        </h2>
-        <div className="mt-6">
-          <CalculatorList exclude={calc.slug} />
-        </div>
-      </section>
+      <CalculatorSection title="Other questions you can answer here" exclude={calc.slug} />
 
-      {related.length ? (
-        <div className="mt-16">
-          <SectionRail title="Related guides" href="/blog/" posts={related} />
-        </div>
-      ) : null}
+      <SectionRail title="Related guides" href="/blog/" posts={related} />
 
-      <CtaBlock className="mt-16" />
+      <CtaBlock />
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function WeeklyVideo({
   title: string;
 }) {
   return (
-    <section className="bg-accent-deep">
+    <section className="on-dark bg-ground">
       <h1 className="sr-only">{title}</h1>
 
       <div className="mx-auto px-4 py-6 sm:py-10">

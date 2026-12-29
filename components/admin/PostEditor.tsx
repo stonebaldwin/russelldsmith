@@ -217,37 +217,37 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
   return (
     <div className="flex min-h-screen flex-col">
       {/* Top bar */}
-      <div className="sticky top-14 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-white/95 px-5 py-3 backdrop-blur lg:top-0 lg:px-8">
-        <button onClick={() => (dirty ? confirm("Discard unsaved changes?") && router.push("/admin") : router.push("/admin"))} className="text-sm text-muted hover:text-ink">
+      <div className="sticky top-14 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-ground px-5 py-3 lg:top-0 lg:px-8">
+        <button onClick={() => (dirty ? confirm("Discard unsaved changes?") && router.push("/admin") : router.push("/admin"))} className="text-sm text-ink-dim hover:text-ink">
           ← Posts
         </button>
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-medium text-ink">{fm.title || "Untitled post"}</div>
         </div>
-        {savedAt && !dirty ? <span className="text-xs text-emerald-600">Saved {savedAt}</span> : null}
-        {dirty ? <span className="text-xs text-amber-600">● Unsaved</span> : null}
+        {savedAt && !dirty ? <span className="text-xs text-ink-dim">Saved {savedAt}</span> : null}
+        {dirty ? <span className="text-xs text-warn">● Unsaved</span> : null}
         {dirty && localSavedAt ? (
-          <span className="hidden text-xs text-muted sm:inline">· backed up {localSavedAt}</span>
+          <span className="hidden text-xs text-ink-dim sm:inline">· backed up {localSavedAt}</span>
         ) : null}
-        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${isDraft ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700"}`}>
+        <span className={`rounded-sm px-2 py-0.5 text-xs font-medium ${isDraft ? "bg-well text-ink" : "bg-card text-brand"}`}>
           {isDraft ? "Draft" : "Published"}
         </span>
         <div className="flex items-center gap-2">
           {isDraft ? (
             <>
-              <button onClick={() => save(true)} disabled={saving} className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-slate-50 disabled:opacity-50">
+              <button onClick={() => save(true)} disabled={saving} className="rounded-sm border border-line px-3 py-1.5 text-sm font-medium text-ink-dim hover:bg-card-hover disabled:opacity-50">
                 Save draft
               </button>
-              <button onClick={() => save(false)} disabled={saving} className="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-white hover:bg-accent-deep disabled:opacity-50">
+              <button onClick={() => save(false)} disabled={saving} className="rounded-sm bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50">
                 {saving ? "Publishing…" : "Publish"}
               </button>
             </>
           ) : (
             <>
-              <button onClick={() => save(true)} disabled={saving} className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-slate-50 disabled:opacity-50">
+              <button onClick={() => save(true)} disabled={saving} className="rounded-sm border border-line px-3 py-1.5 text-sm font-medium text-ink-dim hover:bg-card-hover disabled:opacity-50">
                 Unpublish
               </button>
-              <button onClick={() => save()} disabled={saving} className="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-white hover:bg-accent-deep disabled:opacity-50">
+              <button onClick={() => save()} disabled={saving} className="rounded-sm bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-50">
                 {saving ? "Saving…" : "Save changes"}
               </button>
             </>
@@ -256,7 +256,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
       </div>
 
       {recovery ? (
-        <div className="mx-5 mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900 lg:mx-8">
+        <div className="mx-5 mt-4 flex flex-wrap items-center gap-3 rounded-sm border border-line-strong bg-ground px-4 py-2.5 text-sm text-ink lg:mx-8">
           <span>
             Unsaved local changes from {new Date(recovery.at).toLocaleString()} were found (they were
             never published).
@@ -270,7 +270,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
                 setDirty(true);
                 setRecovery(null);
               }}
-              className="rounded-md bg-amber-600 px-3 py-1 text-xs font-medium text-white hover:bg-amber-700"
+              className="rounded-sm bg-brand px-3 py-1 text-xs font-medium text-white hover:bg-brand-hover"
             >
               Restore them
             </button>
@@ -281,7 +281,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
                 } catch {}
                 setRecovery(null);
               }}
-              className="rounded-md border border-amber-300 px-3 py-1 text-xs font-medium text-amber-800 hover:bg-amber-100"
+              className="rounded-sm border border-line-strong px-3 py-1 text-xs font-medium text-ink hover:bg-card-hover"
             >
               Discard
             </button>
@@ -290,7 +290,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
       ) : null}
 
       {error ? (
-        <div className="mx-5 mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 lg:mx-8">{error}</div>
+        <div className="mx-5 mt-4 rounded-sm border border-danger bg-ground px-4 py-2.5 text-sm text-danger lg:mx-8">{error}</div>
       ) : null}
 
       {/* Body */}
@@ -301,7 +301,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
             value={fm.title}
             onChange={(e) => onTitle(e.target.value)}
             placeholder="Post title"
-            className="w-full rounded-lg border border-transparent bg-transparent px-1 text-3xl font-semibold text-ink outline-none placeholder:text-slate-300 focus:border-line focus:bg-white"
+            className="w-full rounded-sm border border-transparent bg-transparent px-1 text-3xl font-semibold text-ink outline-none placeholder:text-ink-dim focus:border-line focus:bg-ground"
           />
 
           <SlugField
@@ -314,7 +314,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
           />
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">
+            <label className="mb-1 block text-xs font-medium text-ink-dim">
               Meta description
             </label>
             <textarea
@@ -322,13 +322,13 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
               onChange={(e) => update({ description: e.target.value })}
               rows={2}
               placeholder="One or two sentences for search results & social shares (120–160 chars)."
-              className="w-full resize-none rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/10"
+              className="w-full resize-none rounded-sm border border-line bg-ground px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/10"
             />
           </div>
 
           {/* Editor */}
-          <div className="overflow-hidden rounded-xl border border-line bg-white">
-            <div className="flex items-center justify-between border-b border-line bg-slate-50 px-2">
+          <div className="overflow-hidden rounded-sm border border-line bg-ground">
+            <div className="flex items-center justify-between border-b border-line bg-deck px-2">
               <MarkdownToolbar textareaRef={taRef} value={body} setValue={onBody} slug={fm.slug} />
               <ViewToggle view={view} setView={setView} />
             </div>
@@ -354,14 +354,14 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
                     className="mdx-textarea admin-scroll min-h-[58vh] w-full resize-none border-0 px-4 py-4 text-ink outline-none"
                   />
                   {dragOver ? (
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-accent/5 ring-2 ring-inset ring-accent">
-                      <span className="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-white shadow">
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-brand/5 ring-2 ring-inset ring-brand">
+                      <span className="rounded-sm bg-brand px-3 py-1.5 text-sm font-medium text-white">
                         Drop image to upload
                       </span>
                     </div>
                   ) : null}
                   {uploadingBody ? (
-                    <div className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-ink/80 px-2.5 py-1 text-xs text-white">
+                    <div className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2.5 py-1 text-xs text-white">
                       Uploading…
                     </div>
                   ) : null}
@@ -372,7 +372,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
                   {body.trim() ? (
                     <MarkdownBody markdown={body} className="admin-preview" />
                   ) : (
-                    <p className="text-sm text-muted">Preview will appear here.</p>
+                    <p className="text-sm text-ink-dim">Preview will appear here.</p>
                   )}
                 </div>
               ) : null}
@@ -382,11 +382,11 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
 
         {/* Right sidebar */}
         <aside className="space-y-4">
-          <div className="flex rounded-lg border border-line bg-white p-1 text-sm">
-            <button onClick={() => setRightTab("settings")} className={`flex-1 rounded-md py-1.5 font-medium ${rightTab === "settings" ? "bg-accent-pale text-accent" : "text-muted"}`}>
+          <div className="flex rounded-sm border border-line bg-ground p-1 text-sm">
+            <button onClick={() => setRightTab("settings")} className={`flex-1 rounded-sm py-1.5 font-medium ${rightTab === "settings" ? "bg-card text-brand" : "text-ink-dim"}`}>
               Settings
             </button>
-            <button onClick={() => setRightTab("seo")} className={`flex-1 rounded-md py-1.5 font-medium ${rightTab === "seo" ? "bg-accent-pale text-accent" : "text-muted"}`}>
+            <button onClick={() => setRightTab("seo")} className={`flex-1 rounded-sm py-1.5 font-medium ${rightTab === "seo" ? "bg-card text-brand" : "text-ink-dim"}`}>
               SEO
             </button>
           </div>
@@ -410,29 +410,29 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
               </Panel>
               <Panel title="Dates">
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="text-xs text-muted">
+                  <label className="text-xs text-ink-dim">
                     Published
-                    <input type="date" value={fm.date} onChange={(e) => update({ date: e.target.value })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                    <input type="date" value={fm.date} onChange={(e) => update({ date: e.target.value })} className="mt-1 w-full rounded-sm border border-line bg-ground px-2 py-1.5 text-sm text-ink outline-none focus:border-brand" />
                   </label>
-                  <label className="text-xs text-muted">
+                  <label className="text-xs text-ink-dim">
                     Updated
-                    <input type="date" value={fm.updated ?? ""} onChange={(e) => update({ updated: e.target.value || undefined })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                    <input type="date" value={fm.updated ?? ""} onChange={(e) => update({ updated: e.target.value || undefined })} className="mt-1 w-full rounded-sm border border-line bg-ground px-2 py-1.5 text-sm text-ink outline-none focus:border-brand" />
                   </label>
                 </div>
               </Panel>
               <Panel title="Review">
-                <p className="mb-3 text-xs text-muted">
+                <p className="mb-3 text-xs text-ink-dim">
                   Set the review date only after reading the whole post and checking its facts. It
                   replaces the older-article notice and turns on the key takeaways.
                 </p>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="text-xs text-muted">
+                  <label className="text-xs text-ink-dim">
                     Reviewed
-                    <input type="date" value={fm.reviewed ?? ""} onChange={(e) => update({ reviewed: e.target.value || undefined })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                    <input type="date" value={fm.reviewed ?? ""} onChange={(e) => update({ reviewed: e.target.value || undefined })} className="mt-1 w-full rounded-sm border border-line bg-ground px-2 py-1.5 text-sm text-ink outline-none focus:border-brand" />
                   </label>
-                  <label className="text-xs text-muted">
+                  <label className="text-xs text-ink-dim">
                     Next review due
-                    <input type="date" value={fm.reviewBy ?? ""} onChange={(e) => update({ reviewBy: e.target.value || undefined })} className="mt-1 w-full rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent" />
+                    <input type="date" value={fm.reviewBy ?? ""} onChange={(e) => update({ reviewBy: e.target.value || undefined })} className="mt-1 w-full rounded-sm border border-line bg-ground px-2 py-1.5 text-sm text-ink outline-none focus:border-brand" />
                   </label>
                 </div>
                 <LineList
@@ -455,7 +455,7 @@ export function PostEditor({ mode, initialFrontmatter, initialBody, initialSha }
             <>
               <SeoSnippet title={fm.title} description={fm.description} slug={fm.slug} />
               <Panel title="Canonical URL">
-                <div className="break-all rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-ink-soft">
+                <div className="break-all rounded-sm bg-deck px-3 py-2 font-mono text-xs text-ink-dim">
                   https://russelldsmith.com/blog/{fm.slug || "your-slug"}/
                 </div>
               </Panel>
@@ -471,23 +471,23 @@ function SlugField({ mode, slug, onChange }: { mode: Mode; slug: string; onChang
   const valid = isValidSlug(slug);
   return (
     <div>
-      <label className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+      <label className="mb-1 flex items-center gap-2 text-xs font-medium text-ink-dim">
         URL slug
-        {mode === "edit" ? <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] normal-case text-muted">locked · SEO</span> : null}
+        {mode === "edit" ? <span className="rounded-sm bg-card px-1.5 py-0.5 text-xs normal-case text-ink-dim">locked · SEO</span> : null}
       </label>
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm">
-        <span className="font-mono text-muted">/blog/</span>
+      <div className="flex items-center gap-2 rounded-sm border border-line bg-ground px-3 py-2 text-sm">
+        <span className="font-mono text-ink-dim">/blog/</span>
         <input
           value={slug}
           onChange={(e) => onChange(e.target.value.toLowerCase())}
           disabled={mode === "edit"}
-          className="flex-1 bg-transparent font-mono text-ink outline-none disabled:text-muted"
+          className="flex-1 bg-transparent font-mono text-ink outline-none disabled:text-ink-dim"
         />
-        <span className="font-mono text-muted">/</span>
+        <span className="font-mono text-ink-dim">/</span>
       </div>
-      {!valid && slug ? <p className="mt-1 text-xs text-red-600">Use lowercase letters, numbers and hyphens only.</p> : null}
+      {!valid && slug ? <p className="mt-1 text-xs text-danger">Use lowercase letters, numbers and hyphens only.</p> : null}
       {mode === "edit" ? (
-        <p className="mt-1 text-xs text-muted">Slugs are the 301-redirect join key — changing one would break inbound links, so it&apos;s locked after creation.</p>
+        <p className="mt-1 text-xs text-ink-dim">Slugs are the 301-redirect join key — changing one would break inbound links, so it&apos;s locked after creation.</p>
       ) : null}
     </div>
   );
@@ -501,7 +501,7 @@ function ViewToggle({ view, setView }: { view: ViewMode; setView: (v: ViewMode) 
         <button
           key={o}
           onClick={() => setView(o)}
-          className={`rounded px-2 py-1 text-xs font-medium capitalize ${view === o ? "bg-white text-accent shadow-sm" : "text-muted hover:text-ink"}`}
+          className={`rounded-sm px-2 py-1 text-xs font-medium capitalize ${view === o ? "bg-ground text-brand" : "text-ink-dim hover:text-ink"}`}
         >
           {o}
         </button>
@@ -524,7 +524,7 @@ function LineList({
 }) {
   const [text, setText] = useState(value.join("\n"));
   return (
-    <label className="mt-3 block text-xs text-muted">
+    <label className="mt-3 block text-xs text-ink-dim">
       {label}
       <textarea
         rows={rows}
@@ -533,7 +533,7 @@ function LineList({
           setText(e.target.value);
           onChange(e.target.value.split("\n").map((l) => l.trim()).filter(Boolean));
         }}
-        className="mt-1 w-full resize-y rounded-lg border border-line bg-white px-2 py-1.5 text-sm text-ink outline-none focus:border-accent"
+        className="mt-1 w-full resize-y rounded-sm border border-line bg-ground px-2 py-1.5 text-sm text-ink outline-none focus:border-brand"
       />
     </label>
   );
@@ -541,8 +541,8 @@ function LineList({
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-4">
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{title}</h3>
+    <div className="rounded-sm border border-line bg-ground p-4">
+      <h3 className="mb-3 text-xs font-medium text-ink-dim">{title}</h3>
       {children}
     </div>
   );

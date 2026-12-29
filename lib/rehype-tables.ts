@@ -7,6 +7,7 @@ import type { Element, ElementContent, Root, RootContent } from "hast";
  * - turns a bold-only paragraph directly above it into the <caption>
  * - gives column headers scope="col", and row labels scope="row" when the table
  *   has a header row
+ * - marks amounts, percentages and counts, so they line up in the figure face
  * - drops the fixed widths and heights left over from WordPress
  *
  * Tables with no header row are styled but not guessed at. Fix those in the post.
@@ -16,6 +17,9 @@ export function rehypeTables() {
 }
 
 type Parent = Root | Element;
+
+/** "$1,000", "2.15%", "640", "$50 – $175": a cell that holds a figure and no words. */
+const FIGURE = /^[$+<>≤≥~−-]*\d[\d,.]*%?\+?(\s*[–-]\s*\$?\d[\d,.]*%?)?$/;
 
 function walk(parent: Parent, seen: { heading: string }) {
   const children = parent.children as (RootContent | ElementContent)[];
@@ -89,6 +93,8 @@ function labelCells(table: Element) {
       if (!head && hasHead && i === 0 && textOf(cell).trim()) {
         cell.tagName = "th";
         cell.properties.scope = "row";
+      } else if (!head && FIGURE.test(textOf(cell).trim())) {
+        cell.properties.className = ["is-figure"];
       }
     });
   }

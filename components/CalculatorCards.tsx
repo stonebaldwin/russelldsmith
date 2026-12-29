@@ -1,50 +1,69 @@
 import Link from "next/link";
-import { CALCULATORS, calculatorPath, getCalculators } from "@/lib/calculators";
+import {
+  CALCULATORS,
+  CALCULATORS_ROOT,
+  calculatorPath,
+  getCalculators,
+  type Calculator,
+} from "@/lib/calculators";
+import { SectionHead } from "./SectionHead";
 
-const TITLE_LINK =
-  "font-serif text-xl leading-snug font-semibold text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep hover:decoration-2";
-
-/** Every calculator by the question it answers, minus the one already on the page. */
-export function CalculatorList({ exclude }: { exclude?: string }) {
-  const list = exclude ? CALCULATORS.filter((c) => c.slug !== exclude) : CALCULATORS;
+function CalculatorRows({ list }: { list: Calculator[] }) {
   return (
-    <ul className="grid gap-x-16 border-b border-line md:grid-cols-2">
+    <ul className="rows">
       {list.map((c) => (
-        <li key={c.slug} className="border-t border-line py-4">
-          <Link href={calculatorPath(c.slug)} className={TITLE_LINK}>
-            {c.answers}
+        <li key={c.slug}>
+          <Link
+            href={calculatorPath(c.slug)}
+            className="row grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-4"
+          >
+            <h3 className="h-sub sm:col-span-3">{c.answers}</h3>
+            <p className="text-ink-dim max-sm:text-right">{c.nav}</p>
           </Link>
-          <p className="mt-1 text-base text-muted">{c.title}</p>
         </li>
       ))}
     </ul>
   );
 }
 
+const allCalculators = (
+  <Link href={`${CALCULATORS_ROOT}/`} className="btn btn-key">
+    All calculators
+  </Link>
+);
+
+/** Every calculator by the question it answers. */
+export function CalculatorSection({
+  title,
+  sub,
+  exclude,
+  showAll = false,
+}: {
+  title: string;
+  sub?: string;
+  /** the one already on the page */
+  exclude?: string;
+  showAll?: boolean;
+}) {
+  return (
+    <section>
+      <SectionHead title={title} sub={sub} action={showAll ? allCalculators : null} />
+      <CalculatorRows list={CALCULATORS.filter((c) => c.slug !== exclude)} />
+    </section>
+  );
+}
+
 /**
  * The calculators that belong with a loan landing page (e.g. the DSCR
- * calculator on the investor page), beside its introduction.
+ * calculator on the investor page).
  */
-export function CalculatorLinks({ slugs, className }: { slugs: string[]; className?: string }) {
+export function CalculatorLinks({ slugs }: { slugs: string[] }) {
   const list = getCalculators(slugs);
   if (!list.length) return null;
   return (
-    <div className={className}>
-      <h2 className="text-lg font-semibold text-accent-deep">Run the numbers</h2>
-      <ul className="mt-2 border-b border-line">
-        {list.map((c) => (
-          <li key={c.slug} className="border-t border-line py-3">
-            <Link href={calculatorPath(c.slug)} className="link text-lg font-medium">
-              {c.answers}
-            </Link>
-          </li>
-        ))}
-        <li className="border-t border-line py-3">
-          <Link href="/mortgage-calculators/" className="link text-lg">
-            All calculators
-          </Link>
-        </li>
-      </ul>
-    </div>
+    <section>
+      <SectionHead title="Run the numbers" action={allCalculators} />
+      <CalculatorRows list={list} />
+    </section>
   );
 }

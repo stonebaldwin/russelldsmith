@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CALCULATORS, calculatorPath, getCalculator } from "@/lib/calculators";
 import { getPostsMatching } from "@/lib/content";
-import { CalculatorList } from "@/components/CalculatorCards";
+import { CalculatorSection } from "@/components/CalculatorCards";
+import { PageHead } from "@/components/PageHead";
+import { SectionHead } from "@/components/SectionHead";
 import { renderCalculator } from "@/components/calc/renderCalculator";
 import { SectionRail } from "@/components/SectionRail";
 import { CtaBlock } from "@/components/CtaBlock";
@@ -37,7 +39,7 @@ export default function CalculatorsHub() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+    <div className="wrap stack pb-16 lg:pb-28">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", url: "/" },
@@ -58,43 +60,29 @@ export default function CalculatorsHub() {
         }}
       />
 
-      <header className="max-w-3xl">
-        <h1 className="h-page">Mortgage Calculators</h1>
-        <p className="lead mt-4">
-          Run your own numbers before you talk to anyone. Seven calculators cover the questions
-          buyers, sellers and investors ask most. They&rsquo;re free, with nothing to sign up for.
-        </p>
-      </header>
+      <PageHead
+        title="Mortgage Calculators"
+        intro="Run your own numbers before you talk to anyone. Seven calculators cover the questions buyers, sellers and investors ask most. They’re free, with nothing to sign up for."
+      />
 
-      <section className="mt-12" aria-labelledby="payment-h">
-        <h2 id="payment-h" className="h-section">
-          What will my monthly payment be?
-        </h2>
-        <div className="mt-7">{renderCalculator(primary.slug)}</div>
-        <p className="mt-6">
-          <Link href={calculatorPath(primary.slug)} className="link">
-            Open this calculator on its own page
-          </Link>
-        </p>
+      <section aria-labelledby="payment-h" className="mt-10! lg:mt-16!">
+        <SectionHead
+          id="payment-h"
+          title="What will my monthly payment be?"
+          action={
+            <Link href={calculatorPath(primary.slug)} className="btn btn-key">
+              Open on its own page
+            </Link>
+          }
+        />
+        <div className="mt-6">{renderCalculator(primary.slug)}</div>
       </section>
 
-      <section className="mt-16" aria-labelledby="more-h">
-        <h2 id="more-h" className="h-section">
-          Other questions you can answer here
-        </h2>
-        <div className="mt-6">
-          <CalculatorList exclude={primary.slug} />
-        </div>
-      </section>
+      <CalculatorSection title="Other questions you can answer here" exclude={primary.slug} />
 
-      {related.length ? (
-        <div className="mt-16">
-          <SectionRail title="Related guides" href="/blog/" posts={related} />
-        </div>
-      ) : null}
+      <SectionRail title="Related guides" href="/blog/" posts={related} />
 
       <CtaBlock
-        className="mt-16"
         title="Want someone to check your numbers?"
         body="Send Russell your scenario and he will tell you which programs fit it."
       />

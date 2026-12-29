@@ -23,13 +23,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-ground lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-line px-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-brand text-sm font-bold text-white">
             RS
           </span>
           <span className="font-semibold text-ink">Russell Smith</span>
-          <span className="ml-auto rounded bg-accent-pale px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+          <span className="ml-auto rounded-sm bg-card px-1.5 py-0.5 text-xs font-semibold text-brand">
             CMS
           </span>
         </div>
@@ -41,8 +41,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  active ? "bg-accent text-white" : "text-ink-soft hover:bg-accent-pale hover:text-accent"
+                className={`flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition ${
+                  active ? "bg-brand text-white" : "text-ink-dim hover:bg-card-hover hover:text-brand"
                 }`}
               >
                 <Icon className="h-[18px] w-[18px]" />
@@ -56,7 +56,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-accent-pale hover:text-accent"
+            className="flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-ink-dim transition hover:bg-card-hover hover:text-brand"
           >
             <ExternalIcon className="h-[18px] w-[18px]" />
             View site
@@ -64,7 +64,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button
             onClick={logout}
             disabled={loggingOut}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+            className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-ink-dim transition hover:bg-card-hover hover:text-danger disabled:opacity-50"
           >
             <LogoutIcon className="h-[18px] w-[18px]" />
             {loggingOut ? "Signing out…" : "Sign out"}
@@ -73,18 +73,18 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-white px-4 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-ground px-4 lg:hidden">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-brand text-xs font-bold text-white">
             RS
           </span>
           <span className="font-semibold text-ink">CMS</span>
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/admin/posts/new" className="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-white">
+          <Link href="/admin/posts/new" className="rounded-sm bg-brand px-3 py-1.5 text-sm font-medium text-white">
             New
           </Link>
-          <button onClick={logout} className="rounded-lg border border-line px-3 py-1.5 text-sm text-ink-soft">
+          <button onClick={logout} className="rounded-sm border border-line px-3 py-1.5 text-sm text-ink-dim">
             Sign out
           </button>
         </div>

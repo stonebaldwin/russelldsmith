@@ -231,8 +231,8 @@ export function RentVsBuyCalculator() {
       }
       details={
         <>
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-            <h3 className="h-sub">The detail</h3>
+          <div className="rule flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-4 lg:col-span-4">
+            <h3 className="h-section is-small">The detail</h3>
             <Tabs
               tabs={[
                 { id: "costs", label: "Cost over time" },
@@ -244,7 +244,7 @@ export function RentVsBuyCalculator() {
             />
           </div>
 
-          <div className="mt-4">
+          <div className="min-w-0 max-lg:-mt-6 lg:col-span-4 lg:-mt-6">
             {tab === "costs" ? (
               <DataTable
                 label="Cost of buying and renting by year"
@@ -257,8 +257,8 @@ export function RentVsBuyCalculator() {
                     key="d"
                     className={
                       y.cumulativeRentCost - y.cumulativeBuyCost > 0
-                        ? "font-semibold text-accent-2"
-                        : "font-semibold text-danger"
+                        ? "text-brand"
+                        : "text-danger"
                     }
                   >
                     {y.cumulativeRentCost - y.cumulativeBuyCost > 0 ? "buy " : "rent "}
@@ -270,7 +270,7 @@ export function RentVsBuyCalculator() {
 
             {tab === "equity" ? (
               <>
-                <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-3">
                   <StatTile
                     label="Home value at sale"
                     value={usd(r.finalHomeValue)}
@@ -329,7 +329,7 @@ export function RentVsBuyCalculator() {
       }
       footnote={
         <>
-          <strong className="font-semibold text-ink">How this is measured.</strong>{" "}
+          <strong className="font-medium text-ink">How this is measured.</strong>{" "}
           Both paths are scored
           the same way: everything you pay out, less what you&rsquo;re holding at the end. The buyer
           ends with the sale proceeds; the renter keeps the down payment invested and also invests

@@ -11,7 +11,7 @@ import { extractToc } from "@/lib/toc";
 import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, lastModified } from "@/lib/seo";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { AuthorBox } from "@/components/AuthorBox";
-import { AuthorByline } from "@/components/AuthorByline";
+import { ArticleFacts } from "@/components/ArticleFacts";
 import { ArchiveNotice, KeyTakeaways, Sources } from "@/components/ArticleNotes";
 import { MobileTableOfContents, TableOfContents } from "@/components/TableOfContents";
 import { SectionRail } from "@/components/SectionRail";
@@ -88,72 +88,61 @@ export default async function ArticlePage({
   ];
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 sm:pt-9 lg:pb-24">
+    <article className="wrap pb-16 lg:pb-28">
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
 
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+      <nav aria-label="Breadcrumb" className="pt-6 text-sm text-ink-dim">
         <ol className="flex flex-wrap items-center gap-x-2">
-          <li>
-            <Link href="/" className="link inline-block py-1">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link href="/blog/" className="link inline-block py-1">
-              Guides
-            </Link>
-          </li>
-          {category ? (
-            <>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href={`/blog/category/${category}/`} className="link inline-block py-1">
-                  {categoryLabel(category)}
-                </Link>
-              </li>
-            </>
-          ) : null}
+          {crumbs.slice(0, -1).map((c, i) => (
+            <li key={c.url} className="flex items-center gap-x-2">
+              {i ? <span aria-hidden="true">/</span> : null}
+              <Link href={c.url} className="inline-block py-1 hover:text-ink">
+                {c.name}
+              </Link>
+            </li>
+          ))}
         </ol>
       </nav>
 
-      {/* Title, introduction and body share one left edge and one measure. */}
-      <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,38rem)_16.25rem] lg:gap-x-24">
-        <div className="mx-auto max-w-[38rem] min-w-0 lg:mx-0">
-          <header>
-            <h1 className="h-page">{post.title}</h1>
-            {post.description ? <p className="lead mt-4">{post.description}</p> : null}
-            <div className="mt-6">
-              <AuthorByline post={post} />
-            </div>
-          </header>
+      <header className="rule cols gap-y-4! pt-6 pb-8 lg:pt-10 lg:pb-10">
+        <h1 className="h-page lg:col-span-3">{post.title}</h1>
+        {post.description ? (
+          <p className="max-w-[42rem] text-lg text-pretty text-ink-dim lg:col-span-3 lg:col-start-1">
+            {post.description}
+          </p>
+        ) : null}
+      </header>
+      <ArticleFacts post={post} />
 
-          <div className="mt-7 space-y-7 empty:hidden">
+      {/* Contents in the first column; everything you read starts at the second. */}
+      <div className="cols mt-8 lg:mt-16">
+        <aside className="hidden lg:block">
+          <div className="sticky top-24 -ml-4 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-4 pb-4 pl-4">
+            <TableOfContents items={toc} />
+          </div>
+        </aside>
+
+        <div className="mx-auto w-full max-w-[35rem] min-w-0 lg:col-span-2 lg:mx-0">
+          <div className="mb-10 space-y-6 empty:hidden">
             <MobileTableOfContents items={toc} />
             {post.archived ? <ArchiveNotice post={post} /> : null}
             {post.reviewed ? <KeyTakeaways items={post.keyTakeaways} /> : null}
           </div>
 
-          <MarkdownBody markdown={post.body} className="mt-8" />
+          <MarkdownBody markdown={post.body} />
 
-          <div className="mt-14 space-y-10">
+          <div className="mt-16 space-y-12">
             <Sources items={post.sources} />
             <AuthorBox />
-            {post.archived ? null : <CtaBlock className="border-t-0! pt-0!" />}
+            {post.archived ? null : <CtaBlock className="pt-4" />}
           </div>
         </div>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-4">
-            <TableOfContents items={toc} />
-          </div>
-        </aside>
       </div>
 
       {related.length ? (
-        <div className="mt-16 border-t border-line pt-12">
-          <SectionRail title="Related guides" posts={related} />
+        <div className="mt-16 lg:mt-28">
+          <SectionRail title="Related guides" posts={related} small />
         </div>
       ) : null}
     </article>

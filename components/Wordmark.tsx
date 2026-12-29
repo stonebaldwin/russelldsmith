@@ -7,7 +7,7 @@ export function Wordmark({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "font-serif text-[1.3125rem] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-accent-deep sm:text-[1.4375rem]",
+        "inline-flex min-h-11 items-center text-lg leading-none font-semibold tracking-[-0.02em] whitespace-nowrap text-ink",
         className,
       )}
     >

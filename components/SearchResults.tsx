@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { searchDocs, type SearchDoc } from "@/lib/search";
+import { PageHead } from "./PageHead";
 
 export function SearchResults() {
   const params = useSearchParams();
@@ -22,15 +23,15 @@ export function SearchResults() {
   const results = searchDocs(docs, q, 60);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
-      <h1 className="h-page">Search guides</h1>
+    <div className="wrap pb-16 lg:pb-28">
+      <PageHead title="Search guides" />
       <form
         onSubmit={(e) => {
           e.preventDefault();
           const v = (inputRef.current?.value ?? "").trim();
           router.push(`/search?q=${encodeURIComponent(v)}`);
         }}
-        className="mt-6 flex items-stretch gap-3"
+        className="mt-6 flex max-w-[37.75rem] items-stretch gap-2"
         role="search"
       >
         <input
@@ -41,35 +42,31 @@ export function SearchResults() {
           aria-label="Search guides"
           className="field mt-0!"
         />
-        <button
-          type="submit"
-          className="btn btn-primary shrink-0 cursor-pointer"
-        >
+        <button type="submit" className="btn btn-primary min-h-11! shrink-0 cursor-pointer">
           Search
         </button>
       </form>
 
-      {q ? (
-        <p className="mt-8 text-base text-muted" role="status">
-          {results.length} result{results.length === 1 ? "" : "s"} for &ldquo;{q}&rdquo;
-        </p>
-      ) : (
-        <p className="mt-8 text-lg text-ink-soft">Type a search above to find a guide.</p>
-      )}
+      <p className="mt-10 border-b border-line pb-4 text-ink-dim" role="status">
+        {q ? (
+          <>
+            {results.length} result{results.length === 1 ? "" : "s"} for &ldquo;{q}&rdquo;
+          </>
+        ) : (
+          "Type a search above to find a guide."
+        )}
+      </p>
 
-      <ul className="mt-3 divide-y divide-line">
+      <ul className="rows">
         {results.map((r) => (
-          <li key={r.u} className="py-4">
-            <h2 className="font-serif text-xl leading-snug font-semibold">
-              <Link
-                href={r.u}
-                className="text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep hover:decoration-2"
-              >
-                {r.t}
-              </Link>
-            </h2>
-            {r.d ? <p className="mt-1.5 line-clamp-2 text-base text-ink-soft">{r.d}</p> : null}
-            {r.c[0] ? <p className="mt-1 text-sm text-muted">{r.c[0]}</p> : null}
+          <li key={r.u}>
+            <Link href={r.u} className="row lg:grid-cols-4 lg:py-5">
+              <div className="lg:col-span-3 lg:pr-12">
+                <h2 className="h-sub text-pretty">{r.t}</h2>
+                {r.d ? <p className="line-clamp-2 text-ink-dim lg:line-clamp-1">{r.d}</p> : null}
+              </div>
+              {r.c[0] ? <p className="text-sm text-ink-dim lg:text-base">{r.c[0]}</p> : null}
+            </Link>
           </li>
         ))}
       </ul>

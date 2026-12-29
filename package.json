@@ -28,6 +28,7 @@
     "content:index": "tsx scripts/build-blog-index.ts",
     "gen:og": "tsx scripts/gen-og-image.ts",
     "gen:favicon": "tsx scripts/gen-favicon.ts",
+    "gen:wordmark": "tsx scripts/gen-wordmark.ts",
     "gen:photos": "tsx scripts/gen-photos.ts"
   },
   "dependencies": {

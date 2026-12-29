@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LOAN_NAV, PRIMARY_NAV } from "@/lib/routes";
-import { CTA } from "@/lib/site";
 import { Chevron } from "./Chevron";
 
 export function MobileMenu() {
@@ -31,31 +30,31 @@ export function MobileMenu() {
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-ink hover:bg-accent-pale"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors hover:bg-card-hover max-sm:-mr-2.5"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           {open ? (
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.75" />
           ) : (
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M3 9h18M3 15h18" stroke="currentColor" strokeWidth="1.75" />
           )}
         </svg>
       </button>
       {open && (
         <div
           id="mobile-nav"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-line bg-canvas"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ground"
         >
-          <nav className="mx-auto max-w-6xl px-4 pt-2 pb-6 sm:px-6" aria-label="Primary">
+          <nav className="wrap pt-2 pb-8" aria-label="Primary">
             <details className="disclosure border-b border-line">
-              <summary className="py-2 text-lg font-medium text-ink">
+              <summary className="min-h-14! font-medium text-ink">
                 Loan programs
                 <Chevron />
               </summary>
               <ul className="pb-3">
                 {LOAN_NAV.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} onClick={close} className="block py-2.5 pl-4 text-base text-ink-soft">
+                    <Link href={item.href} onClick={close} className="block py-2.5 text-ink-dim">
                       {item.label}
                     </Link>
                   </li>
@@ -67,14 +66,11 @@ export function MobileMenu() {
                 key={item.href}
                 href={item.href}
                 onClick={close}
-                className="block border-b border-line py-3.5 text-lg font-medium text-ink"
+                className="flex min-h-14 items-center border-b border-line font-medium text-ink"
               >
                 {item.label}
               </Link>
             ))}
-            <Link href={CTA.href} onClick={close} className="btn btn-primary mt-6 w-full">
-              {CTA.label}
-            </Link>
           </nav>
         </div>
       )}

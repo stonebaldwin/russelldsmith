@@ -8,6 +8,8 @@ import {
   RecordingCard,
   RegistrationForm,
 } from "@/components/AskRussell";
+import { PageHead } from "@/components/PageHead";
+import { SectionHead } from "@/components/SectionHead";
 
 /**
  * /ask-russell: the permanent home of Russell's weekly live Teams Q&A for
@@ -61,157 +63,147 @@ const FAQ = [
   },
 ];
 
-const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
-const ROW =
-  "grid scroll-mt-20 gap-6 border-t border-line py-12 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-16 lg:py-16";
-
 export default function AskRussellPage() {
   const recordings = sortedRecordings();
 
   return (
-    <div id="ask-russell">
-      <section className="on-dark bg-accent-deep text-white">
-        <div className={`${WRAP} grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16 lg:py-16`}>
-          <div>
-            <h1 className="h-page">Ask Russell</h1>
-            <p className="lead mt-4 max-w-2xl text-accent-light!">
-              A free weekly live Q&amp;A for bankers, Realtors, investors, CPAs and other
-              real-estate partners. Bring any mortgage scenario and get a straight answer from{" "}
-              {AUTHOR.name}, {AUTHOR.role}.
+    <div id="ask-russell" className="wrap stack pb-16 lg:pb-28">
+      <div>
+        <PageHead
+          title="Ask Russell"
+          intro={
+            <>
+              A free weekly live Q&amp;A for bankers, Realtors, investors, CPAs and other real-estate
+              partners. Bring any mortgage scenario and get a straight answer from {AUTHOR.name},{" "}
+              {AUTHOR.role}.
+            </>
+          }
+        >
+          <a href="#register" className="btn btn-primary">
+            Register
+          </a>
+          <a href="#calendar" className="btn btn-key">
+            Add to your calendar
+          </a>
+        </PageHead>
+
+        <div className="cells mt-6 lg:grid-cols-4">
+          <div className="on-dark cell lg:col-span-2 lg:min-h-72">
+            <p className="text-ink-dim">Next session</p>
+            <p className="h-section mt-1 text-wrap">
+              <NextSessionText />
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <JoinButton className="btn-on-dark" />
-              <a href="#register" className="btn btn-outline-on-dark">
-                Register
-              </a>
-              <a href="#calendar" className="btn btn-outline-on-dark">
-                Add to your calendar
-              </a>
+            <div className="mt-auto pt-12">
+              <JoinButton className="btn-invert" />
             </div>
           </div>
-          <dl className="self-start border-t border-line-dark text-base">
-            <div className="border-b border-line-dark py-3.5">
-              <dt className="text-mist">Next session</dt>
-              <dd className="mt-0.5 text-lg font-semibold">
-                <NextSessionText />
-              </dd>
-            </div>
-            <div className="border-b border-line-dark py-3.5">
-              <dt className="text-mist">Length</dt>
-              <dd className="mt-0.5 text-lg font-semibold">{ASK_RUSSELL.DURATION_MINUTES} minutes</dd>
-            </div>
-            <div className="border-b border-line-dark py-3.5">
-              <dt className="text-mist">Where</dt>
-              <dd className="mt-0.5 text-lg font-semibold">Microsoft Teams, in your browser</dd>
-            </div>
-          </dl>
+          <div className="cell justify-between gap-6">
+            <p className="text-ink-dim">Length</p>
+            <p className="h-section is-small">{ASK_RUSSELL.DURATION_MINUTES} minutes</p>
+          </div>
+          <div className="cell justify-between gap-6">
+            <p className="text-ink-dim">Where</p>
+            <p className="h-section is-small">Microsoft Teams, in your browser</p>
+          </div>
         </div>
+      </div>
+
+      <section aria-labelledby="how">
+        <SectionHead id="how" title="How it works" />
+        <ol className="rows">
+          {STEPS.map((s) => (
+            <li key={s.title} className="cols gap-y-1! py-5">
+              <h3 className="h-sub lg:col-span-2">{s.title}</h3>
+              <p className="text-ink-dim lg:col-span-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <div className={`${WRAP} pb-6`}>
-        <section aria-labelledby="how" className={`${ROW} border-t-0`}>
-          <h2 id="how" className="h-section">
-            How it works
-          </h2>
-          <div>
-            <ol className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-              {STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <h3 className="text-lg font-semibold text-ink">
-                    <span className="num">{i + 1}.</span> {s.title}
-                  </h3>
-                  <p className="mt-1 text-base text-ink-soft">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-
-            <h3 className="h-sub mt-12">Who it&rsquo;s for</h3>
-            <p className="mt-2 max-w-2xl text-lg text-ink-soft">
-              Bankers, Realtors, investors, CPAs, financial advisors, and anyone else who helps
-              clients buy, sell or finance real estate. If a mortgage question is holding up a deal
-              or a conversation, bring it.
-            </p>
-
-            <h3 className="h-sub mt-12">Questions like these</h3>
-            <ul className="mt-3 border-b border-line">
+      <section aria-labelledby="who">
+        <SectionHead id="who" title="Who it&rsquo;s for" />
+        <div className="cols mt-6 gap-y-10!">
+          <p className="max-w-[28rem] text-lg lg:col-span-2">
+            Bankers, Realtors, investors, CPAs, financial advisors, and anyone else who helps clients
+            buy, sell or finance real estate.{" "}
+            <span className="dim">
+              If a mortgage question is holding up a deal or a conversation, bring it.
+            </span>
+          </p>
+          <div className="lg:col-span-2">
+            <h3 className="h-sub">Questions like these</h3>
+            <ul className="rows mt-3 border-t border-line">
               {EXAMPLE_QUESTIONS.map((q) => (
-                <li key={q} className="border-t border-line py-3.5 text-lg text-ink-soft">
+                <li key={q} className="py-3 text-ink-dim">
                   {q}
                 </li>
               ))}
             </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="calendar" aria-labelledby="calendar-h" className={ROW}>
-          <h2 id="calendar-h" className="h-section">
-            Add it to your calendar
-          </h2>
-          <div>
-            <p className="max-w-2xl text-lg text-ink-soft">
-              One entry covers every session, {slotLabel()}, with the join link inside and reminders
-              a day and an hour before.
-            </p>
-            <div className="mt-6">
-              <CalendarOptions />
-            </div>
+      <section id="calendar" aria-labelledby="calendar-h" className="scroll-mt-24">
+        <SectionHead id="calendar-h" title="Add it to your calendar" />
+        <div className="cols mt-6">
+          <p className="max-w-[28rem] text-lg lg:col-span-2">
+            One entry covers every session, {slotLabel()}, with the join link inside and reminders a
+            day and an hour before.
+          </p>
+          <div className="lg:col-span-2">
+            <CalendarOptions />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="register" aria-labelledby="register-h" className={ROW}>
-          <h2 id="register-h" className="h-section">
-            Register
-          </h2>
-          <div>
-            <p className="max-w-2xl text-lg text-ink-soft">
-              Registration is optional, and the join link above works without it. Registering lets
-              Russell know you&rsquo;re coming and gives you a place to send your question in
-              advance.
-            </p>
-            <div className="mt-7 max-w-2xl">
-              <RegistrationForm />
-            </div>
+      <section id="register" aria-labelledby="register-h" className="scroll-mt-24">
+        <SectionHead id="register-h" title="Register" />
+        <div className="cols mt-6 gap-y-10!">
+          <p className="max-w-[28rem] text-lg lg:col-span-2">
+            Registration is optional, and the join link above works without it.{" "}
+            <span className="dim">
+              Registering lets Russell know you&rsquo;re coming and gives you a place to send your
+              question in advance.
+            </span>
+          </p>
+          <div className="lg:col-span-2">
+            <RegistrationForm />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="recordings-h" className={ROW}>
-          <h2 id="recordings-h" className="h-section">
-            Previous sessions
-          </h2>
-          <div>
-            {recordings.length ? (
-              <div className="grid gap-12">
-                {recordings.map((r) => (
-                  <RecordingCard key={`${r.date}-${r.title}`} recording={r} />
-                ))}
-              </div>
-            ) : (
-              <p className="max-w-2xl text-lg text-ink-soft">
-                No recordings are posted yet. When one is, it will appear here with the questions it
-                covers.
-              </p>
-            )}
-            <p className="mt-4 max-w-2xl text-base text-muted">
-              Sessions are general education, not financial or legal advice for your specific
-              situation.
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="faq-h" className={ROW}>
-          <h2 id="faq-h" className="h-section">
-            Before you join
-          </h2>
-          <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <dt className="text-lg font-semibold text-ink">{f.q}</dt>
-                <dd className="mt-1 text-base text-ink-soft">{f.a}</dd>
-              </div>
+      <section aria-labelledby="recordings-h">
+        <SectionHead id="recordings-h" title="Previous sessions" />
+        {recordings.length ? (
+          <div className="mt-6 grid gap-x-6 gap-y-12 lg:grid-cols-2">
+            {recordings.map((r) => (
+              <RecordingCard key={`${r.date}-${r.title}`} recording={r} />
             ))}
-          </dl>
-        </section>
-      </div>
+          </div>
+        ) : (
+          <p className="mt-6 max-w-[35rem] text-lg">
+            No recordings are posted yet.{" "}
+            <span className="dim">
+              When one is, it will appear here with the questions it covers.
+            </span>
+          </p>
+        )}
+        <p className="mt-6 text-sm text-ink-dim">
+          Sessions are general education, not financial or legal advice for your specific situation.
+        </p>
+      </section>
+
+      <section aria-labelledby="faq-h">
+        <SectionHead id="faq-h" title="Before you join" />
+        <dl className="rows">
+          {FAQ.map((f) => (
+            <div key={f.q} className="cols gap-y-1! py-5">
+              <dt className="h-sub lg:col-span-2">{f.q}</dt>
+              <dd className="text-ink-dim lg:col-span-2">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 }

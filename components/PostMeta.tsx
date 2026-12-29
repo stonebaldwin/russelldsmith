@@ -11,7 +11,7 @@ export function ReviewDate({
   className?: string;
 }) {
   return (
-    <p className={cn("text-sm text-muted", className)}>
+    <p className={cn("text-sm text-ink-dim", className)}>
       {post.reviewed ? (
         <>
           Reviewed <time dateTime={isoDate(post.reviewed)}>{formatDate(post.reviewed)}</time>

@@ -170,8 +170,8 @@ export function VaLoanCalculator() {
         <ResultCard
           label="Estimated monthly payment"
           value={usdCents(result.total)}
-          sub={`${usd(result.loanAmount)} loan · ${usd(down)} down${
-            v.downPct === 0 ? " · $0-down VA" : ` · ${pct(result.ltv)} LTV`
+          sub={`${usd(result.loanAmount)} loan, ${usd(down)} down${
+            v.downPct === 0 ? ", $0-down VA" : `, ${pct(result.ltv)} LTV`
           }`}
           note="VA loans carry no monthly mortgage insurance. The one-time funding fee takes its place."
         >

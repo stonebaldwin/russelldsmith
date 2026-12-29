@@ -164,7 +164,7 @@ export function PaymentCalculator() {
         <ResultCard
           label="Estimated monthly payment"
           value={usdCents(result.total)}
-          sub={`${usd(result.loanAmount)} loan · ${usd(down)} down · ${pct(result.ltv)} LTV`}
+          sub={`${usd(result.loanAmount)} loan, ${usd(down)} down, ${pct(result.ltv)} LTV`}
           note={result.miNote ?? undefined}
         >
           <ResultRow label="Principal & interest" value={usdCents(result.principalAndInterest)} />

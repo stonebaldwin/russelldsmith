@@ -1,7 +1,7 @@
 import { getPlaylistsForTopic, getChannel } from "@/lib/youtube";
-import { cn } from "@/lib/cn";
 import { VideoPlayer } from "./VideoPlayer";
 import { PlaylistPicker } from "./PlaylistPicker";
+import { SectionHead } from "./SectionHead";
 
 /** "First-Time Homebuyer Masterclass | Programs, Credit Tips…" → "First-Time Homebuyer Masterclass" */
 function shortName(title: string): string {
@@ -37,19 +37,21 @@ export function TopicVideos({
       : `Watch: ${shortName(playlists[0].title)}`);
 
   return (
-    <section className={cn(className)}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="h-section">{title}</h2>
-        <a href={channel.url} target="_blank" rel="noopener noreferrer" className="link font-medium">
-          Subscribe on YouTube
-        </a>
-      </div>
-      <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-        {dek ??
+    <section className={className}>
+      <SectionHead
+        title={title}
+        sub={
+          dek ??
           (playlists.length > 1
-            ? `${videoCount} videos across ${playlists.length} of Russell’s series. Pick one and start watching.`
-            : `${videoCount} short videos. Pick one and start watching.`)}
-      </p>
+            ? `${videoCount} videos across ${playlists.length} of Russell’s series`
+            : `${videoCount} short videos`)
+        }
+        action={
+          <a href={channel.url} target="_blank" rel="noopener noreferrer" className="btn btn-key">
+            Subscribe on YouTube
+          </a>
+        }
+      />
       <div className="mt-6">
         {playlists.length > 1 ? (
           <PlaylistPicker playlists={playlists} />

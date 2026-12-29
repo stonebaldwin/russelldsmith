@@ -29,32 +29,33 @@ export function Pagination({
   }
 
   const base =
-    "num inline-flex h-11 min-w-11 items-center justify-center rounded-sm px-3 text-base font-medium";
+    "inline-flex h-11 min-w-11 items-center justify-center rounded-sm px-3 font-medium tabular-nums";
+  const idle = "transition-colors hover:bg-card-hover";
 
   return (
-    <nav aria-label="Pagination" className="mt-16 flex flex-wrap items-center gap-1 border-t border-line pt-6">
+    <nav aria-label="Pagination" className="-mx-3 mt-6 flex flex-wrap items-center">
       {page > 1 ? (
-        <Link href={pageHref(rootPath, page - 1)} className={cn(base, "text-accent-2 underline decoration-1 underline-offset-4 hover:bg-accent-pale")} rel="prev">
+        <Link href={pageHref(rootPath, page - 1)} className={cn(base, idle)} rel="prev">
           Previous
         </Link>
       ) : null}
       {withGaps.map((n, i) =>
         n === "…" ? (
-          <span key={`gap-${i}`} className="px-1.5 text-muted">
+          <span key={`gap-${i}`} className="px-1.5 text-ink-dim">
             …
           </span>
         ) : n === page ? (
-          <span key={n} aria-current="page" className={cn(base, "bg-accent text-white")}>
+          <span key={n} aria-current="page" className={cn(base, "bg-brand text-white")}>
             {n}
           </span>
         ) : (
-          <Link key={n} href={pageHref(rootPath, n)} className={cn(base, "text-accent-2 underline decoration-1 underline-offset-4 hover:bg-accent-pale")}>
+          <Link key={n} href={pageHref(rootPath, n)} className={cn(base, idle)}>
             {n}
           </Link>
         ),
       )}
       {page < totalPages ? (
-        <Link href={pageHref(rootPath, page + 1)} className={cn(base, "text-accent-2 underline decoration-1 underline-offset-4 hover:bg-accent-pale")} rel="next">
+        <Link href={pageHref(rootPath, page + 1)} className={cn(base, idle)} rel="next">
           Next
         </Link>
       ) : null}

@@ -12,15 +12,15 @@ export default async function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-lg font-bold text-white">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-sm bg-brand text-lg font-bold text-white">
             RS
           </div>
           <h1 className="text-xl font-semibold text-ink">Russell Smith CMS</h1>
-          <p className="mt-1 text-sm text-muted">Sign in to manage the blog</p>
+          <p className="mt-1 text-sm text-ink-dim">Sign in to manage the blog</p>
         </div>
 
         {missing.length > 0 ? (
-          <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <div className="mb-4 rounded-sm border border-line-strong bg-ground p-4 text-sm text-ink">
             <p className="font-semibold">Server not fully configured</p>
             <p className="mt-1">
               Missing secret{missing.length > 1 ? "s" : ""}:{" "}

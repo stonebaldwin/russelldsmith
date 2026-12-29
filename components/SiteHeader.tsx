@@ -2,28 +2,30 @@ import Link from "next/link";
 import { Wordmark } from "./Wordmark";
 import { LoanMenu } from "./LoanMenu";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 import { SearchBar } from "./SearchBar";
-import { PRIMARY_NAV } from "@/lib/routes";
+import { CTA } from "@/lib/site";
 
+/** 64px high: name and links on the left, search and one main button on the right. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 lg:h-[4.5rem]">
-        <Wordmark />
-        <nav className="ml-auto hidden items-center gap-6 lg:flex xl:gap-7" aria-label="Primary">
-          <LoanMenu />
-          {PRIMARY_NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-base font-medium whitespace-nowrap text-ink-soft hover:text-accent-deep hover:underline hover:underline-offset-4"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1 lg:ml-1">
+    <header className="sticky top-0 z-50 border-b border-line bg-ground">
+      <div className="wrap flex h-[63px] items-center justify-between gap-6">
+        <div className="flex items-center gap-8">
+          <Wordmark />
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+            <LoanMenu />
+            <NavLinks />
+          </nav>
+        </div>
+        <div className="flex items-center gap-1 sm:gap-2">
           <SearchBar />
+          <Link href={CTA.href} className="btn btn-primary max-lg:min-h-9 max-lg:px-3">
+            <span className="sm:hidden" aria-hidden="true">
+              Contact
+            </span>
+            <span className="max-sm:sr-only">{CTA.label}</span>
+          </Link>
           <MobileMenu />
         </div>
       </div>

@@ -85,7 +85,7 @@ export function MarkdownToolbar({ textareaRef, value, setValue, slug }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border-b border-line bg-slate-50 px-2 py-1.5">
+    <div className="flex flex-wrap items-center gap-0.5 py-1.5">
       <Btn onClick={() => linePrefix("## ")} label="Heading 2" mono>
         H2
       </Btn>
@@ -104,27 +104,27 @@ export function MarkdownToolbar({ textareaRef, value, setValue, slug }: Props) {
       </Btn>
       <Sep />
       <Btn onClick={() => linePrefix("- ")} label="Bullet list">
-        • ―
+        List
       </Btn>
       <Btn onClick={() => linePrefix("1. ")} label="Numbered list" mono>
         1.
       </Btn>
       <Btn onClick={() => linePrefix("> ")} label="Quote">
-        ❝
+        Quote
       </Btn>
       <Sep />
       <Btn onClick={link} label="Link">
-        🔗
+        Link
       </Btn>
       <Btn onClick={table} label="Table">
-        ▦
+        Table
       </Btn>
-      <Btn onClick={() => insert("\n---\n")} label="Divider" mono>
-        ―
+      <Btn onClick={() => insert("\n---\n")} label="Divider">
+        Line
       </Btn>
       <Sep />
       <Btn onClick={() => fileRef.current?.click()} label="Upload image" disabled={uploading}>
-        {uploading ? "…" : "🖼"}
+        {uploading ? "Uploading" : "Image"}
       </Btn>
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
     </div>
@@ -151,7 +151,7 @@ function Btn({
       title={label}
       aria-label={label}
       disabled={disabled}
-      className={`flex h-8 min-w-8 items-center justify-center rounded px-2 text-sm text-ink-soft transition hover:bg-white hover:text-accent disabled:opacity-40 ${
+      className={`flex h-8 min-w-8 items-center justify-center rounded-sm px-2 text-sm text-ink-dim transition hover:bg-ground hover:text-brand disabled:opacity-40 ${
         mono ? "font-mono text-xs" : ""
       }`}
     >

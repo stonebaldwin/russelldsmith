@@ -34,7 +34,7 @@ export function LoginForm({ disabled }: { disabled?: boolean }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-line bg-white p-6 shadow-sm">
+    <form onSubmit={onSubmit} className="rounded-sm border border-line bg-ground p-6">
       <label htmlFor="password" className="block text-sm font-medium text-ink">
         Password
       </label>
@@ -46,14 +46,14 @@ export function LoginForm({ disabled }: { disabled?: boolean }) {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         disabled={disabled || loading}
-        className="mt-1.5 w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:opacity-50"
+        className="mt-1.5 w-full rounded-sm border border-line-strong bg-ground px-3 py-2 text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-50"
         placeholder="••••••••••"
       />
-      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
       <button
         type="submit"
         disabled={disabled || loading || !password}
-        className="mt-5 w-full rounded-lg bg-accent px-4 py-2.5 font-medium text-white transition hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-5 w-full rounded-sm bg-brand px-4 py-2.5 font-medium text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Signing in…" : "Sign in"}
       </button>

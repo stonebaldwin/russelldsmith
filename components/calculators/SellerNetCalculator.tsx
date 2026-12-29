@@ -146,7 +146,7 @@ export function SellerNetCalculator() {
       }
       details={
         <>
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-4">
             <StatTile label="Gross equity" value={usd(s.grossEquity)} hint="Price less the payoff" />
             <StatTile
               label="Total costs"

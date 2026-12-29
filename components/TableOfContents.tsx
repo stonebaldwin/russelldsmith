@@ -15,18 +15,31 @@ function sectionsOnly(items: TocItem[]): TocItem[] {
   return sections.length >= 2 ? sections : items;
 }
 
+/** The headings the sidebar lists. */
+function listed(items: TocItem[]): TocItem[] {
+  return items.length > MAX_ITEMS ? sectionsOnly(items) : items;
+}
+
 /** Desktop: stays beside the article and marks the section being read. */
 export function TableOfContents({ items }: { items: TocItem[] }) {
   const [active, setActive] = useState("");
 
   useEffect(() => {
+    // A heading counts as passed once it is above a line 30% down the screen.
+    // The last one passed is the section being read, whichever way you scroll.
+    const list = listed(items);
+    const passed = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const e of entries) {
+          if (e.isIntersecting) passed.add(e.target.id);
+          else passed.delete(e.target.id);
+        }
+        setActive(list.findLast((item) => passed.has(item.id))?.id ?? "");
       },
-      { rootMargin: "-80px 0px -70% 0px" },
+      { rootMargin: "1000000px 0px -70% 0px" },
     );
-    for (const item of items) {
+    for (const item of list) {
       const el = document.getElementById(item.id);
       if (el) observer.observe(el);
     }
@@ -34,28 +47,33 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   }, [items]);
 
   if (items.length < MIN_ITEMS) return null;
-  const shown = items.length > MAX_ITEMS ? sectionsOnly(items) : items;
+  const shown = listed(items);
 
   return (
-    <nav aria-labelledby="toc-h">
-      <h2 id="toc-h" className="font-serif text-lg font-semibold text-accent-deep">
+    <nav aria-labelledby="toc-h" className="text-sm">
+      <h2 id="toc-h" className="font-medium text-ink">
         On this page
       </h2>
-      <ul className="mt-2 text-base leading-snug">
-        {shown.map((item) => (
-          <li key={item.id} className={item.depth === 3 ? "pl-4" : undefined}>
-            <a
-              href={`#${item.id}`}
-              aria-current={active === item.id ? "location" : undefined}
-              className={cn(
-                "block py-1.5 underline-offset-3 hover:text-accent-deep hover:underline",
-                active === item.id ? "font-semibold text-accent underline" : "text-muted",
-              )}
-            >
-              {item.text}
-            </a>
-          </li>
-        ))}
+      <ul className="mt-2">
+        {shown.map((item) => {
+          const reading = active === item.id;
+          return (
+            <li key={item.id} className={item.depth === 3 ? "pl-4" : undefined}>
+              <a
+                href={`#${item.id}`}
+                aria-current={reading ? "location" : undefined}
+                className={cn(
+                  "relative block py-1.5 transition-colors",
+                  // The tick hangs in the margin, so the text never moves.
+                  "before:absolute before:top-[15px] before:-left-4 before:h-0.5 before:w-2 before:transition-colors",
+                  reading ? "text-brand before:bg-brand" : "text-ink-dim hover:text-ink",
+                )}
+              >
+                {item.text}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -67,17 +85,17 @@ export function MobileTableOfContents({ items }: { items: TocItem[] }) {
   const shown = sectionsOnly(items);
   return (
     <details className="disclosure border-y border-line lg:hidden">
-      <summary className="py-2 text-base font-semibold text-ink">
+      <summary className="h-sub">
         <span>
-          On this page <span className="font-normal text-muted">({shown.length} sections)</span>
+          On this page <span className="font-normal text-ink-dim">{shown.length} sections</span>
         </span>
         <Chevron />
       </summary>
       <nav aria-label="On this page">
-        <ul className="pb-3 text-base leading-snug">
+        <ul className="pb-3">
           {shown.map((item) => (
             <li key={item.id} className={item.depth === 3 ? "pl-4" : undefined}>
-              <a href={`#${item.id}`} className="flex min-h-11 items-center py-2 text-accent-2 underline underline-offset-3">
+              <a href={`#${item.id}`} className="flex min-h-11 items-center border-t border-line py-2 text-ink-dim">
                 {item.text}
               </a>
             </li>

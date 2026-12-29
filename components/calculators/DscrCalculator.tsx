@@ -217,7 +217,7 @@ export function DscrCalculator() {
       }
       details={
         <>
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4">
             <StatTile label="DSCR" value={ratio(d.dscr)} tone={tone} hint={d.qualification} />
             <StatTile label="Cap rate" value={pct(d.capRatePct)} hint="NOI ÷ value" />
             <StatTile
@@ -233,8 +233,8 @@ export function DscrCalculator() {
             />
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-            <h3 className="h-sub">The detail</h3>
+          <div className="rule flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-4 lg:col-span-4">
+            <h3 className="h-section is-small">The detail</h3>
             <Tabs
               tabs={[
                 { id: "overview", label: "Break-even points" },
@@ -246,7 +246,7 @@ export function DscrCalculator() {
             />
           </div>
 
-          <div className="mt-4">
+          <div className="min-w-0 max-lg:-mt-6 lg:col-span-4 lg:-mt-6">
             {tab === "overview" ? (
               <>
                 <DataTable
@@ -266,7 +266,7 @@ export function DscrCalculator() {
                     ],
                   )}
                 />
-                <p className="mt-4 text-base text-muted">
+                <p className="mt-4 text-ink-dim">
                   You&rsquo;re at {usd(v.rent)} per unit on a {usd(v.value)} property.{" "}
                   {v.rent >= d.breakEvenRentPerUnit(DSCR_THRESHOLDS.preferred)
                     ? `That's ${usd(
@@ -317,7 +317,7 @@ export function DscrCalculator() {
                     usdCompact(row.equity),
                   ])}
                 />
-                <p className="mt-4 text-base text-muted">
+                <p className="mt-4 text-ink-dim">
                   Assumes 3% a year on rent, expenses and property value.
                 </p>
               </>

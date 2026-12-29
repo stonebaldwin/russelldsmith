@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { cn } from "@/lib/cn";
 import { LOAN_NAV } from "@/lib/routes";
 import { Chevron } from "./Chevron";
 
@@ -46,22 +47,25 @@ export function LoanMenu() {
         aria-expanded={open}
         aria-controls="loan-menu"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-base font-medium whitespace-nowrap text-ink-soft hover:text-accent-deep"
+        className={cn(
+          "inline-flex min-h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap transition-colors hover:text-ink",
+          open ? "text-ink" : "text-ink-dim",
+        )}
       >
         Loan programs
-        <Chevron className={open ? "rotate-180" : undefined} />
+        <Chevron className={cn("transition-transform", open && "rotate-180")} />
       </button>
       <ul
         id="loan-menu"
         hidden={!open}
-        className="absolute top-full left-0 z-50 mt-2 w-72 rounded-sm border border-line-strong bg-surface py-2"
+        className="absolute top-[calc(100%+9px)] -left-4 z-50 w-72 rounded-b-sm border border-t-0 border-line-strong bg-ground py-2"
       >
         {LOAN_NAV.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block px-5 py-2.5 text-base text-ink hover:bg-accent-pale hover:text-accent-deep hover:underline hover:underline-offset-3"
+              className="block px-4 py-2 text-ink transition-colors hover:bg-card-hover focus-visible:-outline-offset-2"
             >
               {item.label}
             </Link>

@@ -30,10 +30,10 @@ export function CategorySelect({ value, onChange }: { value: string[]; onChange:
               key={slug}
               type="button"
               onClick={() => toggle(slug)}
-              className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+              className={`rounded-sm border px-2.5 py-1 text-xs font-medium transition ${
                 on
-                  ? "border-accent bg-accent text-white"
-                  : "border-line bg-white text-ink-soft hover:border-accent hover:text-accent"
+                  ? "border-brand bg-brand text-white"
+                  : "border-line bg-ground text-ink-dim hover:border-brand hover:text-brand"
               }`}
             >
               {categoryLabel(slug)}
@@ -47,9 +47,9 @@ export function CategorySelect({ value, onChange }: { value: string[]; onChange:
           onChange={(e) => setCustom(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addCustom())}
           placeholder="Add category…"
-          className="flex-1 rounded-lg border border-line bg-white px-3 py-1.5 text-sm outline-none focus:border-accent"
+          className="flex-1 rounded-sm border border-line bg-ground px-3 py-1.5 text-sm outline-none focus:border-brand"
         />
-        <button type="button" onClick={addCustom} className="rounded-lg border border-line px-3 py-1.5 text-sm text-ink-soft hover:bg-slate-50">
+        <button type="button" onClick={addCustom} className="rounded-sm border border-line px-3 py-1.5 text-sm text-ink-dim hover:bg-card-hover">
           Add
         </button>
       </div>
@@ -66,12 +66,12 @@ export function TagInput({ value, onChange }: { value: string[]; onChange: (v: s
     setInput("");
   }
   return (
-    <div className="rounded-lg border border-line bg-white p-2">
+    <div className="rounded-sm border border-line bg-ground p-2">
       <div className="flex flex-wrap gap-1.5">
         {value.map((t) => (
-          <span key={t} className="inline-flex items-center gap-1 rounded bg-accent-pale px-2 py-0.5 text-xs text-accent">
+          <span key={t} className="inline-flex items-center gap-1 rounded-sm bg-card px-2 py-0.5 text-xs text-brand">
             {t}
-            <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} className="text-accent/60 hover:text-accent" aria-label={`Remove ${t}`}>
+            <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} className="text-brand/60 hover:text-brand" aria-label={`Remove ${t}`}>
               ×
             </button>
           </span>
@@ -124,16 +124,16 @@ export function HeroField({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-lg border border-line bg-slate-50">
+      <div className="overflow-hidden rounded-sm border border-line bg-deck">
         {hero ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={hero} alt={heroAlt || "hero preview"} className="aspect-[16/9] w-full object-cover" />
         ) : (
-          <div className="flex aspect-[16/9] items-center justify-center text-xs text-muted">No hero image</div>
+          <div className="flex aspect-[16/9] items-center justify-center text-xs text-ink-dim">No hero image</div>
         )}
       </div>
       <div className="mt-2 flex gap-2">
-        <label className="flex-1 cursor-pointer rounded-lg border border-line bg-white px-3 py-1.5 text-center text-sm text-ink-soft hover:bg-slate-50">
+        <label className="flex-1 cursor-pointer rounded-sm border border-line bg-ground px-3 py-1.5 text-center text-sm text-ink-dim hover:bg-card-hover">
           {uploading ? "Uploading…" : hero ? "Replace image" : "Upload image"}
           <input type="file" accept="image/*" hidden onChange={onFile} disabled={uploading} />
         </label>
@@ -142,13 +142,13 @@ export function HeroField({
         value={hero}
         onChange={(e) => onHero(e.target.value)}
         placeholder="/images/blog/{slug}/hero.jpg"
-        className="mt-2 w-full rounded-lg border border-line bg-white px-3 py-1.5 font-mono text-xs outline-none focus:border-accent"
+        className="mt-2 w-full rounded-sm border border-line bg-ground px-3 py-1.5 font-mono text-xs outline-none focus:border-brand"
       />
       <input
         value={heroAlt}
         onChange={(e) => onHeroAlt(e.target.value)}
         placeholder="Hero alt text (describe the image)"
-        className="mt-2 w-full rounded-lg border border-line bg-white px-3 py-1.5 text-sm outline-none focus:border-accent"
+        className="mt-2 w-full rounded-sm border border-line bg-ground px-3 py-1.5 text-sm outline-none focus:border-brand"
       />
     </div>
   );
@@ -159,10 +159,10 @@ export function SeoSnippet({ title, description, slug }: { title: string; descri
   const titleLen = title.length;
   const descLen = description.length;
   return (
-    <div className="rounded-xl border border-line bg-white p-4">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Search preview</p>
-      <div className="rounded-lg border border-line p-3">
-        <div className="text-xs text-emerald-700">russelldsmith.com › blog › {slug || "your-slug"}</div>
+    <div className="rounded-sm border border-line bg-ground p-4">
+      <p className="mb-2 text-xs font-medium text-ink-dim">Search preview</p>
+      <div className="rounded-sm border border-line p-3">
+        <div className="text-xs text-brand">russelldsmith.com › blog › {slug || "your-slug"}</div>
         <div className="mt-0.5 truncate text-[18px] leading-snug text-[#1a0dab]">
           {title || "Your post title"}
         </div>
@@ -179,12 +179,12 @@ export function SeoSnippet({ title, description, slug }: { title: string; descri
 }
 function Counter({ label, len, good }: { label: string; len: number; good: [number, number] }) {
   const ok = len >= good[0] && len <= good[1];
-  const color = len === 0 ? "text-muted" : ok ? "text-emerald-600" : "text-amber-600";
+  const color = len === 0 ? "text-ink-dim" : ok ? "text-ink-dim" : "text-warn";
   return (
-    <div className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5">
-      <span className="text-muted">{label}</span>
+    <div className="flex items-center justify-between rounded-sm bg-deck px-2.5 py-1.5">
+      <span className="text-ink-dim">{label}</span>
       <span className={color}>
-        {len} <span className="text-muted">/ {good[1]}</span>
+        {len} <span className="text-ink-dim">/ {good[1]}</span>
       </span>
     </div>
   );

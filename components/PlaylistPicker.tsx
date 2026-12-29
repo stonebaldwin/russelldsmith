@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { CHOICE, CHOSEN, NOT_CHOSEN } from "./choice";
 import { VideoPlayer } from "./VideoPlayer";
 import type { Playlist } from "@/lib/youtube";
 
@@ -17,19 +18,18 @@ export function PlaylistPicker({ playlists }: { playlists: Playlist[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-x-6 gap-y-1">
+      <div
+        role="group"
+        aria-label="Choose a series"
+        className="mb-6 grid gap-px overflow-hidden rounded-sm sm:auto-cols-fr sm:grid-flow-col"
+      >
         {playlists.map((p, i) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setIdx(i)}
             aria-pressed={i === idx}
-            className={cn(
-              "min-h-11 cursor-pointer border-b-2 text-left text-base font-medium transition-colors",
-              i === idx
-                ? "border-accent text-ink"
-                : "border-transparent text-accent-2 underline decoration-1 underline-offset-4 hover:text-accent-deep",
-            )}
+            className={cn(CHOICE, "text-left", i === idx ? CHOSEN : NOT_CHOSEN)}
           >
             {shortName(p.title)}
           </button>

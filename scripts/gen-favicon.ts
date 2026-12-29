@@ -1,5 +1,6 @@
 /**
- * Generates the site icon set: an off-white Besley "R" on longleaf green.
+ * Generates the site icon set: a black Instrument Sans "R" on white, with the
+ * period from "Russell D. Smith" as a blue square.
  *
  *   app/icon.svg        scalable; what modern browsers use for the tab
  *   app/apple-icon.png  180x180 iOS home-screen icon (must be opaque)
@@ -7,37 +8,44 @@
  *
  * Next.js App Router picks all three up by filename; no <link> tags needed.
  * The letter is converted to a path, so icon.svg depends on no font. A single
- * letter stays readable at 16px where initials do not.
+ * letter stays readable at 16px where three initials do not.
  *
  * Re-run with `npm run gen:favicon` after a brand change.
  */
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { loadFont, round, serialize } from "./lib/svg-text";
+import { line, loadFont, round } from "./lib/svg-text";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
-/** --accent and --accent-pale in app/globals.css. */
-const TILE_BG = "#1f4d3a";
-const LETTER = "#f2f5f2";
+/** --ground, --ink and --brand in app/globals.css. */
+const TILE_BG = "#ffffff";
+const LETTER = "#0a0a0a";
+const SQUARE = "#00589d";
 /** Corner radius as a fraction of the tile: about 4px on a 32px icon. */
 const RADIUS = 0.125;
 
-const font = loadFont("Besley-Bold.ttf");
+const font = loadFont("InstrumentSans-SemiBold.ttf");
 
 function tileSvg(size: number): string {
   const base = 512;
-  const fontSize = 440;
-  const box = font.getPath("R", 0, 0, fontSize).getBoundingBox();
-  // Center on the drawn outline, not the advance width.
-  const x = (base - (box.x2 - box.x1)) / 2 - box.x1;
-  const y = (base - (box.y2 - box.y1)) / 2 - box.y1;
-  const d = serialize(font.getPath("R", x, y, fontSize));
+  const cap = 312;
+  const square = 72;
+  const gap = 14;
+  const probe = line(font, "R", { size: 100 });
+  const fontSize = (100 * cap) / (probe.y2 - probe.y1);
+  const box = line(font, "R", { size: fontSize });
+  // Center the letter and its square together, on the drawn outline.
+  const width = box.x2 - box.x1 + gap + square;
+  const left = (base - width) / 2;
+  const top = (base - cap) / 2;
+  const letter = line(font, "R", { x: left - box.x1, y: top - box.y1, size: fontSize });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${base} ${base}">
   <rect width="${base}" height="${base}" rx="${round(base * RADIUS)}" fill="${TILE_BG}"/>
-  <path d="${d}" fill="${LETTER}"/>
+  <path d="${letter.d}" fill="${LETTER}"/>
+  <rect x="${round(letter.x2 + gap)}" y="${round(letter.y2 - square)}" width="${square}" height="${square}" fill="${SQUARE}"/>
 </svg>`;
 }
 

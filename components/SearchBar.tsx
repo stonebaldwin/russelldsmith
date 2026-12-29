@@ -19,8 +19,8 @@ function loadIndex(): Promise<SearchDoc[]> {
 function SearchIcon({ className }: { className?: string }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
-      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M20 20l-3.2-3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M20.5 20.5L16 16" stroke="currentColor" strokeWidth="1.75" />
     </svg>
   );
 }
@@ -82,15 +82,15 @@ export function SearchBar() {
         aria-label="Search guides"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm text-ink-soft hover:bg-accent-pale hover:text-accent-deep"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm text-ink-dim transition-colors hover:bg-card-hover hover:text-ink"
       >
         <SearchIcon />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,30rem)] overflow-hidden rounded-sm border border-line-strong bg-surface">
-          <div className="flex items-center gap-2 border-b border-line px-3">
-            <SearchIcon className="shrink-0 text-muted" />
+        <div className="absolute top-[calc(100%+9px)] right-0 z-50 w-[30rem] overflow-hidden rounded-b-sm border border-t-0 border-line-strong bg-ground max-sm:fixed max-sm:inset-x-0 max-sm:top-16 max-sm:w-auto max-sm:rounded-none max-sm:border-x-0">
+          <div className="flex items-center gap-3 px-4">
+            <SearchIcon className="shrink-0 text-ink-dim" />
             <input
               ref={inputRef}
               value={q}
@@ -112,12 +112,12 @@ export function SearchBar() {
               }}
               placeholder="Search the guides"
               aria-label="Search guides"
-              className="w-full bg-transparent py-3.5 text-base text-ink outline-none"
+              className="w-full bg-transparent py-3 text-lg text-ink outline-none placeholder:text-ink-dim"
             />
           </div>
 
           {q.trim() ? (
-            <ul className="max-h-80 overflow-y-auto py-1">
+            <ul className="max-h-96 overflow-y-auto border-t border-line">
               {results.length ? (
                 results.map((r, i) => (
                   <li key={r.u}>
@@ -126,24 +126,24 @@ export function SearchBar() {
                       onClick={close}
                       onMouseEnter={() => setActive(i)}
                       className={cn(
-                        "block px-3 py-2",
-                        i === active ? "bg-accent-pale" : "hover:bg-accent-pale",
+                        "flex items-baseline justify-between gap-6 px-4 py-2.5 focus-visible:-outline-offset-2",
+                        i === active && "bg-card-hover",
                       )}
                     >
-                      <span className="line-clamp-1 text-base font-medium text-ink">{r.t}</span>
-                      {r.c[0] ? <span className="text-sm text-muted">{r.c[0]}</span> : null}
+                      <span className="line-clamp-1 font-medium text-ink">{r.t}</span>
+                      {r.c[0] ? <span className="shrink-0 text-sm text-ink-dim">{r.c[0]}</span> : null}
                     </Link>
                   </li>
                 ))
               ) : (
-                <li className="px-3 py-3 text-sm text-muted">No guides match &ldquo;{q}&rdquo;.</li>
+                <li className="px-4 py-3 text-ink-dim">No guides match &ldquo;{q}&rdquo;.</li>
               )}
               {results.length ? (
                 <li className="border-t border-line">
                   <button
                     type="button"
                     onClick={submit}
-                    className="block w-full cursor-pointer px-3 py-3 text-left text-base font-medium text-accent-2 underline underline-offset-3 hover:bg-accent-pale"
+                    className="block w-full cursor-pointer px-4 py-3 text-left text-brand transition-colors hover:bg-card-hover focus-visible:-outline-offset-2"
                   >
                     See all results for &ldquo;{q}&rdquo;
                   </button>

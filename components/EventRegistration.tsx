@@ -16,8 +16,8 @@ type Field = "event" | "firstName" | "lastName" | "email" | "role" | "attending"
 type Errors = Partial<Record<Field, string>>;
 
 const LABEL = "field-label";
-const OPT = <span className="font-normal text-muted">(optional)</span>;
-const REQ = <span className="font-normal text-muted">(required)</span>;
+const OPT = <span className="font-normal text-ink-dim">(optional)</span>;
+const REQ = <span className="font-normal text-ink-dim">(required)</span>;
 
 export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -80,12 +80,12 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
   if (status === "done" && registered) {
     return (
-      <div role="status" className="rounded-sm bg-accent-light p-6 sm:p-8">
+      <div role="status" className="rounded-sm bg-card p-6">
         <h3 className="h-sub">You&rsquo;re on the list</h3>
-        <p className="mt-2 text-lg text-ink">
+        <p className="mt-1">
           {registered.title}, {formatEventDate(registered.date)}, {registered.city}
         </p>
-        <p className="mt-3 text-ink-soft">
+        <p className="mt-3 text-ink-dim">
           Russell will email you {registered.time && registered.venue ? "a reminder" : "the time and venue"} before
           the event. Know another investor or builder who should be there? Send them this page.
         </p>
@@ -95,7 +95,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
   const fieldError = (name: Field) =>
     errors[name] ? (
-      <p id={`ev-${name}-error`} className="mt-1 text-base font-medium text-danger">
+      <p id={`ev-${name}-error`} className="mt-1 text-danger">
         {errors[name]}
       </p>
     ) : null;
@@ -107,9 +107,9 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
   return (
     <form noValidate onSubmit={onSubmit} className="relative">
       {status === "error" && (
-        <div role="alert" className="mb-7 rounded-sm border border-danger p-5 text-ink">
-          <p className="font-semibold">Sorry, your registration didn&rsquo;t go through.</p>
-          <p className="mt-1 text-base text-ink-soft">
+        <div role="alert" className="mb-6 rounded-sm border border-danger p-6">
+          <p className="font-medium">Sorry, your registration didn&rsquo;t go through.</p>
+          <p className="mt-1 text-ink-dim">
             Please try again, or call or text Russell at{" "}
             <a href={CONTACT.phoneHref} className="link">
               {CONTACT.phone}
@@ -124,11 +124,11 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
         <input id="ev-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         {events.length === 1 ? (
-          <div className="border-y border-line py-3.5 sm:col-span-2">
+          <div className="border-y border-line py-4 sm:col-span-2">
             <p className="field-label">Registering for</p>
-            <p className="mt-0.5 text-ink-soft">
+            <p className="text-ink-dim">
               {events[0].title}, {formatEventDate(events[0].date)}, {events[0].city}
             </p>
           </div>
@@ -211,16 +211,16 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
 
         <fieldset className="sm:col-span-2" {...aria("attending")}>
           <legend className={LABEL}>Will you attend? {REQ}</legend>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {[
               { v: "yes", label: "Yes, save me a seat" },
               { v: "maybe", label: "Interested, send me the details" },
             ].map((o) => (
               <label
                 key={o.v}
-                className="flex cursor-pointer items-center gap-3 rounded-sm border border-line-strong px-4 py-3 text-ink has-[:checked]:border-accent has-[:checked]:bg-accent-pale"
+                className="flex cursor-pointer items-center gap-3 rounded-sm border border-line-field px-4 py-3 has-[:checked]:border-brand has-[:checked]:outline has-[:checked]:outline-brand"
               >
-                <input type="radio" name="attending" value={o.v} className="h-5 w-5 accent-accent" />
+                <input type="radio" name="attending" value={o.v} className="h-5 w-5 accent-brand" />
                 <span>{o.label}</span>
               </label>
             ))}
@@ -239,7 +239,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
           <label htmlFor="ev-referrals" className={LABEL}>
             Know other investors or builders who&rsquo;d want to come? {OPT}
           </label>
-          <p className="mt-0.5 text-base text-muted">
+          <p className="text-ink-dim">
             Add their names and an email or phone, and Russell will personally invite them.
           </p>
           <textarea
@@ -266,7 +266,7 @@ export function EventRegistrationForm({ events }: { events: SiteEvent[] }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="btn btn-primary mt-7 w-full cursor-pointer disabled:cursor-default sm:w-auto"
+        className="btn btn-primary mt-8 w-full cursor-pointer disabled:cursor-default sm:w-auto"
       >
         {status === "sending" ? "Registering…" : "Register"}
       </button>

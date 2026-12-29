@@ -6,13 +6,12 @@ import { formatDate, formatMonthYear } from "@/lib/format";
 /** Opens every pre-2022 post that nobody has reviewed. */
 export function ArchiveNotice({ post }: { post: Pick<Post, "date" | "supersededBy"> }) {
   return (
-    <aside
-      aria-label="Older article"
-      className="rounded-sm bg-gold-pale px-5 py-4 text-base text-ink sm:px-6 sm:py-5"
-    >
-      <p>
-        <strong className="font-semibold">Older article.</strong> This was written in{" "}
-        {formatMonthYear(post.date)}. Limits, fees and rules have changed since then.{" "}
+    <aside aria-label="Older article" className="border border-line bg-deck px-6 py-5">
+      <p className="text-ink-dim">
+        <span className="text-ink">
+          This was written in {formatMonthYear(post.date)}, and limits, fees and rules have changed
+          since then.
+        </span>{" "}
         {post.supersededBy ? (
           <>
             <Link href={post.supersededBy} className="link">
@@ -42,13 +41,18 @@ export function ArchiveNotice({ post }: { post: Pick<Post, "date" | "supersededB
 export function KeyTakeaways({ items }: { items: string[] }) {
   if (!items.length) return null;
   return (
-    <section aria-labelledby="takeaways-h" className="rounded-sm bg-accent-light p-5 sm:px-7 sm:py-6">
+    <section
+      aria-labelledby="takeaways-h"
+      className="border border-l-2 border-line border-l-brand bg-deck px-6 py-5"
+    >
       <h2 id="takeaways-h" className="h-sub">
         Key takeaways
       </h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-[1.0625rem] leading-[1.55] marker:text-muted">
+      <ul className="mt-1 divide-y divide-line">
         {items.map((t) => (
-          <li key={t}>{t}</li>
+          <li key={t} className="py-3 text-lg text-pretty last:pb-0">
+            {t}
+          </li>
         ))}
       </ul>
     </section>
@@ -63,13 +67,13 @@ export function Sources({ items }: { items: Post["sources"] }) {
       <h2 id="sources-h" className="h-sub">
         Sources
       </h2>
-      <ul className="mt-3 space-y-2 text-base text-muted">
+      <ul className="rows mt-3 border-t border-line text-sm">
         {items.map((s) => (
-          <li key={s.url}>
+          <li key={s.url} className="py-3 last:border-b-0">
             <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">
               {s.label}
             </a>
-            {s.checked ? <>. Checked {formatDate(s.checked)}</> : null}
+            {s.checked ? <span className="block text-ink-dim">Checked {formatDate(s.checked)}</span> : null}
           </li>
         ))}
       </ul>

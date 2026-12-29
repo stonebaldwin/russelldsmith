@@ -18,11 +18,11 @@ export function Stars({ value, className }: { value: number; className?: string 
       width="100"
       height="20"
       aria-hidden="true"
-      className={cn("inline-block shrink-0", className)}
+      className={cn("shrink-0", className)}
     >
-      <g className="fill-line">{five}</g>
+      <g className="fill-well">{five}</g>
       <svg width={filled} height="20">
-        <g className="fill-star">{five}</g>
+        <g className="fill-ink">{five}</g>
       </svg>
     </svg>
   );
@@ -31,9 +31,14 @@ export function Stars({ value, className }: { value: number; className?: string 
 /** Star rating and review count, linking to Russell's Experience.com reviews. */
 export function RatingBadge({ className }: { className?: string }) {
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-ink-soft", className)}>
-      <Stars value={RATING.value} />
-      <a href={RATING.url} target="_blank" rel="noopener noreferrer" className="link">
+    <p className={cn("text-sm text-ink-dim", className)}>
+      <Stars value={RATING.value} className="mb-1.5 h-4 w-20" />
+      <a
+        href={RATING.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="link inline-block max-w-56"
+      >
         {RATING.value} out of {RATING.max} from {RATING.count.toLocaleString("en-US")} reviews on{" "}
         {RATING.source}
       </a>

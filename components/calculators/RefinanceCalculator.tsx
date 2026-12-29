@@ -169,7 +169,7 @@ export function RefinanceCalculator() {
               r.comparisonMonths,
             )}.`}
           >
-            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            <div className="grid gap-6 pt-2 sm:grid-cols-3">
               <StatTile
                 label="Interest, current loan"
                 value={usd(r.currentInterestOverWindow)}

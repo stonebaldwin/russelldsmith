@@ -1,10 +1,10 @@
-/* CMS-scoped styles. The public site tokens (--accent, --ink, --line, …) from
+/* CMS-scoped styles. The public site tokens (--brand, --ink, --line, …) from
    globals.css are still in scope; this just sets the app canvas + small niceties. */
 .admin-root {
   min-height: 100vh;
-  background: var(--accent-pale);
+  background: var(--deck);
   color: var(--ink);
-  /* The public site floors small text at 15px (app/globals.css). The editor is a
+  /* The public site has one small size, 13px (app/globals.css). The editor is a
      dense tool, so it keeps Tailwind's default small steps. */
   --text-xs: 0.75rem;
   --text-xs--line-height: calc(1 / 0.75);
@@ -24,7 +24,7 @@
 }
 .admin-scroll::-webkit-scrollbar-thumb {
   background: var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
@@ -35,7 +35,7 @@
 
 /* Editor textarea: monospace for MDX legibility. */
 .mdx-textarea {
-  font-family: ui-monospace, SFMono-Regular, Menlo, "Cascadia Code", monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.7;
   tab-size: 2;

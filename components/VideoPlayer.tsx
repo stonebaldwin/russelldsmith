@@ -6,15 +6,21 @@ import type { Playlist } from "@/lib/youtube";
 import { PlayLabel } from "./PlayLabel";
 
 const ORIGIN = "https://www.youtube-nocookie.com";
-const videoThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const still = (id: string, size: "mq" | "sd" | "maxres") =>
+  `https://i.ytimg.com/vi/${id}/${size}default.jpg`;
+
+/** A few older videos have no large still; YouTube sends a 120px stand-in. */
+function swapSmallStill(img: HTMLImageElement, id: string) {
+  if (img.naturalWidth <= 120 && !img.src.includes("sddefault")) img.src = still(id, "sd");
+}
 
 function shortName(title: string): string {
   return title.split(/[:|]/)[0].trim();
 }
 
 /**
- * Playlist player: a main video with a scrollable sidebar of the
- * other videos in the playlist. Loads PAUSED (no autoplay on page load); the
+ * Playlist player: a main video, with the rest of the playlist in the fourth
+ * column, scrolling at the height of the video. Loads PAUSED (no autoplay on page load); the
  * viewer presses play, and picking a sidebar video switches + plays it.
  */
 export function VideoPlayer({ playlist }: { playlist: Playlist }) {
@@ -31,8 +37,8 @@ export function VideoPlayer({ playlist }: { playlist: Playlist }) {
   }
 
   return (
-    <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div>
+    <div className="cols">
+      <div className="lg:col-span-3">
         <div className="relative aspect-video overflow-hidden rounded-sm bg-black">
           {started ? (
             <iframe
@@ -52,56 +58,62 @@ export function VideoPlayer({ playlist }: { playlist: Playlist }) {
               className="group absolute inset-0 h-full w-full cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}
-              <img src={videoThumb(active.id)} alt="" className="h-full w-full object-cover" />
+              <img
+                src={still(active.id, "maxres")}
+                alt=""
+                loading="lazy"
+                onLoad={(e) => swapSmallStill(e.currentTarget, active.id)}
+                className="h-full w-full object-cover"
+              />
               <PlayLabel />
             </button>
           )}
         </div>
         <h3 className="h-sub mt-4">{active.title}</h3>
-        <p className="mt-1 text-base text-muted">
+        <p className="text-ink-dim">
           {shortName(playlist.title)}, {videos.length} videos
         </p>
       </div>
 
-      <div>
-        <p className="mb-2 text-base font-semibold text-ink">In this series</p>
-        <ul className="flex max-h-[24rem] flex-col gap-1 overflow-y-auto lg:max-h-[30rem]">
-          {videos.map((v) => (
-            <li key={v.id}>
-              <button
-                type="button"
-                onClick={() => select(v.id)}
-                aria-current={v.id === active.id ? "true" : undefined}
-                className={cn(
-                  "flex w-full cursor-pointer gap-3 rounded-sm p-2 text-left transition-colors",
-                  v.id === active.id ? "bg-accent-light" : "hover:bg-accent-pale",
-                )}
-              >
-                <span className="relative aspect-video w-28 shrink-0 self-start overflow-hidden rounded-sm bg-accent-light">
+      <div className="relative">
+        <ul
+          aria-label="In this series"
+          className="max-h-96 overflow-y-auto border-t border-line lg:absolute lg:inset-0 lg:max-h-none"
+        >
+          {videos.map((v) => {
+            const current = v.id === active.id;
+            return (
+              <li key={v.id} className="border-b border-line">
+                <button
+                  type="button"
+                  onClick={() => select(v.id)}
+                  aria-current={current ? "true" : undefined}
+                  className={cn(
+                    "flex w-full cursor-pointer gap-3 p-2 text-left text-sm transition-colors focus-visible:-outline-offset-2",
+                    current ? "bg-card" : "hover:bg-card-hover",
+                  )}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element -- YouTube CDN thumbnail */}
                   <img
-                    src={videoThumb(v.id)}
+                    src={still(v.id, "mq")}
                     alt=""
+                    width={96}
+                    height={54}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-13.5 w-24 shrink-0 rounded-sm bg-well object-cover"
                   />
-                  {v.duration ? (
-                    <span className="absolute right-1 bottom-1 num rounded-sm bg-black/85 px-1 text-sm leading-5 text-white">
-                      {v.duration}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-3 text-sm leading-snug font-medium text-ink">
-                    {v.title}
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-2">{v.title}</span>
+                    {current ? (
+                      <span className="block text-brand">{started ? "Playing" : "Selected"}</span>
+                    ) : v.duration ? (
+                      <span className="num block text-ink-dim">{v.duration}</span>
+                    ) : null}
                   </span>
-                  {v.id === active.id ? (
-                    <span className="mt-0.5 block text-sm text-accent-2">{started ? "Playing" : "Selected"}</span>
-                  ) : null}
-                </span>
-              </button>
-            </li>
-          ))}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>

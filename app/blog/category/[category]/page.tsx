@@ -39,7 +39,7 @@ export default async function CategoryPage({
       description={`Every ${label} guide, in one place.`}
       posts={posts}
       rootPath={`/blog/category/${category}/`}
-      aboveGrid={<TopicVideos className="mt-10" topic={category} />}
+      aboveGrid={<TopicVideos className="border-b border-line pt-10 pb-12 lg:pt-16 lg:pb-16" topic={category} />}
     />
   );
 }

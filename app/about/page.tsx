@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { AUTHOR } from "@/lib/site";
 import { CtaBlock } from "@/components/CtaBlock";
+import { PageHead } from "@/components/PageHead";
+import { SectionHead } from "@/components/SectionHead";
 import { Testimonials } from "@/components/Testimonials";
 import { RatingBadge } from "@/components/RatingBadge";
 import { JsonLd } from "@/components/JsonLd";
@@ -46,70 +48,73 @@ const PERSONAL = [
   },
 ];
 
-const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
-const PROSE = "max-w-[38rem] space-y-5 text-lg leading-[1.7] text-ink";
+/** Everything Russell says in his own voice starts at the page's midline. */
+const PROSE = "max-w-[35rem] space-y-5 text-lg lg:col-span-2 lg:col-start-3";
 
 export default function AboutPage() {
   return (
-    <div className="pb-16 lg:pb-24">
+    <div className="wrap stack pb-16 lg:pb-28">
       <JsonLd data={personJsonLd()} />
 
-      <header
-        className={`${WRAP} grid items-center gap-10 pt-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16 lg:pt-16`}
-      >
-        <div>
-          <h1 className="h-page">{AUTHOR.name}</h1>
-          <p className="mt-2 text-base text-muted">
-            {AUTHOR.role}, NMLS #{AUTHOR.nmls}. Serving {AUTHOR.servingArea}.
-          </p>
-          <p className="lead mt-6 max-w-[34em]">
-            Mortgage strategist. Family man. Business builder. Lifelong improver. Professional
-            problem-solver.
-          </p>
-          <div className={`${PROSE} mt-5`}>
-            <p>
-              Thinking about buying, building, refinancing, renovating, or investing? Choose my
-              team&rsquo;s top-notch experience. Reach out to start a discussion and experience the
-              difference in communication, responsiveness, efficiency, and execution.
-            </p>
-            <p>
-              I want to get to know our clients and their needs so that we can create a strategic
-              plan. Our goal is to provide the solutions that make home ownership a reality and
-              affordable for more people.
-            </p>
-          </div>
-          <RatingBadge className="mt-7" />
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
-        <img
-          src="/media/site/russell-smith-portrait-640.webp"
-          srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
-          sizes="(min-width: 1024px) 560px, 100vw"
-          width={1100}
-          height={900}
-          alt="Russell Smith, smiling, sitting on a gray sofa in his office"
-          className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:aspect-[5/6]"
+      <div>
+        <PageHead
+          title={AUTHOR.name}
+          intro="Mortgage strategist. Family man. Business builder. Lifelong improver. Professional problem-solver."
         />
-      </header>
+        <div className="cols mt-6 gap-y-8!">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
+          <img
+            src="/media/site/russell-smith-portrait-640.webp"
+            srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
+            sizes="(min-width: 1024px) 604px, 100vw"
+            width={1100}
+            height={900}
+            fetchPriority="high"
+            alt="Russell Smith, smiling, sitting on a gray sofa in his office"
+            className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] lg:col-span-2 lg:aspect-[11/9]"
+          />
+          <div className="flex flex-col lg:col-span-2">
+            <div className="max-w-[35rem] space-y-5 text-lg">
+              <p>
+                Thinking about buying, building, refinancing, renovating, or investing? Choose my
+                team&rsquo;s top-notch experience. Reach out to start a discussion and experience the
+                difference in communication, responsiveness, efficiency, and execution.
+              </p>
+              <p>
+                I want to get to know our clients and their needs so that we can create a strategic
+                plan. Our goal is to provide the solutions that make home ownership a reality and
+                affordable for more people.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-6 text-sm sm:grid-cols-2 lg:mt-auto">
+              <p>
+                {AUTHOR.role}, NMLS #{AUTHOR.nmls}
+                <span className="block text-ink-dim">Serving {AUTHOR.servingArea}</span>
+              </p>
+              <RatingBadge />
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Russell's own closing line: the most persuasive thing on the page, so
           it sits high rather than buried at the bottom. */}
-      <section className="on-dark mt-14 bg-accent-deep text-white lg:mt-20">
-        <figure className={`${WRAP} py-12 lg:py-16`}>
-          <blockquote className="max-w-4xl font-serif text-xl leading-normal font-medium text-balance sm:text-2xl sm:leading-normal">
-            &ldquo;After 32 years in the mortgage industry, I am now helping my clients&rsquo;
-            children achieve their real estate dreams. I am looking forward to working with you for
-            maybe your first home, your second, and possibly your investment home. As we get to know
-            one another, just know it is a sincere privilege to become your loan officer for
-            life.&rdquo;
-          </blockquote>
-          <figcaption className="mt-5 text-base text-mist">{AUTHOR.name}</figcaption>
-        </figure>
-      </section>
+      <figure className="rule pb-10">
+        <blockquote className="h-section is-small max-w-[57.5rem] sm:text-[2rem]! sm:leading-10!">
+          &ldquo;After 32 years in the mortgage industry, I am now helping my clients&rsquo; children
+          achieve their real estate dreams.{" "}
+          <span className="dim">
+            I am looking forward to working with you for maybe your first home, your second, and
+            possibly your investment home. As we get to know one another, just know it is a sincere
+            privilege to become your loan officer for life.&rdquo;
+          </span>
+        </blockquote>
+        <figcaption className="mt-6 text-ink-dim">{AUTHOR.name}</figcaption>
+      </figure>
 
-      <div className={WRAP}>
-        <section className="grid gap-5 py-14 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-16 lg:py-20">
-          <h2 className="h-section">How I work</h2>
+      <section>
+        <SectionHead title="How I work" />
+        <div className="cols mt-6">
           <div className={PROSE}>
             <p>
               I&rsquo;m a lifelong improver, always looking for a better way to run an experience, a
@@ -122,93 +127,95 @@ export default function AboutPage() {
               &ldquo;Rockyisms.&rdquo; Ask me about them.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="grid gap-5 border-t border-line py-14 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-16 lg:py-20">
-          <h2 className="h-section">Working with Realtors</h2>
-          <div>
-            <div className={PROSE}>
-              <p>
-                Another area I focus on is providing top-level service and education to real estate
-                professionals. Often a successful real estate sale starts with a high-level strategy
-                discussion, even before the purchase process begins. By explaining potential
-                strategies and pitfalls, a Realtor can pass that valuable information along to their
-                buyer or seller. Realtors who provide education win more business, and I&rsquo;m here
-                to help you do exactly that.
-              </p>
-            </div>
-            <figure className="mt-8 max-w-[44rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
-              <img
-                src="/media/site/russell-smith-mortgage-education-panel.webp"
-                width={1400}
-                height={1050}
-                alt="Russell Smith recording an industry panel discussion with other mortgage professionals"
-                loading="lazy"
-                className="aspect-[16/10] w-full rounded-sm object-cover"
-              />
-              <figcaption className="mt-2 text-base text-muted">
-                Talking strategy with fellow industry professionals.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="border-t border-line py-14 lg:py-20">
-          <h2 className="h-section">The personal side of Russell</h2>
-          <p className={`${PROSE} mt-5`}>
-            Many know me through business, and that I work extremely hard to build an amazing
-            mortgage experience for clients and business partners. And I do. But let&rsquo;s skip to
-            the good part!
-          </p>
-          <figure className="mt-9">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local family photo */}
+      <section>
+        <SectionHead title="Working with Realtors" />
+        <div className="cols mt-6 gap-y-8!">
+          <figure className="lg:col-span-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
             <img
-              src="/media/site/russell-smith-family-coastal-carolina.webp"
-              width={1600}
-              height={1065}
-              alt="Russell Smith with his family at a coastal North Carolina venue"
+              src="/media/site/russell-smith-mortgage-education-panel.webp"
+              width={1400}
+              height={1050}
+              alt="Russell Smith recording an industry panel discussion with other mortgage professionals"
               loading="lazy"
-              className="h-auto w-full rounded-sm"
+              className="aspect-[4/3] w-full rounded-sm object-cover"
             />
-            <figcaption className="mt-2 text-base text-muted">
-              Family is the good part. Home on the Carolina coast.
+            <figcaption className="mt-2 text-sm text-ink-dim">
+              Talking strategy with fellow industry professionals.
             </figcaption>
           </figure>
-          <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
-            {PERSONAL.map((p) => (
-              <div key={p.title}>
-                <h3 className="h-sub">{p.title}</h3>
-                <p className="mt-2 text-lg text-ink-soft">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="grid gap-5 border-t border-line py-14 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-16 lg:py-20">
-          <h2 className="h-section">What matters most to me</h2>
-          <div>
-            <p className={PROSE}>
-              My constant goal is to surprise my wife, make sure my family knows they are loved and
-              supported, and work extremely hard, and smart, to help my clients, team members, and
-              business partners achieve their goals.
+          <div className={PROSE}>
+            <p>
+              Another area I focus on is providing top-level service and education to real estate
+              professionals. Often a successful real estate sale starts with a high-level strategy
+              discussion, even before the purchase process begins. By explaining potential
+              strategies and pitfalls, a Realtor can pass that valuable information along to their
+              buyer or seller. Realtors who provide education win more business, and I&rsquo;m here
+              to help you do exactly that.
             </p>
-            <h3 className="h-sub mt-10">Words I come back to</h3>
-            <ul className="mt-3 max-w-[44rem] border-b border-line">
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <SectionHead title="The personal side of Russell" />
+        <figure className="mt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local family photo */}
+          <img
+            src="/media/site/russell-smith-family-coastal-carolina.webp"
+            width={1600}
+            height={1065}
+            alt="Russell Smith with his family at a coastal North Carolina venue"
+            loading="lazy"
+            className="h-auto w-full rounded-sm"
+          />
+          <figcaption className="mt-2 text-sm text-ink-dim">
+            Family is the good part. Home on the Carolina coast.
+          </figcaption>
+        </figure>
+        <p className="h-section is-small mt-10 max-w-[57.5rem]">
+          Many know me through business, and that I work extremely hard to build an amazing mortgage
+          experience for clients and business partners.{" "}
+          <span className="dim">And I do. But let&rsquo;s skip to the good part!</span>
+        </p>
+        <div className="rows mt-6 border-t border-line">
+          {PERSONAL.map((p) => (
+            <div key={p.title} className="cols gap-y-2! py-6">
+              <h3 className="h-sub lg:col-span-2">{p.title}</h3>
+              <p className="max-w-[35rem] text-lg lg:col-span-2">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <SectionHead title="What matters most to me" />
+        <div className="cols mt-6 gap-y-10!">
+          <p className="max-w-[28rem] text-lg lg:col-span-2">
+            My constant goal is to surprise my wife, make sure my family knows they are loved and
+            supported, and work extremely hard, and smart, to help my clients, team members, and
+            business partners achieve their goals.
+          </p>
+          <div className="lg:col-span-2">
+            <h3 className="h-sub">Words I come back to</h3>
+            <ul className="rows mt-3 border-t border-line">
               {QUOTES.map((q) => (
-                <li key={q.cite} className="border-t border-line py-4">
-                  <blockquote className="text-lg text-ink-soft">&ldquo;{q.text}&rdquo;</blockquote>
-                  <p className="mt-1 text-base text-muted">{q.cite}</p>
+                <li key={q.cite} className="py-4">
+                  <blockquote className="max-w-[35rem] text-lg">&ldquo;{q.text}&rdquo;</blockquote>
+                  <p className="mt-1 text-ink-dim">{q.cite}</p>
                 </li>
               ))}
             </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Testimonials limit={6} />
+      <Testimonials limit={6} />
 
-        <CtaBlock className="mt-16" title="Ready to get started?" />
-      </div>
+      <CtaBlock title="Ready to get started?" />
     </div>
   );
 }

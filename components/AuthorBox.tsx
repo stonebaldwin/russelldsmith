@@ -8,34 +8,32 @@ import { AUTHOR } from "@/lib/site";
  */
 export function AuthorBox() {
   return (
-    <section aria-labelledby="author-h" className="flex flex-col gap-5 border-y border-line py-8 sm:flex-row sm:gap-7">
+    <section aria-labelledby="author-h" className="flex gap-6 border-t border-line pt-6 max-sm:flex-col">
       {/* eslint-disable-next-line @next/next/no-img-element -- small static headshot */}
       <img
         src={AUTHOR.photo}
         alt={AUTHOR.name}
-        width={112}
-        height={112}
+        width={96}
+        height={96}
         loading="lazy"
-        className="h-28 w-28 shrink-0 rounded-sm object-cover"
+        className="size-24 shrink-0 rounded-sm object-cover"
       />
       <div>
         <h2 id="author-h" className="h-sub">
           About {AUTHOR.name}
         </h2>
-        <p className="mt-1 text-base font-medium text-ink">
+        <p className="text-ink-dim">
           {AUTHOR.role}, NMLS #{AUTHOR.nmls}
         </p>
-        <p className="mt-3 text-base text-ink-soft">
+        <p className="mt-3">
           Russell has worked in mortgages for 32 years and lives in Whiteville, North Carolina. He
           works with buyers in North Carolina, South Carolina and Virginia, and is known for
-          financing unusual properties, large acreage and farmland.
-        </p>
-        <p className="mt-3 text-base">
+          financing unusual properties, large acreage and farmland.{" "}
           <Link href="/about/" className="link">
             More about Russell
           </Link>
         </p>
-        <p className="mt-4 text-sm text-muted">
+        <p className="mt-3 text-sm text-ink-dim">
           This guide is general education. It is not a commitment to lend, or legal or financial
           advice for your situation.
         </p>

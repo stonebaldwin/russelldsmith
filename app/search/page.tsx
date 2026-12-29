@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PageHead } from "@/components/PageHead";
 import { SearchResults } from "@/components/SearchResults";
 
 export const metadata: Metadata = {
@@ -12,9 +13,9 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-4xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
-          <h1 className="h-page">Search guides</h1>
-          <p className="mt-6 text-lg text-ink-soft">Loading the guide list…</p>
+        <div className="wrap pb-16 lg:pb-28">
+          <PageHead title="Search guides" />
+          <p className="mt-6 text-ink-dim">Loading the guide list…</p>
         </div>
       }
     >

@@ -41,10 +41,12 @@ function useSession() {
 export function NextSessionText({ className }: { className?: string }) {
   const session = useSession();
   if (!session) return <span className={className}>{slotLabel()}</span>;
+  // Break the line between the date and the time, never inside either.
+  const [date, time] = formatSession(session.start).split(" at ");
   return (
-    <span className={className}>
+    <span className={cn("text-wrap", className)}>
       {session.live ? "Live now: " : ""}
-      {formatSession(session.start)}
+      {date} <span className="whitespace-nowrap">at {time}</span>
     </span>
   );
 }
@@ -86,19 +88,19 @@ function downloadIcs() {
 export function CalendarOptions() {
   const session = useSession();
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-2">
       <a
         href={session ? googleCalendarUrl(session) : undefined}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn btn-outline"
+        className="btn btn-key"
       >
         Google Calendar
       </a>
-      <button type="button" onClick={downloadIcs} className="btn btn-outline cursor-pointer">
+      <button type="button" onClick={downloadIcs} className="btn btn-key cursor-pointer">
         Outlook (.ics)
       </button>
-      <button type="button" onClick={downloadIcs} className="btn btn-outline cursor-pointer">
+      <button type="button" onClick={downloadIcs} className="btn btn-key cursor-pointer">
         Apple Calendar (.ics)
       </button>
     </div>
@@ -164,12 +166,12 @@ export function RegistrationForm() {
 
   if (status === "done") {
     return (
-      <div role="status" className="rounded-sm bg-accent-light p-6 sm:p-8">
+      <div role="status" className="rounded-sm bg-card p-6">
         <h3 className="h-sub">You&rsquo;re registered for Ask Russell</h3>
-        <p className="mt-2 text-lg text-ink">
-          Next session: <NextSessionText className="font-semibold" />
+        <p className="mt-1">
+          Next session: <NextSessionText className="font-medium" />
         </p>
-        <p className="mt-3 text-ink-soft">
+        <p className="mt-3 text-ink-dim">
           Save this page and add the weekly series to your calendar now so it&rsquo;s there every week.
         </p>
         <div className="mt-5">
@@ -184,7 +186,7 @@ export function RegistrationForm() {
 
   const fieldError = (name: keyof Errors) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="mt-1 text-base font-medium text-danger">
+      <p id={`${name}-error`} className="mt-1 text-danger">
         {errors[name]}
       </p>
     ) : null;
@@ -196,9 +198,9 @@ export function RegistrationForm() {
   return (
     <form noValidate onSubmit={onSubmit} className="relative">
       {status === "error" && (
-        <div role="alert" className="mb-7 rounded-sm border border-danger p-5 text-ink">
-          <p className="font-semibold">Sorry, your registration didn&rsquo;t go through.</p>
-          <p className="mt-1 text-base text-ink-soft">
+        <div role="alert" className="mb-6 rounded-sm border border-danger p-6">
+          <p className="font-medium">Sorry, your registration didn&rsquo;t go through.</p>
+          <p className="mt-1 text-ink-dim">
             You don&rsquo;t need to register to attend. The next session is{" "}
             <NextSessionText />.
           </p>
@@ -212,31 +214,31 @@ export function RegistrationForm() {
         <label htmlFor="ar-website">Website</label>
         <input id="ar-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="ar-first" className="field-label">
-            First name <span className="font-normal text-muted">(required)</span>
+            First name <span className="font-normal text-ink-dim">(required)</span>
           </label>
           <input id="ar-first" name="firstName" autoComplete="given-name" required className="field" {...aria("firstName")} />
           {fieldError("firstName")}
         </div>
         <div>
           <label htmlFor="ar-last" className="field-label">
-            Last name <span className="font-normal text-muted">(required)</span>
+            Last name <span className="font-normal text-ink-dim">(required)</span>
           </label>
           <input id="ar-last" name="lastName" autoComplete="family-name" required className="field" {...aria("lastName")} />
           {fieldError("lastName")}
         </div>
         <div>
           <label htmlFor="ar-email" className="field-label">
-            Email <span className="font-normal text-muted">(required)</span>
+            Email <span className="font-normal text-ink-dim">(required)</span>
           </label>
           <input id="ar-email" name="email" type="email" autoComplete="email" inputMode="email" required className="field" {...aria("email")} />
           {fieldError("email")}
         </div>
         <div>
           <label htmlFor="ar-role" className="field-label">
-            I am a&hellip; <span className="font-normal text-muted">(required)</span>
+            I am a&hellip; <span className="font-normal text-ink-dim">(required)</span>
           </label>
           <select id="ar-role" name="role" required defaultValue="" className="field" {...aria("role")}>
             <option value="" disabled>
@@ -252,13 +254,13 @@ export function RegistrationForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="ar-company" className="field-label">
-            Company <span className="font-normal text-muted">(optional)</span>
+            Company <span className="font-normal text-ink-dim">(optional)</span>
           </label>
           <input id="ar-company" name="company" autoComplete="organization" className="field" />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="ar-question" className="field-label">
-            Your question for Russell <span className="font-normal text-muted">(optional)</span>
+            Your question for Russell <span className="font-normal text-ink-dim">(optional)</span>
           </label>
           <textarea
             id="ar-question"
@@ -269,12 +271,12 @@ export function RegistrationForm() {
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="flex items-start gap-3 text-ink-soft">
+          <label className="flex items-start gap-3 text-ink-dim">
             <input
               type="checkbox"
               name="reminders"
               defaultChecked
-              className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-brand"
             />
             <span>Email me reminders about Ask Russell sessions</span>
           </label>
@@ -283,7 +285,7 @@ export function RegistrationForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="btn btn-primary mt-7 w-full cursor-pointer disabled:cursor-default sm:w-auto"
+        className="btn btn-primary mt-8 w-full cursor-pointer disabled:cursor-default sm:w-auto"
       >
         {status === "sending" ? "Registering…" : "Register"}
       </button>
@@ -338,7 +340,7 @@ function RecordingVideo({ url, title }: { url: string; title: string }) {
   }
 
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="link font-medium">
+    <a href={url} target="_blank" rel="noopener noreferrer" className="link">
       Watch the recording
     </a>
   );
@@ -355,12 +357,12 @@ export function RecordingCard({ recording }: { recording: Recording }) {
   return (
     <article>
       <RecordingVideo url={recording.videoUrl} title={recording.title} />
-      <p className="mt-4 text-base text-muted">
+      <p className="mt-4 text-ink-dim">
         <time dateTime={recording.date}>{dateLabel}</time>
       </p>
-      <h3 className="h-sub mt-1">{recording.title}</h3>
+      <h3 className="h-sub">{recording.title}</h3>
       {recording.questionsCovered.length > 0 && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-dim">
           {recording.questionsCovered.map((q) => (
             <li key={q}>{q}</li>
           ))}

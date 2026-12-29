@@ -186,7 +186,7 @@ export function AffordabilityCalculator() {
       details={
         <>
           <DetailSection title="How the two ratios compare">
-            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+            <div className="grid gap-6 pt-2 sm:grid-cols-3">
               <StatTile
                 label="Housing ratio cap"
                 value={usd(result.maxHousingPayment)}
