@@ -140,7 +140,7 @@ export default async function ArticlePage({
           <div className="mt-14 space-y-10">
             <Sources items={post.sources} />
             <AuthorBox />
-            {post.archived ? null : <CtaBlock className="border-0 pt-0" />}
+            {post.archived ? null : <CtaBlock className="border-t-0! pt-0!" />}
           </div>
         </div>
 

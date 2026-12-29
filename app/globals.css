@@ -492,6 +492,22 @@
   .article-body .data-table[data-cols="3"] {
     min-width: 26rem;
   }
+  /* Compact fee tables use abbreviated headings. Let the numbers set the
+     minimum width and keep the scroll wrapper for smaller screens or zoom. */
+  .article-body .data-table:has(thead abbr) {
+    min-width: 0;
+    font-size: 0.9375rem;
+  }
+  .article-body .data-table:has(thead abbr) :is(th, td):not(:last-child) {
+    min-width: 0;
+    padding-right: 0.375rem;
+  }
+}
+@media (max-width: 420px) {
+  .article-body .table-scroll:has(thead abbr) {
+    margin-inline: -0.5rem;
+    letter-spacing: -0.015em;
+  }
 }
 
 /* Native disclosure widgets: contents list, loan menu on phones. */
