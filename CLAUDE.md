@@ -28,4 +28,7 @@ Next.js App Router + TypeScript + Tailwind, deployed on Cloudflare Workers via `
 - `docs/live-content-inventory.md` — content cross-check list (not exhaustive; crawl is authoritative).
 
 ## Compliance
-Mortgage site: footer must include NMLS ID, company + company NMLS, Equal Housing Lender statement, licensed states, "not a commitment to lend"/privacy disclosures. Use placeholders `{{NMLS_ID}}`, `{{COMPANY}}`, `{{COMPANY_NMLS}}`, `{{LICENSED_STATES}}` for Russell to fill.
+**Zero corporate lender branding (Dec 28, 2026 relaunch rule — overrides older migration notes):**
+- NEVER include any corporate mortgage company name, logo, company NMLS ID, corporate address, corporate phone number, corporate email address, corporate application portal link, or corporate state-license list anywhere in code, MDX posts, metadata, structured data, images, videos, or PDFs.
+- Keep Russell D. Smith's individual NMLS ID (`#78989`), Equal Housing Lender statement, and neutral educational/"not a commitment to lend" disclosures cleanly separated in `lib/site.ts` — pending Stone/compliance sign-off on final wording before public relaunch.
+- Do not invent email addresses or link to external lender application portals; route inquiries to `/contact/` and configure registration notifications exclusively via the `REGISTER_NOTIFY_EMAILS` Worker secret/env var.

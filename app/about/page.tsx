@@ -73,12 +73,12 @@ export default function AboutPage() {
         <figure className="sm:sticky sm:top-24">
           {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
           <img
-            src="/media/site/russell-smith-alcova-mortgage-branch-partner.webp"
-            alt="Russell Smith, Branch Partner at ALCOVA Mortgage"
+            src="/media/site/russell-smith-portrait.webp"
+            alt="Russell Smith smiling in his office"
             className="w-full rounded-xl border border-line object-cover"
           />
           <figcaption className="mt-2 text-sm text-muted">
-            Russell at the ALCOVA Mortgage office.
+            Russell Smith, serving buyers across {AUTHOR.servingArea}.
           </figcaption>
         </figure>
       </div>

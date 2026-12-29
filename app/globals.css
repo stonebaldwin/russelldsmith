@@ -41,9 +41,9 @@
   --muted: #626b7a; /* meta / secondary text */
   --line: #e3e8f0; /* cool hairline borders */
   --line-strong: #ccd5e2;
-  --accent: #00589d; /* ALCOVA Mortgage brand blue */
-  --accent-deep: #00426f; /* darker ALCOVA blue */
-  --accent-2: #00589d; /* links / CTAs — ALCOVA blue */
+  --accent: #00589d; /* primary accent blue — palette update awaits Pass 2 approval */
+  --accent-deep: #00426f; /* darker accent blue */
+  --accent-2: #00589d; /* links / CTAs */
   --accent-2-hover: #00426f;
   --accent-light: #bfe0f7; /* light blue — headings on blue, accents */
   --accent-pale: #e8f2fb; /* pale blue section backgrounds */

@@ -1,17 +1,17 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { getEvent, formatEventDate } from "@/lib/events";
+import { getEvent, formatEventDate, todayEastern } from "@/lib/events";
 
 /**
- * Event registrations (/events/ form) → an email to Russell and Stone, sent
- * with Cloudflare Email Service through the EMAIL `send_email` binding — the
- * same setup as /api/ask-russell/register/ (see docs/ASK-RUSSELL.md). Nothing
- * is stored; the email is the record.
+ * Event registrations (/events/ form) → emailed via Cloudflare Email Service
+ * through the EMAIL `send_email` binding (see docs/ASK-RUSSELL.md). Nothing is
+ * stored; the email is the record.
+ *
+ * Requires REGISTER_NOTIFY_EMAILS (comma-separated verified non-corporate
+ * destination addresses) and the EMAIL binding; returns an honest 503 if unset.
  */
 
 export const dynamic = "force-dynamic";
 
-/** Who receives each registration. Kept server-side so it never ships to the browser. */
-const NOTIFY = ["rsmith@alcova.com", "stonebaldwin@alcova.com"];
 /** Sender — must be on the onboarded sending domain. */
 const FROM = { email: "events@russelldsmith.com", name: "Event registrations" };
 
@@ -26,6 +26,19 @@ interface SendEmail {
     subject: string;
     text: string;
   }): Promise<{ messageId: string }>;
+}
+
+interface RegisterEnv {
+  EMAIL?: SendEmail;
+  REGISTER_NOTIFY_EMAILS?: string;
+}
+
+function parseNotifyEmails(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => EMAIL_RE.test(s));
 }
 
 /** Trim, cap length, and (for one-line fields) strip line breaks. */
@@ -69,8 +82,15 @@ export async function POST(req: Request) {
     return json({ error: "Missing or invalid fields" }, 400);
   }
 
-  const env = getCloudflareContext().env as unknown as { EMAIL?: SendEmail };
-  if (!env.EMAIL) return json({ error: "Email not configured" }, 503);
+  if (event.date < todayEastern()) {
+    return json({ error: "Registration for this event has closed" }, 410);
+  }
+
+  const env = getCloudflareContext().env as unknown as RegisterEnv;
+  const notify = parseNotifyEmails(env.REGISTER_NOTIFY_EMAILS ?? process.env.REGISTER_NOTIFY_EMAILS);
+  if (!env.EMAIL || notify.length === 0) {
+    return json({ error: "Registration notifications not configured" }, 503);
+  }
 
   const text = [
     `New event registration`,
@@ -99,7 +119,7 @@ export async function POST(req: Request) {
 
   try {
     await env.EMAIL.send({
-      to: NOTIFY,
+      to: notify,
       from: FROM,
       replyTo: email,
       subject: `Event registration (${event.city}, ${event.date}): ${firstName} ${lastName} (${role})${guests ? ` +${guests}` : ""}`,

@@ -15,3 +15,7 @@ GITHUB_TOKEN=github_pat_xxx
 # Repo the CMS commits to (also set as Worker vars in wrangler.jsonc)
 GITHUB_REPO=stonebaldwin/russelldsmith
 GITHUB_BRANCH=main
+
+# Optional comma-separated non-corporate email recipients for /ask-russell/ and /events/ registrations.
+# Registration routes return 503 until this is configured (in .dev.vars or via `wrangler secret put`).
+# REGISTER_NOTIFY_EMAILS=you@russelldsmith.com

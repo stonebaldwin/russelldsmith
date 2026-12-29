@@ -215,7 +215,7 @@ Build a fixture from **every `legacy_path` in `redirect-map.csv`** plus represen
 
 - **Google Search Console:** verify **both** domains. On old `teammovemortgage.com`, run **Change of Address** (built for a full-domain 301 move). Submit the new sitemap; keep the old property verified to monitor.
 - **Canonicals** self-reference; never point at the old domain. **Structured data** as in §6.1. **Sitemap** covers posts, archives, landing pages.
-- **Mortgage compliance (required):** footer must carry Russell's **NMLS ID**, company + company NMLS, **Equal Housing Lender** logo/statement, licensed states, and "not a commitment to lend"/privacy disclosures. Use labeled placeholders for Russell to fill: `{{NMLS_ID}}`, `{{COMPANY}}`, `{{COMPANY_NMLS}}`, `{{LICENSED_STATES}}`.
+- **Mortgage compliance (superseded by Dec 28, 2026 zero-corporate-branding rule in `CLAUDE.md`):** footer carries Russell's individual **NMLS ID**, **Equal Housing Lender** logo/statement, and "not a commitment to lend"/educational/privacy disclosures pending compliance sign-off. Do **not** include any corporate lender name, company NMLS, corporate address/phone, or corporate state-license list.
 - **Performance:** static rendering, optimized images, minimal JS → strong Core Web Vitals (free ranking insurance on Workers).
 
 ---

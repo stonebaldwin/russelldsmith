@@ -1,24 +1,21 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /**
- * Ask Russell registrations (/ask-russell/ form) → an email to Russell and
- * Stone, sent with Cloudflare Email Service through the EMAIL `send_email`
- * binding in wrangler.jsonc. Nothing is stored; the email is the record.
+ * Ask Russell registrations (/ask-russell/ form) → emailed via Cloudflare
+ * Email Service through the EMAIL `send_email` binding in wrangler.jsonc.
+ * Nothing is stored; the email is the record.
  *
- * Needs, in the Cloudflare dashboard for the russelldsmith.com account:
- *  - Email Service → Email Sending → Onboard russelldsmith.com (adds records on
- *    cf-bounce.russelldsmith.com + a DMARC record; the root MX, i.e. the
- *    domain's Microsoft 365 mail, is not touched).
- *  - Email Routing → Destination Addresses: add + verify both NOTIFY addresses
- *    (sending to verified addresses is free on any Workers plan).
- * Until that is done the binding throws, this returns 503, and the form shows
- * its fallback ("you don't need to register — just join live").
+ * Requires:
+ *  - Cloudflare Email Service onboarded for russelldsmith.com
+ *  - REGISTER_NOTIFY_EMAILS configured as a comma-separated list of verified
+ *    non-corporate recipient addresses (Worker secret/var or local .dev.vars)
+ *
+ * Until both EMAIL and REGISTER_NOTIFY_EMAILS are configured, this route
+ * returns an honest 503 and the form displays its join-live fallback.
  */
 
 export const dynamic = "force-dynamic";
 
-/** Who receives each registration. Kept server-side so it never ships to the browser. */
-const NOTIFY = ["rsmith@alcova.com", "stonebaldwin@alcova.com"];
 /** Sender — must be on the onboarded sending domain. */
 const FROM = { email: "askrussell@russelldsmith.com", name: "Ask Russell registrations" };
 
@@ -33,6 +30,19 @@ interface SendEmail {
     subject: string;
     text: string;
   }): Promise<{ messageId: string }>;
+}
+
+interface RegisterEnv {
+  EMAIL?: SendEmail;
+  REGISTER_NOTIFY_EMAILS?: string;
+}
+
+function parseNotifyEmails(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => EMAIL_RE.test(s));
 }
 
 /** Trim, cap length, and (for one-line fields) strip line breaks. */
@@ -65,8 +75,11 @@ export async function POST(req: Request) {
     return json({ error: "Missing or invalid fields" }, 400);
   }
 
-  const env = getCloudflareContext().env as unknown as { EMAIL?: SendEmail };
-  if (!env.EMAIL) return json({ error: "Email not configured" }, 503);
+  const env = getCloudflareContext().env as unknown as RegisterEnv;
+  const notify = parseNotifyEmails(env.REGISTER_NOTIFY_EMAILS ?? process.env.REGISTER_NOTIFY_EMAILS);
+  if (!env.EMAIL || notify.length === 0) {
+    return json({ error: "Registration notifications not configured" }, 503);
+  }
 
   const text = [
     `New Ask Russell registration`,
@@ -86,7 +99,7 @@ export async function POST(req: Request) {
 
   try {
     await env.EMAIL.send({
-      to: NOTIFY,
+      to: notify,
       from: FROM,
       replyTo: email,
       subject: `Ask Russell registration: ${firstName} ${lastName} (${role})`,

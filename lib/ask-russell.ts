@@ -1,3 +1,5 @@
+import { AUTHOR } from "./site";
+
 /**
  * Ask Russell — the weekly live Q&A on Microsoft Teams (/ask-russell/).
  *
@@ -23,9 +25,9 @@ export const ASK_RUSSELL = {
   EVENT_TITLE: "Ask Russell — Weekly Mortgage Q&A with Russell Smith",
 
   /** Where registrations are POSTed as JSON. The site's own route emails each
-   *  one to Russell and Stone via Cloudflare Email Service — recipients are set
-   *  in app/api/ask-russell/register/route.ts. Empty string = don't send, just
-   *  show the success state. */
+   *  one via Cloudflare Email Service — recipients are configured via the
+   *  REGISTER_NOTIFY_EMAILS environment variable/secret. Empty string = don't
+   *  send, just show the success state. */
   FORM_ENDPOINT: "/api/ask-russell/register/",
 } as const;
 
@@ -165,7 +167,7 @@ const RRULE = () => `RRULE:FREQ=WEEKLY;BYDAY=${ICS_DAYS[ASK_RUSSELL.WEEKDAY]}`;
 function eventDescription() {
   const join = hasJoinUrl() ? ASK_RUSSELL.TEAMS_JOIN_URL : "https://russelldsmith.com/ask-russell/";
   return [
-    "A free weekly live Q&A on Microsoft Teams for bankers, Realtors, investors, CPAs, and other real-estate partners. Bring any mortgage scenario and get a straight answer from Russell Smith, Branch Partner & Sr. Loan Officer, ALCOVA Mortgage.",
+    `A free weekly live Q&A on Microsoft Teams for bankers, Realtors, investors, CPAs, and other real-estate partners. Bring any mortgage scenario and get a straight answer from ${AUTHOR.name}, ${AUTHOR.role}.`,
     "",
     `Join the meeting: ${join}`,
     "",

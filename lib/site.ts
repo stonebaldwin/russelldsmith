@@ -1,8 +1,8 @@
-/** Global site configuration + brand + Russell's real professional details. */
+/** Global site configuration + Russell D. Smith's independent brand details. */
 
 export const SITE = {
   name: "Russell Smith",
-  shortName: "RS",
+  shortName: "RDS",
   url: "https://russelldsmith.com",
   tagline: "Mortgage guidance you can trust.",
   description:
@@ -10,31 +10,38 @@ export const SITE = {
   locale: "en_US",
 } as const;
 
-// Harvested from Russell's ALCOVA loan-officer page (alcova.com/loan-officer/rsmith).
 export const AUTHOR = {
   name: "Russell Smith",
-  role: "Branch Partner & Sr. Loan Officer, ALCOVA Mortgage",
+  // TODO(compliance): Confirm approved independent title/role wording before public relaunch.
+  role: "Mortgage Loan Officer",
   tagline: "The Mortgage Strategist",
+  // TODO(compliance): Russell D. Smith's individual NMLS ID — kept cleanly separated
+  // from any corporate lender branding; confirm required display wording with compliance.
   nmls: "78989",
   servingArea: "NC, SC & VA",
   photo: "/media/site/russell-smith.png",
   bio: "Russell Smith is a mortgage strategist with 32 years in the business, serving buyers across North Carolina, South Carolina, and Virginia. Guided by faith and grounded in family, he is known for building creative financing strategies — especially for unique properties, large acreage, and farmland that don't fit inside a standard lending box. To Russell, choosing a lender is about far more than numbers: it's about trust and strategy.",
 } as const;
 
-/** Russell's contact + secure application (ALCOVA HomeHub). */
+/**
+ * Russell's direct contact details.
+ * TODO(verification): Confirm (910) 352-6344 is approved for personal site use, and
+ * configure an approved non-corporate email address here when ready (do not invent one).
+ */
 export const CONTACT = {
   phone: "(910) 352-6344",
   phoneHref: "tel:+19103526344",
-  email: "rsmith@alcova.com",
-  emailHref: "mailto:rsmith@alcova.com",
-  applyUrl: "https://apply.alcova.com/homehub/signup/rsmith@alcova.com",
+  email: "" as string,
+  emailHref: "" as string,
+  /** Education/inquiry destination replacing any external lender application link. */
+  contactPath: "/contact/",
 } as const;
 
-/** Primary call-to-action — starts Russell's secure application. */
+/** Primary call-to-action — routes visitors to /contact/ in education/inquiry mode. */
 export const CTA = {
-  label: "Get pre-qualified",
-  href: CONTACT.applyUrl,
-  external: true,
+  label: "Contact Russell",
+  href: CONTACT.contactPath,
+  external: false,
 } as const;
 
 export const SOCIAL = {
@@ -45,22 +52,18 @@ export const SOCIAL = {
 } as const;
 
 /**
- * Mortgage compliance — harvested from ALCOVA's official disclosure. Russell
- * should still give this a final compliance review before launch.
+ * Individual mortgage disclosure.
+ * TODO(compliance): Have Russell and compliance review and sign off on individual
+ * NMLS #78989 display wording, Equal Housing Lender notice, and any state/federal
+ * advertising requirements before public relaunch. Zero corporate lender branding
+ * is permitted on this site.
  */
 export const COMPLIANCE = {
-  nmlsId: "78989", // Russell Smith, individual NMLS
-  company: "ALCOVA Mortgage, LLC",
-  companyNmls: "40508",
-  companyAddress: "308 Market Street SE, Roanoke, VA 24011",
-  companyPhone: "855.462.5268",
-  licensedStates:
-    "AL, AR, CO, DC, FL, GA, IL, IN, KS, KY, LA, MD, MI, MO, MS, NC, NJ, OH, OK, PA, SC, TN, TX, UT, VA, WA, WV",
-  stateNotices:
-    "Georgia Residential Mortgage Licensee #42101. Licensed by the N.J. Department of Banking and Insurance.",
+  /** Russell D. Smith's individual NMLS ID (pending compliance sign-off). */
+  nmlsId: "78989",
   equalHousing: "Equal Housing Lender",
   disclaimer:
-    "This is not a commitment to lend. All loans are subject to credit approval, income verification, and property appraisal. Rates, terms, and programs are subject to change without notice. Information is for educational purposes and should not be relied upon as financial or legal advice.",
+    "This website is for educational and informational purposes only and is not a commitment to lend. All loans are subject to credit approval, income verification, and property appraisal. Rates, terms, and programs are subject to change without notice. Information on this site should not be relied upon as financial or legal advice.",
   privacy:
     "We respect your privacy. Personal information submitted through this site is used only to respond to your inquiry and is never sold.",
 } as const;

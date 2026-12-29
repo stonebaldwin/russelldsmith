@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CALCULATORS, calculatorPath, getCalculator } from "@/lib/calculators";
+import { CTA } from "@/lib/site";
 import { getPostsMatching } from "@/lib/content";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { renderCalculator } from "@/components/calc/renderCalculator";
@@ -70,7 +71,7 @@ export default function CalculatorsHub() {
         </p>
         <div className="mt-6">
           <ApplyLink className="inline-flex rounded-md bg-accent-2 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-2-hover">
-            Get pre-qualified
+            {CTA.label}
           </ApplyLink>
         </div>
       </header>

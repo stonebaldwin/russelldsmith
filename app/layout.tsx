@@ -20,7 +20,7 @@ const OG_DEFAULT = {
   url: "/media/site/og-default.png",
   width: 1200,
   height: 630,
-  alt: "Russell Smith — The Mortgage Strategist, ALCOVA Mortgage",
+  alt: "Russell D. Smith — The Mortgage Strategist",
 };
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   // og:description are auto-derived from each page's title/description.
   openGraph: {
     type: "website",
-    siteName: "Russell Smith — ALCOVA Mortgage",
+    siteName: "Russell D. Smith",
     locale: "en_US",
     url: "/",
     images: [OG_DEFAULT],

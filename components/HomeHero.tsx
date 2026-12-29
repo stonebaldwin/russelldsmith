@@ -44,7 +44,7 @@ export function HomeHero() {
         {/* eslint-disable-next-line @next/next/no-img-element -- LCP image, served directly without the optimizer */}
         <img
           src="/media/site/russell-smith-mortgage-strategist-office.webp"
-          alt="Russell Smith, mortgage strategist, at his ALCOVA Mortgage office"
+          alt="Russell Smith, mortgage strategist, seated in his office"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
         />

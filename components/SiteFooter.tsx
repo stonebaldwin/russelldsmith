@@ -27,31 +27,20 @@ export function SiteFooter() {
                 {CONTACT.phone}
               </a>
             </p>
-            <p className="text-sm">
-              <a href={CONTACT.emailHref} className="break-words text-white/85 hover:text-white">
-                {CONTACT.email}
-              </a>
-            </p>
+            {CONTACT.email && CONTACT.emailHref ? (
+              <p className="text-sm">
+                <a href={CONTACT.emailHref} className="break-words text-white/85 hover:text-white">
+                  {CONTACT.email}
+                </a>
+              </p>
+            ) : null}
             <div className="mt-5 flex items-center gap-5">
-              {/* eslint-disable-next-line @next/next/no-img-element -- small local logo */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- neutral Equal Housing Lender mark */}
               <img
                 src="/media/site/equal-housing-lender.png"
                 alt="Equal Housing Lender"
                 className="h-6 w-auto opacity-90 brightness-0 invert"
               />
-              <a
-                href="https://alcova.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${COMPLIANCE.company} — alcova.com`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- small local logo */}
-                <img
-                  src="/media/site/alcova-logo.png"
-                  alt={COMPLIANCE.company}
-                  className="h-5 w-auto opacity-90 brightness-0 invert transition-opacity hover:opacity-100"
-                />
-              </a>
             </div>
           </div>
 
@@ -95,18 +84,11 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        {/* Compliance block (required for a mortgage site). Data harvested from
-            ALCOVA's official disclosure — Russell to give a final review. */}
+        {/* Individual licensing & educational disclosure block.
+            TODO(compliance): Confirm individual NMLS #78989 wording with Stone & compliance. */}
         <div className="mt-12 border-t border-white/15 pt-8">
           <p className="text-sm font-medium text-white">
             {COMPLIANCE.equalHousing} · {AUTHOR.name}, {AUTHOR.role} · NMLS #{COMPLIANCE.nmlsId}
-          </p>
-          <p className="mt-1 text-xs leading-5 text-white/60">
-            {COMPLIANCE.company} · NMLS #{COMPLIANCE.companyNmls} · {COMPLIANCE.companyAddress} ·{" "}
-            {COMPLIANCE.companyPhone}
-          </p>
-          <p className="mt-1 text-xs leading-5 text-white/60">
-            Licensed in {COMPLIANCE.licensedStates}. {COMPLIANCE.stateNotices}
           </p>
           <p className="mt-5 max-w-4xl text-xs leading-5 text-white/55">{COMPLIANCE.disclaimer}</p>
           <p className="mt-2 max-w-4xl text-xs leading-5 text-white/55">

@@ -13,10 +13,12 @@ Google). Everything else is built and verified in the repo.
   two. (This is what "point the domain to Cloudflare" means below.) Moving
   `russelldsmith.com`'s NS retires the old GoDaddy landing page automatically.
 - `wrangler login` completed locally (or a `CLOUDFLARE_API_TOKEN`).
-- **Compliance details** — already filled from Russell's ALCOVA loan-officer
-  profile in `lib/site.ts` (NMLS #78989, ALCOVA Mortgage, LLC #40508, licensed
-  states, GA/NJ notices, contact + HomeHub application). **No placeholders
-  remain** — only a final legal review of the footer disclosure is outstanding.
+- **Compliance details** — individual details only in `lib/site.ts` (Russell D.
+  Smith individual NMLS #78989, Equal Housing Lender, educational disclaimer,
+  personal phone pending verification; zero corporate lender branding per the
+  Dec 28, 2026 relaunch condition). Give the individual footer disclosure and
+  approved non-corporate email/contact paths a final compliance review before
+  relaunch.
 - Google Search Console access for both domains.
 - (For `/admin` CMS in production) **Worker secrets**: `ADMIN_PASSWORD`,
   `SESSION_SECRET`, `GITHUB_TOKEN` — see `docs/CMS.md` / `scripts/setup-cms-secrets.sh`.
@@ -33,16 +35,15 @@ Google). Everything else is built and verified in the repo.
 - [x] Images downloaded locally to `public/images/blog/**` (never hot-linked).
 - [x] `content-manifest.json` generated.
 - [x] **Redirect test passes with zero dead destinations** (`npm run test:redirects`).
-- [x] Sitemap (`/sitemap.xml`, 1,716 URLs), `robots.txt` (disallows `/admin` +
+- [x] Sitemap (`/sitemap.xml`, 383 URLs), `robots.txt` (disallows `/admin` +
   `/api/`), self-referencing canonicals, JSON-LD (Article, Breadcrumb, Person,
   WebSite, LocalBusiness w/ aggregate rating), Open Graph + Twitter cards with a
-  branded default social image (`public/media/site/og-default.png`, `npm run gen:og`).
-- [x] Compliance footer present (with placeholders).
-- [x] Compliance + contact details filled from Russell's ALCOVA loan-officer
-  profile — NMLS #78989, ALCOVA Mortgage, LLC (NMLS #40508), (910) 352-6344,
-  rsmith@alcova.com, HomeHub application, licensed-states + GA/NJ notices, and
-  his headshot (`lib/site.ts`). **[you]** Give the compliance block a final
-  legal review before launch.
+  neutral default social image (`public/media/site/og-default.png`, `npm run gen:og`).
+- [x] Individual compliance footer present (zero corporate lender branding —
+  individual NMLS #78989, Equal Housing Lender, (910) 352-6344 pending
+  verification, `/contact/` inquiry routing, and headshot in `lib/site.ts`).
+  **[you]** Give the individual disclosure and approved non-corporate email a
+  final compliance review before relaunch.
 - [ ] **[you]** Manually spot-check the top ~20 reclamation URLs after deploy
   (see §2 of `docs/redirect-map.csv`, sorted by referring domains): each old URL
   should `301 → 200` and land on-topic.

@@ -14,17 +14,30 @@ export default function PrivacyPage() {
       <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink">Privacy Policy</h1>
       <p className="mt-4 text-ink-soft">
         This policy describes how {SITE.name} handles information when you visit this website.
-        For questions, contact <a className="text-accent underline" href={CONTACT.emailHref}>{CONTACT.email}</a>.
+        For questions, visit our{" "}
+        <Link className="text-accent underline" href="/contact/">
+          contact page
+        </Link>
+        {CONTACT.email && CONTACT.emailHref ? (
+          <>
+            {" "}or email{" "}
+            <a className="text-accent underline" href={CONTACT.emailHref}>
+              {CONTACT.email}
+            </a>
+          </>
+        ) : null}
+        .
       </p>
 
       <div className="article-body mt-10">
         <h2>Information you provide</h2>
         <p>
-          This site links to our phone number, email address, and ALCOVA Mortgage&apos;s secure
-          application. If you contact us, we use the information you provide to respond to your
-          inquiry. Mortgage application information is submitted on ALCOVA&apos;s separate website;
-          review its privacy practices before submitting an application there. Please do not send
-          sensitive financial information through ordinary email.
+          This site provides phone contact information and optional registration forms for live
+          Q&amp;A sessions and educational events. If you contact us or submit a registration form,
+          we use the information you provide only to respond to your inquiry or coordinate the
+          session. Registration details are delivered by email and are not stored in a public
+          database on this site. Please do not send Social Security numbers, bank statements, or
+          other sensitive financial information through ordinary email or web forms.
         </p>
 
         <h2>Analytics and site operation</h2>
@@ -52,16 +65,23 @@ export default function PrivacyPage() {
         <h2>Embedded media and outside sites</h2>
         <p>
           Video thumbnails may load from YouTube, and playing a video loads a YouTube embed. Those
-          services may receive technical information and use their own cookies. Links to ALCOVA,
-          social media, and other websites take you to services with their own privacy practices.
+          services may receive technical information and use their own cookies. Links to social
+          media, review platforms, meeting platforms, and other outside websites take you to
+          services with their own privacy practices.
         </p>
 
         <h2>Your choices and questions</h2>
         <p>
           Browser settings can block or delete cookies, though some features may work differently.
           Where required, an advertising consent message will provide additional choices before
-          ads are served. For questions about information you have sent directly to us, contact
-          <a href={CONTACT.emailHref}> {CONTACT.email}</a>. You can also visit our <Link href="/contact/">contact page</Link>.
+          ads are served. For questions about information you have sent directly to us, please
+          visit our <Link href="/contact/">contact page</Link>
+          {CONTACT.email && CONTACT.emailHref ? (
+            <>
+              {" "}or email <a href={CONTACT.emailHref}>{CONTACT.email}</a>
+            </>
+          ) : null}
+          .
         </p>
       </div>
     </div>

@@ -9,7 +9,7 @@ calendar, join, and watch past sessions.
 |---|---|
 | Join link, weekly slot, event title, form endpoint | `ASK_RUSSELL` in `lib/ask-russell.ts` |
 | Past-session recordings | `RECORDINGS` in `lib/ask-russell.ts` |
-| Who receives registrations, sender address | `NOTIFY` / `FROM` in `app/api/ask-russell/register/route.ts` |
+| Who receives registrations, sender address | `REGISTER_NOTIFY_EMAILS` env var / `FROM` in `app/api/ask-russell/register/route.ts` |
 | Email binding | `send_email` in `wrangler.jsonc` |
 
 The page, the Google Calendar link and the `.ics` download all read from
@@ -17,10 +17,13 @@ The page, the Google Calendar link and the `.ics` download all read from
 
 ## Registrations → email (Cloudflare Email Service)
 
-Each registration is emailed to the `NOTIFY` addresses, with Reply-To set to the
-registrant. Nothing is stored. One-time setup for the account that owns
-russelldsmith.com — steps 1–2 were done 2026-10-30 with `wrangler email sending
-enable russelldsmith.com` and `wrangler email routing addresses create <addr>`:
+Each registration is emailed to the addresses listed in the
+`REGISTER_NOTIFY_EMAILS` Worker secret/env var (comma-separated), with Reply-To
+set to the registrant. Nothing is stored. If `REGISTER_NOTIFY_EMAILS` or the
+`EMAIL` binding is unset, the route returns `503`. One-time setup for the
+account that owns russelldsmith.com — steps 1–2 were done with
+`wrangler email sending enable russelldsmith.com` and
+`wrangler email routing addresses create <addr>`:
 
 1. **Email Service → Email Sending → Onboard Domain → russelldsmith.com.** This
    adds MX/SPF/DKIM records on `cf-bounce.russelldsmith.com` and a DMARC record
@@ -28,11 +31,11 @@ enable russelldsmith.com` and `wrangler email routing addresses create <addr>`:
    Microsoft 365 mail) are **not** changed, and M365 mail still passes DMARC via
    the root SPF (`include:secureserver.net` → `spf.protection.outlook.com`). Do **not** enable Email Routing on the zone itself —
    that would replace the root MX records.
-2. **Email Service → Email Routing → Destination Addresses:** add
-   `rsmith@alcova.com` and `stonebaldwin@alcova.com`. Each gets a verification
-   email; click the link. (ALCOVA's filter may quarantine it — check junk.)
-   Sending to verified addresses is free on any Workers plan.
-3. Deploy (push to `main`), then submit one test registration on the live page.
+2. **Email Service → Email Routing → Destination Addresses:** add and verify the
+   approved non-corporate recipient addresses (e.g., on `russelldsmith.com`),
+   then set `REGISTER_NOTIFY_EMAILS` via `wrangler secret put REGISTER_NOTIFY_EMAILS`
+   (comma-separated). Sending to verified addresses is free on any Workers plan.
+3. Deploy (push to `main`), then verify registration delivery with an approved test.
 
 Until this is set up, the form shows its fallback: "you don't need to register —
 just join live", with the join link.

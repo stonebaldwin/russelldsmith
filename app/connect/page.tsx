@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR, CONTACT, SOCIAL, COMPLIANCE } from "@/lib/site";
 import { getPlaylists, getChannel } from "@/lib/youtube";
-import { ApplyLink } from "@/components/ApplyLink";
 import { Thumb } from "@/components/Thumb";
 
 /**
@@ -87,7 +86,7 @@ export default function ConnectPage() {
           </h1>
           <p className="mt-2 text-lg font-medium text-accent-light">{AUTHOR.tagline}</p>
           <p className="mt-3 text-sm text-white/60">
-            ALCOVA Mortgage &middot; NMLS #{AUTHOR.nmls} &middot; {AUTHOR.servingArea}
+            {AUTHOR.role} &middot; NMLS #{AUTHOR.nmls} &middot; {AUTHOR.servingArea}
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -97,18 +96,31 @@ export default function ConnectPage() {
             >
               Call or text
             </a>
-            <a
-              href={CONTACT.emailHref}
-              className="rounded-lg border border-white/25 px-5 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+            {CONTACT.email && CONTACT.emailHref ? (
+              <a
+                href={CONTACT.emailHref}
+                className="rounded-lg border border-white/25 px-5 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+              >
+                Email me
+              </a>
+            ) : (
+              <Link
+                href="/ask-russell/"
+                className="rounded-lg border border-white/25 px-5 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+              >
+                Ask Russell Q&amp;A
+              </Link>
+            )}
+            <Link
+              href="/contact/"
+              className="rounded-lg bg-accent px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-2-hover"
             >
-              Email me
-            </a>
-            <ApplyLink className="rounded-lg bg-accent px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-2-hover">
-              Get pre-qualified
-            </ApplyLink>
+              Contact Russell
+            </Link>
           </div>
           <p className="mt-4 text-sm text-white/55">
-            {CONTACT.phone} &middot; {CONTACT.email}
+            {CONTACT.phone}
+            {CONTACT.email ? <> &middot; {CONTACT.email}</> : null}
           </p>
         </div>
       </section>
@@ -232,10 +244,10 @@ export default function ConnectPage() {
           </a>
         </section>
 
+        {/* Individual NMLS #78989 disclosure — pending compliance sign-off (see lib/site.ts). */}
         <p className="mt-10 text-xs leading-5 text-muted">
           {AUTHOR.name}, {AUTHOR.role} &middot; NMLS #{COMPLIANCE.nmlsId} &middot;{" "}
-          {COMPLIANCE.company} NMLS #{COMPLIANCE.companyNmls} &middot; {COMPLIANCE.equalHousing}.{" "}
-          {COMPLIANCE.disclaimer}
+          {COMPLIANCE.equalHousing}. {COMPLIANCE.disclaimer}
         </p>
       </div>
     </div>

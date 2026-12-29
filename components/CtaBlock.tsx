@@ -4,7 +4,7 @@ import { ApplyLink } from "./ApplyLink";
 
 export function CtaBlock({
   title = "Ready to talk through your options?",
-  body = "Get a straight answer on what you qualify for — no pressure, no jargon.",
+  body = "Have a mortgage question or scenario? Reach out for a straight answer — no pressure, no jargon.",
   className,
 }: {
   title?: string;

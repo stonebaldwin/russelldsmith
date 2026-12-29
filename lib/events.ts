@@ -59,7 +59,7 @@ export const EVENTS: SiteEvent[] = [
     speakers: [
       { name: "Chris Lemons", org: "CFS" },
       { name: "Matt Puryear", org: "CFS" },
-      { name: "Russell Smith", org: "ALCOVA Mortgage" },
+      { name: "Russell Smith" },
     ],
     highlights: ["No income verification", "Close in your LLC", "Fast closings", "Flips · BRRRR · Construction"],
     roles: ["Investor", "Builder", "Realtor", "Other"],
@@ -67,7 +67,7 @@ export const EVENTS: SiteEvent[] = [
 ];
 
 /** Today's date (YYYY-MM-DD) in Eastern time, where every event is held. */
-function todayEastern(now = Date.now()): string {
+export function todayEastern(now = Date.now()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
 }
 

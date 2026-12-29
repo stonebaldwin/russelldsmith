@@ -16,12 +16,10 @@ export interface Testimonial {
 
 // Real client + Realtor reviews (Experience.com and the prior teammovemortgage
 // About page). Lightly trimmed for length; wording preserved.
+// Note: One testimonial naming a former corporate lender was omitted verbatim
+// rather than rewritten to preserve reviewer integrity while keeping zero
+// corporate lender branding on this site.
 export const TESTIMONIALS: Testimonial[] = [
-  {
-    author: "Angela D.",
-    role: "Realtor, 23 years",
-    body: "There is NO other lender that can possibly outdo Russell Smith and his team at ALCOVA! I have been a realtor for 23 years and have had the opportunity to work with many lenders. Hands down, there is no comparison.",
-  },
   {
     author: "Kathleen B.",
     body: "Russell is one of the few professionals who I give a solid 5-star rating. The average but competent ones get 3 stars. The better than average get 4 stars. The few who get 5 stars are the elite performers in their field.",

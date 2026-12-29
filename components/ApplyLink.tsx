@@ -1,9 +1,10 @@
-import { CONTACT } from "@/lib/site";
+import Link from "next/link";
+import { CTA } from "@/lib/site";
 
 /**
- * Links to Russell's secure ALCOVA HomeHub application (external), opening in a
- * new tab so the user keeps the site open. Used for every "Get pre-qualified"
- * style CTA. Pass button styling via className.
+ * Primary inquiry CTA link. Routes to /contact/ in education/inquiry mode
+ * (no external corporate lender application portal). Pass button styling via
+ * className.
  */
 export function ApplyLink({
   className,
@@ -12,14 +13,21 @@ export function ApplyLink({
   className?: string;
   children: React.ReactNode;
 }) {
+  if (CTA.external) {
+    return (
+      <a
+        href={CTA.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
-    <a
-      href={CONTACT.applyUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
+    <Link href={CTA.href} className={className}>
       {children}
-    </a>
+    </Link>
   );
 }

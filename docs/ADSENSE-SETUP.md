@@ -11,7 +11,7 @@ Google makes the site-approval decision after reviewing the entire live site. No
 
 ## Before requesting review
 
-1. Have Russell or ALCOVA review the site's mortgage claims, licensing disclosures, and the [privacy policy](https://russelldsmith.com/privacy/). The archive contains 332 posts originally published from 2014–2021; some have later update dates, but many loan rules, rates, and program figures may be stale. Correct material information that has changed and keep actual update dates accurate. Two posts are under 150 words, so assess whether they provide enough original value. Confirm the migrated articles belong to the site owner and that image rights are documented.
+1. Have Russell and compliance review the site's mortgage claims, individual licensing disclosures, and the [privacy policy](https://russelldsmith.com/privacy/). The archive contains 332 posts originally published from 2014–2021; some have later update dates, but many loan rules, rates, and program figures may be stale. Correct material information that has changed and keep actual update dates accurate. Two posts are under 150 words, so assess whether they provide enough original value. Confirm the migrated articles belong to the site owner and that image rights are documented.
 2. Confirm the live homepage, guides, about, contact, and privacy pages work without a login. Check `https://russelldsmith.com/robots.txt` and `https://russelldsmith.com/sitemap.xml`.
 3. Use the confirmed AdSense account `pub-7753187048644576`. Add **russelldsmith.com** as a site in that account.
 

@@ -1,5 +1,5 @@
 /**
- * Generates the site's icon set from the real ALCOVA icon mark.
+ * Generates the site's neutral Russell D. Smith (RDS) icon set:
  *
  *   app/icon.svg        — scalable; what modern browsers use for the tab
  *   app/apple-icon.png  — 180×180 iOS home-screen icon (must be opaque)
@@ -7,53 +7,84 @@
  *
  * Next.js App Router picks all three up by filename; no <link> tags needed.
  *
- * The brand asset (public/media/site/alcova-icon-white.svg) is a WHITE mark on
- * transparency, which would be invisible against a light browser tab. So it is
- * composited onto a full-bleed brand-blue rounded tile — legible on light and
- * dark tab strips alike, and it matches the site's own accent colour.
+ * Uses Futura PT Demi vectorized via opentype.js so app/icon.svg has zero
+ * external font dependencies and stays crisp at 16px through 512px.
  *
  * Re-run with `npm run gen:favicon` after a brand change.
  */
 import sharp from "sharp";
+import * as opentype from "opentype.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const SRC = resolve(ROOT, "public/media/site/alcova-icon-white.svg");
+const FONT_PATH = resolve(ROOT, "public/fonts/FuturaPT-Demi.ttf");
 
-/** --accent in app/globals.css — the ALCOVA Mortgage brand blue. */
-const BRAND = "#00589d";
-/** Fraction of the tile the mark occupies; the rest is breathing room. */
-const MARK_SCALE = 0.86;
-/** Corner radius as a fraction of the tile — app-icon feel, still crisp at 16px. */
+/** Neutral dark charcoal-slate tile (--ink in app/globals.css). */
+const TILE_BG = "#1c2434";
+const TILE_ACCENT = "#94a3b8";
+const MONOGRAM = "RDS";
+/** Corner radius as a fraction of the tile — crisp app-icon feel. */
 const RADIUS = 0.2;
 
-/** viewBox of the source mark, so it can be centred without guessing. */
-function markViewBox(svg: string): { w: number; h: number } {
-  const m = /viewBox="([\d.\s-]+)"/.exec(svg);
-  if (!m) throw new Error("No viewBox in source SVG");
-  const [, , w, h] = m[1].trim().split(/\s+/).map(Number);
-  return { w, h };
+const font = opentype.parse(readFileSync(FONT_PATH).buffer);
+
+const nn = (v: number) => Number(v.toFixed(2));
+function serialize(path: opentype.Path) {
+  let d = "";
+  for (const c of path.commands as Array<Record<string, number> & { type: string }>) {
+    if (c.type === "M") d += `M${nn(c.x)} ${nn(c.y)}`;
+    else if (c.type === "L") d += `L${nn(c.x)} ${nn(c.y)}`;
+    else if (c.type === "C")
+      d += `C${nn(c.x1)} ${nn(c.y1)} ${nn(c.x2)} ${nn(c.y2)} ${nn(c.x)} ${nn(c.y)}`;
+    else if (c.type === "Q") d += `Q${nn(c.x1)} ${nn(c.y1)} ${nn(c.x)} ${nn(c.y)}`;
+    else if (c.type === "Z") d += "Z";
+  }
+  return d;
 }
 
-/** The mark's <path> elements, lifted out of the source file. */
-function markPaths(svg: string): string {
-  const paths = svg.match(/<path\b[^>]*\/>/g);
-  if (!paths?.length) throw new Error("No <path> in source SVG");
-  // The source colours via a CSS class in <defs>; inline the fill instead so the
-  // path works standalone.
-  return paths.map((p) => p.replace(/class="[^"]*"/, 'fill="#fff"')).join("");
-}
+/** Composes the RDS monogram tile at a given canvas size (SVG units == px). */
+function tileSvg(size: number): string {
+  // Compute vector path on a normalized 512×512 grid, then scale cleanly.
+  const base = 512;
+  const fontSize = 204;
+  const tracking = 10;
 
-/** Composes the tile at a given canvas size (SVG units == px). */
-function tileSvg(size: number, src: string): string {
-  const { w, h } = markViewBox(src);
-  const scale = (size * MARK_SCALE) / h;
-  const dx = (size - w * scale) / 2;
-  const dy = (size - h * scale) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <rect width="${size}" height="${size}" rx="${size * RADIUS}" fill="${BRAND}"/>
-  <g transform="translate(${dx.toFixed(3)} ${dy.toFixed(3)}) scale(${scale.toFixed(5)})">${markPaths(src)}</g>
+  // First pass at (0, 0) to measure exact glyph bounding box for true optical centering.
+  let cx = 0;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  const glyphStarts: number[] = [];
+  for (let i = 0; i < MONOGRAM.length; i++) {
+    glyphStarts.push(cx);
+    const box = font.getPath(MONOGRAM[i], cx, 0, fontSize).getBoundingBox();
+    minX = Math.min(minX, box.x1);
+    maxX = Math.max(maxX, box.x2);
+    minY = Math.min(minY, box.y1);
+    maxY = Math.max(maxY, box.y2);
+    cx += font.getAdvanceWidth(MONOGRAM[i], fontSize) + tracking;
+  }
+
+  const boxW = maxX - minX;
+  const boxH = maxY - minY;
+  const offsetX = (base - boxW) / 2 - minX;
+  const offsetY = (base - boxH) / 2 - minY - 12;
+
+  let d = "";
+  for (let i = 0; i < MONOGRAM.length; i++) {
+    d += serialize(font.getPath(MONOGRAM[i], offsetX + glyphStarts[i], offsetY, fontSize));
+  }
+
+  const ruleY = offsetY + maxY + 34;
+  const ruleW = 148;
+  const ruleX = (base - ruleW) / 2;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${base} ${base}">
+  <rect width="${base}" height="${base}" rx="${nn(base * RADIUS)}" fill="${TILE_BG}"/>
+  <path d="${d}" fill="#ffffff"/>
+  <rect x="${nn(ruleX)}" y="${nn(ruleY)}" width="${ruleW}" height="14" rx="7" fill="${TILE_ACCENT}"/>
 </svg>`;
 }
 
@@ -87,17 +118,16 @@ function buildIco(images: { size: number; png: Buffer }[]): Buffer {
 }
 
 async function main() {
-  const src = readFileSync(SRC, "utf8");
-
   // Scalable icon — rendered at whatever size the browser wants.
   const svgOut = resolve(ROOT, "app/icon.svg");
-  writeFileSync(svgOut, `${tileSvg(512, src)}\n`);
+  const svg512 = `${tileSvg(512)}\n`;
+  writeFileSync(svgOut, svg512);
 
   // Apple touch icon. iOS ignores transparency and squares the corners itself,
-  // so this is flattened onto the brand colour rather than left with alpha.
+  // so this is flattened onto the tile background rather than left with alpha.
   const appleOut = resolve(ROOT, "app/apple-icon.png");
-  const apple = await sharp(Buffer.from(tileSvg(180, src)))
-    .flatten({ background: BRAND })
+  const apple = await sharp(Buffer.from(tileSvg(180)))
+    .flatten({ background: TILE_BG })
     .png()
     .toBuffer();
   writeFileSync(appleOut, apple);
@@ -108,14 +138,15 @@ async function main() {
   const pngs = await Promise.all(
     icoSizes.map(async (size) => ({
       size,
-      png: await sharp(Buffer.from(tileSvg(size, src))).png().toBuffer(),
+      png: await sharp(Buffer.from(tileSvg(size))).png().toBuffer(),
     })),
   );
-  writeFileSync(icoOut, buildIco(pngs));
+  const ico = buildIco(pngs);
+  writeFileSync(icoOut, ico);
 
-  console.log(`icon.svg        ${Buffer.byteLength(tileSvg(512, src))} B`);
+  console.log(`icon.svg        ${Buffer.byteLength(svg512)} B`);
   console.log(`apple-icon.png  180x180, ${apple.length} B`);
-  console.log(`favicon.ico     ${icoSizes.join("/")}, ${buildIco(pngs).length} B`);
+  console.log(`favicon.ico     ${icoSizes.join("/")}, ${ico.length} B`);
 }
 
 main().catch((e) => {

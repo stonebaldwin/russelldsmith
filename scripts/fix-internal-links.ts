@@ -8,8 +8,7 @@
  * Strategy:
  *  - CURATED map: hand-verified old-path → new-path (reviewed from a token-overlap
  *    matcher; only confident mappings included).
- *  - Rules: /tag/{x}/ → /blog/tag/{x}/ (if the tag exists); /apply-online/ → the
- *    external apply URL.
+ *  - Rules: /tag/{x}/ → /blog/tag/{x}/ (if the tag exists); /apply-online/ → /contact/.
  *  - Everything else broken (dead PDFs, ambiguous old slugs, old post-ids) is
  *    UNLINKED — the anchor text is kept, the broken href removed. Better a plain
  *    phrase than a 404 or a wrong destination.
@@ -19,7 +18,7 @@ import path from "node:path";
 import { CONTACT } from "../lib/site";
 
 const DRY = process.argv.includes("--dry");
-const APPLY = CONTACT.applyUrl;
+const CONTACT_PATH = CONTACT.contactPath;
 
 // hand-verified old blog path → new blog path (both site-relative, trailing slash)
 const CURATED: Record<string, string> = mapBlog({
@@ -81,7 +80,7 @@ const CURATED: Record<string, string> = mapBlog({
 });
 // non-blog / landing curated
 Object.assign(CURATED, {
-  "/apply-online/": APPLY,
+  "/apply-online/": CONTACT_PATH,
   "/mortgage-calculators.php/": "/mortgage-calculators/",
   "/down-payment-assistance-nc-sc/": "/down-payment-assistance/",
   "/first-time-home-buyers/": "/blog/first-time-home-buyer/",

@@ -1,6 +1,6 @@
 import type { Post } from "./content";
 import { SITE_URL, categoryLabel } from "./content";
-import { SITE, AUTHOR, CONTACT, SOCIAL, COMPLIANCE } from "./site";
+import { SITE, AUTHOR, CONTACT, SOCIAL } from "./site";
 import { RATING, TESTIMONIALS } from "./reviews";
 
 export function absoluteUrl(path: string): string {
@@ -62,15 +62,11 @@ export function personJsonLd() {
     image: absoluteUrl(AUTHOR.photo),
     url: absoluteUrl("/about/"),
     telephone: CONTACT.phone,
-    email: CONTACT.email,
+    ...(CONTACT.email ? { email: CONTACT.email } : {}),
+    // Individual NMLS ID — pending compliance sign-off (see lib/site.ts).
     identifier: `NMLS #${AUTHOR.nmls}`,
     areaServed: AUTHOR.servingArea,
     sameAs: [SOCIAL.facebook, SOCIAL.youtube],
-    worksFor: {
-      "@type": "Organization",
-      name: COMPLIANCE.company,
-      url: "https://alcova.com",
-    },
   };
 }
 
@@ -89,11 +85,11 @@ export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["FinancialService", "LocalBusiness"],
-    name: `${AUTHOR.name} — ${COMPLIANCE.company}`,
+    name: SITE.name,
     image: absoluteUrl(AUTHOR.photo),
     url: SITE_URL,
     telephone: CONTACT.phone,
-    email: CONTACT.email,
+    ...(CONTACT.email ? { email: CONTACT.email } : {}),
     areaServed: AUTHOR.servingArea,
     priceRange: "$$",
     sameAs: [SOCIAL.facebook, SOCIAL.youtube, RATING.url],
