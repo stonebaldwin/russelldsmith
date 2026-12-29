@@ -20,7 +20,7 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
           <SearchBar />
-          <Link href={CTA.href} className="btn btn-primary max-lg:min-h-9 max-lg:px-3">
+          <Link href={CTA.href} className="btn btn-primary max-lg:px-3">
             <span className="sm:hidden" aria-hidden="true">
               Contact
             </span>

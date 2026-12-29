@@ -12,13 +12,13 @@ export function HomeHero() {
       <div className="rule pt-12 pb-8 lg:pt-20 lg:pb-10">
         <h1 className="h-page">
           Buying a home in the Carolinas or Virginia?{" "}
-          <span className="dim lg:block">Start with a straight answer.</span>
+          <span className="dim block">Start with a straight answer.</span>
         </h1>
       </div>
 
       <div className="cols pt-6">
-        <div className="flex flex-col gap-8 md:max-lg:flex-row md:max-lg:items-start md:max-lg:justify-between">
-          <div className="max-w-[35rem]">
+        <div className="flex flex-col gap-8 md:max-lg:flex-row md:max-lg:items-end md:max-lg:justify-between lg:col-span-2">
+          <div className="max-w-[30rem]">
             <p>
               I&rsquo;m Russell Smith.{" "}
               <span className="dim">
@@ -41,12 +41,12 @@ export function HomeHero() {
         <img
           src="/media/site/russell-smith-portrait-640.webp"
           srcSet="/media/site/russell-smith-portrait-640.webp 640w, /media/site/russell-smith-portrait.webp 1100w"
-          sizes="(min-width: 1280px) 918px, (min-width: 1024px) 75vw, 100vw"
+          sizes="(min-width: 1280px) 604px, (min-width: 1024px) 50vw, 100vw"
           width={1100}
           height={900}
           alt="Russell Smith, smiling, sitting on a gray sofa in his office"
           fetchPriority="high"
-          className="aspect-[4/3] w-full rounded-sm object-cover object-[60%_40%] sm:aspect-video lg:col-span-3 lg:object-[50%_30%]"
+          className="aspect-[11/9] w-full rounded-sm object-cover object-[50%_20%] lg:col-span-2"
         />
       </div>
     </section>

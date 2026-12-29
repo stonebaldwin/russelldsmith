@@ -45,4 +45,4 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 /** The one client quote on the homepage, and the one in its structured data. */
-export const HOME_TESTIMONIAL: Testimonial = TESTIMONIALS[3];
+export const HOME_TESTIMONIAL: Testimonial = TESTIMONIALS[4];

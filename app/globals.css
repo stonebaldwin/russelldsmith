@@ -411,6 +411,9 @@
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+.data-table abbr[title] {
+  text-decoration: none;
+}
 
 .skip-link {
   position: absolute;
@@ -433,11 +436,13 @@
 /* 35rem at 16px runs about 70 characters to the line.                 */
 /* ------------------------------------------------------------------ */
 .article-body {
-  max-width: 35rem;
   color: var(--ink);
   font-size: 1rem;
   line-height: 1.625rem;
   overflow-wrap: break-word;
+}
+.article-body > :not(.table-scroll) {
+  max-width: 35rem;
 }
 .article-body > * + * {
   margin-top: 1.25rem;
@@ -550,10 +555,10 @@
 .article-body .table-scroll + :is(h2, h3) {
   margin-top: 3.5rem;
 }
-/* On desktop a table with five or more columns may use the empty fourth column. */
+/* On desktop a table with five or more columns spans columns 2-4 cleanly. */
 @media (min-width: 1024px) {
-  .article-body .table-scroll:has(> .data-table:not([data-cols="1"], [data-cols="2"], [data-cols="3"], [data-cols="4"])) {
-    width: 45rem;
+  article .article-body .table-scroll:has(> .data-table:not([data-cols="1"], [data-cols="2"], [data-cols="3"], [data-cols="4"])) {
+    width: calc(150% + 0.75rem);
   }
 }
 /* Wide tables keep a readable column width and scroll inside their own box. */

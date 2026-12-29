@@ -37,10 +37,11 @@ export function RatingBadge({ className }: { className?: string }) {
         href={RATING.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="link inline-block max-w-56"
+        className="inline-block py-1 text-ink-dim transition-colors hover:text-ink"
       >
-        {RATING.value} out of {RATING.max} from {RATING.count.toLocaleString("en-US")} reviews on{" "}
-        {RATING.source}
+        <span className="num font-medium text-ink">{RATING.value}</span> out of {RATING.max} from{" "}
+        <span className="num">{RATING.count.toLocaleString("en-US")}</span> reviews on{" "}
+        <span className="link">{RATING.source}</span>
       </a>
     </p>
   );

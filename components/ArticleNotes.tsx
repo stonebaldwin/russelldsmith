@@ -6,7 +6,7 @@ import { formatDate, formatMonthYear } from "@/lib/format";
 /** Opens every pre-2022 post that nobody has reviewed. */
 export function ArchiveNotice({ post }: { post: Pick<Post, "date" | "supersededBy"> }) {
   return (
-    <aside aria-label="Older article" className="border border-line bg-deck px-6 py-5">
+    <aside aria-label="Older article" className="rounded-sm border border-line bg-deck px-6 py-5">
       <p className="text-ink-dim">
         <span className="text-ink">
           This was written in {formatMonthYear(post.date)}, and limits, fees and rules have changed
@@ -43,14 +43,14 @@ export function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <section
       aria-labelledby="takeaways-h"
-      className="border border-l-2 border-line border-l-brand bg-deck px-6 py-5"
+      className="rounded-r-sm border border-l-2 border-line border-l-brand bg-deck px-6 py-4"
     >
       <h2 id="takeaways-h" className="h-sub">
         Key takeaways
       </h2>
       <ul className="mt-1 divide-y divide-line">
         {items.map((t) => (
-          <li key={t} className="py-3 text-lg text-pretty last:pb-0">
+          <li key={t} className="py-2.5 text-base text-pretty last:pb-0">
             {t}
           </li>
         ))}

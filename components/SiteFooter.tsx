@@ -71,7 +71,7 @@ export function SiteFooter() {
         {/* Individual licensing and educational disclosure.
             TODO(compliance): NMLS #78989, the job title and the Equal Housing Lender
             notice are pending sign-off. Wording lives in lib/site.ts. */}
-        <div className="rule mt-16" />
+        <div className="mt-16 border-t border-line" />
         <div className="cols pt-6 text-sm text-ink-dim">
           <p className="flex items-start gap-3 text-ink">
             {/* eslint-disable-next-line @next/next/no-img-element -- neutral Equal Housing Lender mark */}

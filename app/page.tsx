@@ -47,7 +47,16 @@ const TASKS = [
   },
 ];
 
-const TOPICS = ["va-loans", "usda", "fha", "1st-time-buyers", "constuction-to-perm", "condos"];
+const TOPICS = [
+  "va-loans",
+  "usda",
+  "fha",
+  "1st-time-buyers",
+  "constuction-to-perm",
+  "condos",
+  "pmi",
+  "jumbo",
+];
 
 export default function Home() {
   const [lead, ...others] = getFeaturedGuides();
@@ -76,11 +85,11 @@ export default function Home() {
 
       <section aria-labelledby="tasks-h">
         <SectionHead id="tasks-h" title="What are you working on?" sub="Start with the page written for it" />
-        <ul className="cells mt-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:gap-6">
           {TASKS.map((t) => (
             <li key={t.href} className="flex">
-              <Link href={t.href} className="cell w-full justify-between gap-6 lg:min-h-44">
-                <h3 className="h-section is-small">{t.label}</h3>
+              <Link href={t.href} className="cell w-full justify-between gap-2 rounded-sm">
+                <h3 className="h-sub">{t.label}</h3>
                 <p className="text-ink-dim">{t.note}</p>
               </Link>
             </li>
@@ -167,7 +176,7 @@ export default function Home() {
         <article className="mt-6">
           <Link
             href={lead.post.url}
-            className="cell overflow-hidden rounded-sm p-0! lg:grid lg:grid-cols-[calc(50%-12px)_minmax(0,1fr)] lg:gap-x-6"
+            className="cell overflow-hidden rounded-sm p-0! lg:grid lg:grid-cols-2"
           >
             <div className="flex flex-col p-6">
               <h3 className="h-section">{lead.post.title}</h3>
@@ -175,32 +184,49 @@ export default function Home() {
               <ReviewDate post={lead.post} className="mt-auto pt-10" />
             </div>
             {excerpt ? (
-              // A look at the page: its own first table, cut off by the edge of the card.
-              <div aria-hidden="true" className="h-64 overflow-hidden pl-6 max-lg:-mt-2 lg:h-auto lg:max-h-80 lg:pt-6 lg:pl-0">
-                <div className="h-full w-[48rem] overflow-hidden rounded-tl-sm bg-ground pt-4 pl-6">
-                  <p className="h-sub">{excerpt.caption}</p>
+              // Real figures from the guide's first table, keeping only columns that fit unclipped.
+              (() => {
+                const cols =
+                  excerpt.head.length >= 5
+                    ? [0, 1, excerpt.head.length - 2]
+                    : excerpt.head.map((_, i) => i);
+                return (
                   <div
-                    className="mt-3 grid"
-                    style={{ gridTemplateColumns: `minmax(0,3fr) repeat(${excerpt.head.length - 1}, minmax(0,1fr))` }}
+                    aria-hidden="true"
+                    className="border-t border-line p-6 lg:border-t-0 lg:border-l"
                   >
-                    {excerpt.head.map((h) => (
-                      <span key={h} className="border-b border-ink pb-2 text-sm text-ink-dim">
-                        {h}
-                      </span>
-                    ))}
-                    {excerpt.rows.flatMap((row) =>
-                      row.map((c, i) => (
-                        <span
-                          key={`${row[0]}-${i}`}
-                          className={`border-b border-line py-3 ${i ? "num" : "truncate pr-4"}`}
-                        >
-                          {c}
-                        </span>
-                      )),
-                    )}
+                    {excerpt.caption ? <p className="h-sub">{excerpt.caption}</p> : null}
+                    <table className="mt-3 w-full border-collapse text-left">
+                      <thead>
+                        <tr className="border-b border-ink text-sm text-ink-dim">
+                          {cols.map((col, idx) => (
+                            <th
+                              key={excerpt.head[col]}
+                              className={`pb-2 font-normal ${idx ? "pl-4 text-right whitespace-nowrap" : "pr-2"}`}
+                            >
+                              {excerpt.head[col]}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {excerpt.rows.map((row) => (
+                          <tr key={row[0]} className="border-b border-line last:border-b-0">
+                            {cols.map((col, idx) => (
+                              <td
+                                key={`${row[0]}-${col}`}
+                                className={`py-2.5 align-baseline ${idx ? "num pl-4 text-right whitespace-nowrap" : "pr-2"}`}
+                              >
+                                {row[col]}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                </div>
-              </div>
+                );
+              })()
             ) : null}
           </Link>
         </article>
@@ -212,10 +238,13 @@ export default function Home() {
         </ul>
 
         <h3 className="h-sub mt-10">By topic</h3>
-        <ul className="mt-2 grid border-t border-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3">
+        <ul className="mt-2 grid border-t border-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
           {TOPICS.map((slug) => (
             <li key={slug} className="border-b border-line">
-              <Link href={`/blog/category/${slug}/`} className="row grid-cols-[minmax(0,1fr)_auto] sm:before:inset-x-0!">
+              <Link
+                href={`/blog/category/${slug}/`}
+                className="row grid-cols-[minmax(0,1fr)_auto] sm:before:-inset-x-2!"
+              >
                 <span>{categoryLabel(slug)}</span>
                 <span className="num text-ink-dim">{getPostsByCategory(slug).length}</span>
               </Link>
@@ -236,15 +265,15 @@ export default function Home() {
         />
         <div className="cols mt-6 gap-y-10!">
           <div className="flex flex-col lg:col-span-2">
-            <p className="h-section is-small max-w-[36rem]">
-              Russell grew up in southeastern North Carolina and lives in Whiteville.{" "}
+            <p className="h-section max-w-[36rem]">
+              Russell lives in Whiteville, North Carolina.{" "}
               <span className="dim">
-                He has been in the mortgage business for 32 years, and he is known for the loans that
-                don&rsquo;t fit a standard box: unusual properties, large acreage and farmland.
+                Known for the loans that don&rsquo;t fit a standard box: unusual properties, large
+                acreage and farmland.
               </span>
             </p>
             <figure className="max-w-[35rem] max-lg:mt-10 lg:mt-auto">
-              <blockquote className="text-lg">&ldquo;{HOME_TESTIMONIAL.body}&rdquo;</blockquote>
+              <blockquote>&ldquo;{HOME_TESTIMONIAL.body}&rdquo;</blockquote>
               <figcaption className="mt-3 text-sm text-ink-dim">{HOME_TESTIMONIAL.author}</figcaption>
             </figure>
           </div>

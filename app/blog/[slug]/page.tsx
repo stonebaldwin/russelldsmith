@@ -123,7 +123,7 @@ export default async function ArticlePage({
           </div>
         </aside>
 
-        <div className="mx-auto w-full max-w-[35rem] min-w-0 lg:col-span-2 lg:mx-0">
+        <div className="mx-auto w-full max-w-[35rem] min-w-0 lg:col-span-2 lg:mx-0 lg:max-w-none">
           <div className="mb-10 space-y-6 empty:hidden">
             <MobileTableOfContents items={toc} />
             {post.archived ? <ArchiveNotice post={post} /> : null}
@@ -135,10 +135,11 @@ export default async function ArticlePage({
           <div className="mt-16 space-y-12">
             <Sources items={post.sources} />
             <AuthorBox />
-            {post.archived ? null : <CtaBlock className="pt-4" />}
           </div>
         </div>
       </div>
+
+      {post.archived ? null : <CtaBlock className="mt-16 lg:mt-24" />}
 
       {related.length ? (
         <div className="mt-16 lg:mt-28">
