@@ -207,7 +207,7 @@
     }
   }
 
-  /* The family rule: a full-width hairline with an 8px tick at its left end. */
+  /* The family rule: a full-width hairline with a blue tick at its left end. */
   .rule {
     position: relative;
     border-bottom: 1px solid var(--line);
@@ -217,8 +217,8 @@
     position: absolute;
     left: 0;
     bottom: -1px;
-    width: 8px;
-    height: 2px;
+    width: 22px;
+    height: 3px;
     background: var(--tick);
   }
 
@@ -230,6 +230,25 @@
     /* One pixel in, so the band and its shadow share a single clean edge. */
     clip-path: inset(1px -100vmax);
     padding-block: 4rem;
+  }
+  /* The same linework as the presentation covers, kept behind the actions. */
+  .brand-lines {
+    position: relative;
+    isolation: isolate;
+  }
+  .brand-lines::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 0 0 auto;
+    width: min(75%, 38rem);
+    background: url("/media/site/rds-lines.svg") right center / cover no-repeat;
+    opacity: .52;
+    mask-image: linear-gradient(90deg, transparent, black 95%);
+  }
+  .bleed.brand-lines::before {
+    right: min(-1rem, calc(50% - 50vw));
   }
   /* Outranks the page's own pb- utility: a closing band meets the footer. */
   .stack:has(> .bleed:last-child) {

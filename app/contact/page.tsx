@@ -6,7 +6,7 @@ import { Arrow } from "@/components/Arrow";
 import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
-  title: "Contact Russell Smith",
+  title: { absolute: `Contact ${AUTHOR.name}` },
   description:
     "Call or text Russell Smith at (910) 352-6344 about a home loan in North Carolina, South Carolina or Virginia.",
   alternates: { canonical: "/contact/" },

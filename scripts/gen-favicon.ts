@@ -1,51 +1,17 @@
-/**
- * Generates the site icon set: a black Instrument Sans "R" on white, with the
- * period from "Russell D. Smith" as a blue square.
- *
- *   app/icon.svg        scalable; what modern browsers use for the tab
- *   app/apple-icon.png  180x180 iOS home-screen icon (must be opaque)
- *   app/favicon.ico     16/32/48 fallback for older browsers and Windows
- *
- * Next.js App Router picks all three up by filename; no <link> tags needed.
- * The letter is converted to a path, so icon.svg depends on no font. A single
- * letter stays readable at 16px where three initials do not.
- *
- * Re-run with `npm run gen:favicon` after a brand change.
- */
+/** Tab and touch icons share one tile. Next serves these by filename. */
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { line, loadFont, round } from "./lib/svg-text";
+import { blue, symbol, white } from "./lib/brand";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
-/** --ground, --ink and --brand in app/globals.css. */
-const TILE_BG = "#ffffff";
-const LETTER = "#0a0a0a";
-const SQUARE = "#00589d";
-/** Corner radius as a fraction of the tile: about 4px on a 32px icon. */
-const RADIUS = 0.125;
-
-const font = loadFont("InstrumentSans-SemiBold.ttf");
-
-function tileSvg(size: number): string {
-  const base = 512;
-  const cap = 312;
-  const square = 72;
-  const gap = 14;
-  const probe = line(font, "R", { size: 100 });
-  const fontSize = (100 * cap) / (probe.y2 - probe.y1);
-  const box = line(font, "R", { size: fontSize });
-  // Center the letter and its square together, on the drawn outline.
-  const width = box.x2 - box.x1 + gap + square;
-  const left = (base - width) / 2;
-  const top = (base - cap) / 2;
-  const letter = line(font, "R", { x: left - box.x1, y: top - box.y1, size: fontSize });
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${base} ${base}">
-  <rect width="${base}" height="${base}" rx="${round(base * RADIUS)}" fill="${TILE_BG}"/>
-  <path d="${letter.d}" fill="${LETTER}"/>
-  <rect x="${round(letter.x2 + gap)}" y="${round(letter.y2 - square)}" width="${square}" height="${square}" fill="${SQUARE}"/>
+function tileSvg(size: number, compact = true): string {
+  // The 16px version gets a little more space for the two cuts.
+  const scale = compact ? 0.8 : 0.675;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="14" fill="${blue}"/>
+  <path transform="translate(50 50) scale(${scale}) translate(-53 -50)" d="${symbol}" fill="${white}"/>
 </svg>`;
 }
 
@@ -87,8 +53,8 @@ async function main() {
   // Apple touch icon. iOS ignores transparency and squares the corners itself,
   // so this is flattened onto the tile background rather than left with alpha.
   const appleOut = resolve(ROOT, "app/apple-icon.png");
-  const apple = await sharp(Buffer.from(tileSvg(180)))
-    .flatten({ background: TILE_BG })
+  const apple = await sharp(Buffer.from(tileSvg(180, false)))
+    .flatten({ background: blue })
     .png()
     .toBuffer();
   writeFileSync(appleOut, apple);

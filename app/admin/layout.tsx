@@ -6,7 +6,7 @@ import "./admin.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "CMS — Russell Smith",
+  title: "CMS",
   robots: { index: false, follow: false },
 };
 

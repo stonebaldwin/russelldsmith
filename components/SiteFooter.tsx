@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "./Wordmark";
 import { LOAN_NAV, POLICY_PAGES } from "@/lib/routes";
 import { SITE, AUTHOR, CONTACT, COMPLIANCE } from "@/lib/site";
 
@@ -54,7 +55,7 @@ export function SiteFooter() {
       <div className="wrap pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           <div className="max-lg:col-span-2">
-            <p className="h-sub">{SITE.wordmark}</p>
+            <Wordmark className="-my-2" />
             <p className="mt-3 max-w-60 text-ink-dim">
               Home loan guides and tools for buyers in North Carolina, South Carolina and Virginia.
             </p>
@@ -95,7 +96,7 @@ export function SiteFooter() {
           </p>
           <p className="lg:col-span-2">{COMPLIANCE.disclaimer}</p>
           <p>
-            © {year} {SITE.wordmark}. Built by{" "}
+            © {year} {SITE.name}. Built by{" "}
             <a
               href="https://solagon.com"
               target="_blank"
@@ -111,8 +112,8 @@ export function SiteFooter() {
         <img
           src="/media/site/wordmark-outline.svg"
           alt=""
-          width={1232}
-          height={134}
+          width={1256}
+          height={93}
           loading="lazy"
           className="-mx-1 mt-16 mb-8 h-auto w-[calc(100%+8px)] max-w-none lg:mt-28 lg:mb-10"
         />

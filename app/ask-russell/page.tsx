@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OPEN_GRAPH, SITE } from "@/lib/site";
 import {
   ASK_RUSSELL,
   EXAMPLE_QUESTIONS,
@@ -26,14 +27,14 @@ import { SectionHead } from "@/components/SectionHead";
  * array in the same file.
  */
 
-const TITLE = "Ask Russell — Weekly Live Mortgage Q&A | Russell Smith";
+const TITLE = `Ask Russell — Weekly Live Mortgage Q&A | ${SITE.name}`;
 const DESCRIPTION = `A free live mortgage Q&A on Microsoft Teams every ${weekdayName()}. Realtors, bankers, investors and CPAs bring loan questions and Russell Smith answers them.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/ask-russell/" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/ask-russell/" },
+  openGraph: { ...OPEN_GRAPH, title: TITLE, description: DESCRIPTION, url: "/ask-russell/" },
 };
 
 const STEPS = [
@@ -86,7 +87,7 @@ export default function AskRussellPage() {
         </PageHead>
 
         <div className="cells mt-6 lg:grid-cols-4">
-          <div className="on-dark cell lg:col-span-2 lg:min-h-72">
+          <div className="on-dark brand-lines cell lg:col-span-2 lg:min-h-72">
             <p className="text-ink-dim">Next session</p>
             <p className="h-section mt-1 text-wrap">
               <NextSessionText />

@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { personJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About Russell Smith",
+  title: { absolute: `About ${AUTHOR.name}` },
   description: AUTHOR.bio,
   alternates: { canonical: "/about/" },
 };

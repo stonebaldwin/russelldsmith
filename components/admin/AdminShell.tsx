@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { SITE } from "@/lib/site";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -25,15 +27,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-ground lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-line px-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-brand text-sm font-bold text-white">
-            RS
-          </span>
-          <span className="font-semibold text-ink">Russell Smith</span>
-          <span className="ml-auto rounded-sm bg-card px-1.5 py-0.5 text-xs font-semibold text-brand">
-            CMS
-          </span>
+          <Link href="/admin/" aria-label={`${SITE.name} CMS dashboard`}>
+            <Image src={SITE.logo} alt={SITE.name} width={192} height={23} unoptimized />
+          </Link>
         </div>
         <nav className="flex-1 space-y-1 p-3">
+          <p className="px-3 py-2 text-xs font-semibold text-ink-dim">CMS</p>
           {NAV.map((item) => {
             const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
             const Icon = item.icon;
@@ -74,12 +73,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile top bar */}
       <header className="fixed inset-x-0 top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-ground px-4 lg:hidden">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-brand text-xs font-bold text-white">
-            RS
-          </span>
+        <Link href="/admin/" className="flex min-h-11 items-center gap-2" aria-label={`${SITE.name} CMS dashboard`}>
+          <Image src={SITE.mark} alt="" width={29} height={26} unoptimized />
           <span className="font-semibold text-ink">CMS</span>
-        </div>
+        </Link>
         <div className="flex items-center gap-2">
           <Link href="/admin/posts/new" className="rounded-sm bg-brand px-3 py-1.5 text-sm font-medium text-white">
             New

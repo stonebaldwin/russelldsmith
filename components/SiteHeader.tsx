@@ -12,7 +12,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-ground">
       <div className="wrap flex h-[63px] items-center justify-between gap-3 sm:gap-6">
         <div className="flex items-center gap-8">
-          <Wordmark />
+          <Wordmark compact />
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             <LoanMenu />
             <NavLinks />

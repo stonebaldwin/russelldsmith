@@ -52,6 +52,7 @@ export function articleJsonLd(post: Post) {
     publisher: {
       "@type": "Organization",
       name: SITE.name,
+      logo: absoluteUrl(SITE.logo),
       url: SITE_URL,
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(post.url) },
@@ -94,6 +95,7 @@ export function localBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": ["FinancialService", "LocalBusiness"],
     name: SITE.name,
+    logo: absoluteUrl(SITE.logo),
     image: absoluteUrl(AUTHOR.photo),
     url: SITE_URL,
     telephone: CONTACT.phone,

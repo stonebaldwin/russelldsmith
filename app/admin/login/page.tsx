@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { isAuthed } from "@/lib/admin/session";
 import { adminConfig } from "@/lib/admin/env";
+import { Wordmark } from "@/components/Wordmark";
 import { LoginForm } from "@/components/admin/LoginForm";
 
 export default async function LoginPage() {
@@ -12,11 +13,8 @@ export default async function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-sm bg-brand text-lg font-bold text-white">
-            RS
-          </div>
-          <h1 className="text-xl font-semibold text-ink">Russell Smith CMS</h1>
-          <p className="mt-1 text-sm text-ink-dim">Sign in to manage the blog</p>
+          <Wordmark className="mb-4" />
+          <h1 className="text-xl font-semibold text-ink">Sign in to manage the blog</h1>
         </div>
 
         {missing.length > 0 ? (

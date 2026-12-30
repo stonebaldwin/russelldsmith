@@ -10,6 +10,7 @@ import {
   isIndexedPost,
   NOINDEX_FOLLOW,
 } from "@/lib/content";
+import { AUTHOR, OPEN_GRAPH, SOCIAL_CARD } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { extractToc } from "@/lib/toc";
 import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, lastModified } from "@/lib/seo";
@@ -49,20 +50,21 @@ export async function generateMetadata({
     alternates: { canonical: post.canonical || url },
     robots: isIndexedPost(slug) ? undefined : NOINDEX_FOLLOW,
     openGraph: {
+      ...OPEN_GRAPH,
       type: "article",
       url,
       title: post.title,
       description: post.description,
       publishedTime: post.date,
       modifiedTime: lastModified(post),
-      authors: ["Russell Smith"],
-      images: post.hero ? [{ url: absoluteUrl(post.hero) }] : undefined,
+      authors: [AUTHOR.name],
+      images: post.hero ? [{ url: absoluteUrl(post.hero) }] : OPEN_GRAPH.images,
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: post.hero ? [absoluteUrl(post.hero)] : undefined,
+      images: post.hero ? [absoluteUrl(post.hero)] : [SOCIAL_CARD.url],
     },
   };
 }

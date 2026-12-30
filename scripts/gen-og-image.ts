@@ -1,21 +1,22 @@
 /**
- * Generates the default social-share card, public/media/site/og-default-v3.jpg
+ * Generates the default social-share card, public/media/site/og-default-v4.jpg
  * (1200x630): the Open Graph image for pages that don't set their own. Blog
  * posts use their hero instead.
  *
  * Social platforms cache by URL, so when the design changes, bump the version in
- * the filename here and in app/layout.tsx. Keep ratings, license lists and
+ * the filename here and in lib/site.ts. Keep ratings, license lists and
  * anything else that can go stale out of the picture.
  *
  * Re-run with `npm run gen:og`.
  */
 import sharp from "sharp";
 import { resolve } from "node:path";
+import { signature } from "./lib/brand";
 import { line, loadFont } from "./lib/svg-text";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const PHOTO = resolve(ROOT, "scripts/photos/russell-smith-portrait.jpg");
-const OUT = resolve(ROOT, "public/media/site/og-default-v3.jpg");
+const PHOTO = resolve(ROOT, "public/media/site/russell-smith-portrait-bw.webp");
+const OUT = resolve(ROOT, "public/media/site/og-default-v4.jpg");
 const W = 1200;
 const H = 630;
 const PHOTO_W = 480;
@@ -40,9 +41,9 @@ async function main() {
   const right = W - PHOTO_W - M;
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="${GROUND}"/>
-  ${text("Russell D. Smith", 118, 68, INK)}
-  ${text("Home loan guides", 196, 60, DIM)}
-  ${text("and calculators", 264, 60, DIM)}
+  <g transform="translate(${M} 64) scale(.264)">${signature()}</g>
+  ${text("Home loan guides", 282, 68, INK)}
+  ${text("and calculators", 356, 68, INK)}
   <rect x="${M}" y="504" width="${right - M}" height="2" fill="${LINE}"/>
   <rect x="${M}" y="502" width="24" height="5" fill="${BRAND}"/>
   ${text("North Carolina, South Carolina, Virginia", 552, 28, DIM)}

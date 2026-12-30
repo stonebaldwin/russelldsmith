@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * A section title on the family rule: a full-width hairline with an 8px blue
+ * A section title on the family rule: a full-width hairline with a blue
  * tick at its left end. `sub` is the quieter second line, at the same size.
  */
 export function SectionHead({

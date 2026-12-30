@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ChromeGate } from "@/components/ChromeGate";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
-import { SITE } from "@/lib/site";
+import { OPEN_GRAPH, SITE, SOCIAL_CARD } from "@/lib/site";
 
 // The one typeface on the site: a variable font, downloaded and self-hosted at build time.
 const instrumentSans = Instrument_Sans({
@@ -15,18 +15,11 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
-const OG_DEFAULT = {
-  url: "/media/site/og-default-v3.jpg",
-  width: 1200,
-  height: 630,
-  alt: "Russell D. Smith, home loan guides and calculators",
-};
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://russelldsmith.com"),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Russell Smith — Mortgage Guides & Calculators",
-    template: "%s — Russell Smith",
+    default: `${SITE.name} — Mortgage Guides & Calculators`,
+    template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
   // Default social card. Pages inherit this unless they set their own
@@ -34,14 +27,12 @@ export const metadata: Metadata = {
   // og:description are auto-derived from each page's title/description.
   openGraph: {
     type: "website",
-    siteName: "Russell D. Smith",
-    locale: "en_US",
-    url: "/",
-    images: [OG_DEFAULT],
+    url: "./",
+    ...OPEN_GRAPH,
   },
   twitter: {
     card: "summary_large_image",
-    images: [OG_DEFAULT.url],
+    images: [SOCIAL_CARD.url],
   },
   other: ADSENSE_CLIENT ? { "google-adsense-account": ADSENSE_CLIENT } : undefined,
 };

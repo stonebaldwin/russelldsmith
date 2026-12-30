@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AUTHOR, CONTACT, SOCIAL, COMPLIANCE } from "@/lib/site";
+import { AUTHOR, CONTACT, SOCIAL, COMPLIANCE, SITE, OPEN_GRAPH } from "@/lib/site";
 import { getPlaylists, getChannel } from "@/lib/youtube";
 import { weekdayName } from "@/lib/ask-russell";
 import { Arrow } from "@/components/Arrow";
@@ -19,12 +19,13 @@ import { Thumb } from "@/components/Thumb";
  */
 
 export const metadata: Metadata = {
-  title: "Connect with Russell Smith | The Mortgage Strategist",
+  title: { absolute: `Connect with ${SITE.name} | The Mortgage Strategist` },
   description:
     "Russell Smith's phone number, loan programs, mortgage calculators and guides, plus his free weekly Q&A on Teams.",
   alternates: { canonical: "/connect/" },
   openGraph: {
-    title: "Connect with Russell Smith | The Mortgage Strategist",
+    ...OPEN_GRAPH,
+    title: `Connect with ${SITE.name} | The Mortgage Strategist`,
     description:
       "Russell Smith's phone number, loan programs, mortgage calculators and guides, plus his free weekly Q&A on Teams.",
     url: "/connect/",

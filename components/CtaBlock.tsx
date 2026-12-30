@@ -14,7 +14,7 @@ export function CtaBlock({
   className?: string;
 }) {
   return (
-    <aside className={cn("on-dark bleed", className)}>
+    <aside className={cn("on-dark brand-lines bleed", className)}>
       <div className="cols items-end gap-y-8!">
         <div className="lg:col-span-2">
           <h2 className="h-page">{title}</h2>

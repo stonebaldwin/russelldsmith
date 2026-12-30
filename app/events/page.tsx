@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, OPEN_GRAPH, SITE } from "@/lib/site";
 import { weekdayName } from "@/lib/ask-russell";
 import { formatEventDate, pastEvents, upcomingEvents } from "@/lib/events";
 import { NextSessionText } from "@/components/AskRussell";
@@ -14,7 +14,7 @@ import { SectionHead } from "@/components/SectionHead";
  * (lib/events.ts); registrations are emailed by /api/events/register/.
  */
 
-const TITLE = "Events | Russell Smith";
+const TITLE = `Events | ${SITE.name}`;
 const DESCRIPTION =
   "Free in-person mortgage classes with Russell Smith for buyers, Realtors, investors and builders, plus a live Q&A online every week.";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/events/" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/events/" },
+  openGraph: { ...OPEN_GRAPH, title: TITLE, description: DESCRIPTION, url: "/events/" },
 };
 
 export default function EventsPage() {
@@ -102,7 +102,7 @@ export default function EventsPage() {
             })}
           </div>
         ) : (
-          <div className="on-dark cell mt-6 rounded-sm lg:min-h-80">
+          <div className="on-dark brand-lines cell mt-6 rounded-sm lg:min-h-80">
             <p className="text-ink-dim">Next online session</p>
             <h3 className="h-section mt-1 text-wrap">
               <NextSessionText />

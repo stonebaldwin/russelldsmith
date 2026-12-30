@@ -26,6 +26,7 @@
     "images:fetch": "tsx scripts/fetch-stock-images.ts",
     "images:apply": "tsx scripts/apply-stock-images.ts",
     "content:index": "tsx scripts/build-blog-index.ts",
+    "gen:brand": "npm run gen:wordmark && npm run gen:favicon && npm run gen:og",
     "gen:og": "tsx scripts/gen-og-image.ts",
     "gen:favicon": "tsx scripts/gen-favicon.ts",
     "gen:wordmark": "tsx scripts/gen-wordmark.ts",

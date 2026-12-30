@@ -1,17 +1,31 @@
 /** Global site configuration + Russell D. Smith's independent brand details. */
 
 export const SITE = {
-  name: "Russell Smith",
-  /** Header, footer and share image. */
-  wordmark: "Russell D. Smith",
+  name: "Russell D. Smith",
+  logo: "/media/site/rds-logo.svg",
+  mark: "/media/site/rds-mark.svg",
   url: "https://russelldsmith.com",
   description:
     "Mortgage guides and calculators from Russell Smith. VA, USDA, FHA, first-time buyer, construction, jumbo and investment property loans in North Carolina, South Carolina and Virginia.",
   locale: "en_US",
 } as const;
 
+/** Supply these defaults on routes that replace the layout’s Open Graph metadata. */
+export const SOCIAL_CARD = {
+  url: "/media/site/og-default-v4.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name}, home loan guides and calculators`,
+};
+
+export const OPEN_GRAPH = {
+  siteName: SITE.name,
+  locale: SITE.locale,
+  images: [SOCIAL_CARD],
+};
+
 export const AUTHOR = {
-  name: "Russell Smith",
+  name: SITE.name,
   // TODO(compliance): Confirm approved independent title/role wording before public relaunch.
   role: "Mortgage Loan Officer",
   tagline: "The Mortgage Strategist",
