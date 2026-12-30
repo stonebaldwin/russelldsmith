@@ -88,7 +88,7 @@ export function SearchBar() {
       </button>
 
       {open && (
-        <div data-search-panel className="absolute top-[calc(100%+9px)] right-0 z-50 w-[30rem] overflow-hidden rounded-b-sm border border-t-0 border-line-strong bg-ground max-sm:fixed max-sm:inset-x-0 max-sm:top-16 max-sm:w-auto max-sm:rounded-none max-sm:border-x-0">
+        <div className="absolute top-[calc(100%+9px)] right-0 z-50 w-[30rem] overflow-hidden rounded-b-sm border border-t-0 border-line-strong bg-ground max-sm:fixed max-sm:inset-x-0 max-sm:top-16 max-sm:w-auto max-sm:rounded-none max-sm:border-x-0">
           <div className="flex items-center gap-3 px-4">
             <SearchIcon className="shrink-0 text-ink-dim" />
             <input

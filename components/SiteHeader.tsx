@@ -9,11 +9,11 @@ import { CTA } from "@/lib/site";
 /** 64px high: name and links on the left, search and one main button on the right. */
 export function SiteHeader() {
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-line bg-ground">
+    <header className="sticky top-0 z-50 border-b border-line bg-ground">
       <div className="wrap flex h-[63px] items-center justify-between gap-3 sm:gap-6">
-        <div className="flex items-center gap-6 xl:gap-14">
+        <div className="flex items-center gap-8">
           <Wordmark />
-          <nav className="hidden items-center gap-4 xl:gap-7 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             <LoanMenu />
             <NavLinks />
           </nav>

@@ -29,7 +29,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "VA Loans",
     nav: "VA Loans",
     description:
-      "If you’ve served, start with your Certificate of Eligibility. Then check whether you’ll owe a funding fee and what you’ll need at closing.",
+      "VA home loans for veterans and active-duty service members. Read about eligibility, the funding fee, VA appraisals and buying with $0 down.",
     category: "va-loans",
     kind: "loan",
     calculators: ["va-loan", "payment"],
@@ -39,7 +39,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "USDA Loans",
     nav: "USDA",
     description:
-      "Found a house outside town? Look up the address on USDA’s map, then check the income limit for your household.",
+      "USDA rural development loans offer 100% financing in eligible areas. See the income limits and how to check an address in NC or SC.",
     category: "usda",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
@@ -49,7 +49,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "FHA Loans",
     nav: "FHA",
     description:
-      "Your credit score affects how much you’ll need to put down. Remember to include FHA mortgage insurance when you work out the payment.",
+      "How much you need to put down on an FHA loan, what credit score it takes and how FHA mortgage insurance works.",
     category: "fha",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
@@ -59,7 +59,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Renovation Loans",
     nav: "Renovation",
     description:
-      "If the house needs a roof or a new kitchen, you may be able to include the repairs in your mortgage. Start with a written estimate for the work.",
+      "An FHA 203(k) or conventional renovation loan pays for the house and the repairs with one mortgage.",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
   },
@@ -68,7 +68,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Construction-to-Perm Loans",
     nav: "Construction",
     description:
-      "Already own the lot? Find out how the land counts toward your down payment and when you’ll start paying interest on the build.",
+      "How to borrow to build a house: one closing or two, what each loan program allows, and how land you own counts.",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
   },
@@ -77,7 +77,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Down Payment Assistance",
     nav: "Down Payment Help",
     description:
-      "Before you count on help at closing, check when you’d have to pay it back. Here’s how the programs differ in the Carolinas and Virginia.",
+      "Down payment help from the state housing agencies in North Carolina, South Carolina and Virginia, and what it costs to pay back.",
     kind: "loan",
     calculators: ["home-affordability", "payment"],
   },
@@ -86,7 +86,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Reverse Mortgages",
     nav: "Reverse",
     description:
-      "For homeowners 62 and older, the first question is often how much they can borrow. It’s also worth asking what happens if they move out.",
+      "How a reverse mortgage (HECM) works for homeowners 62 and older, who can get one and what to think about first.",
     kind: "loan",
     calculators: ["seller-net-proceeds", "refinance"],
   },
@@ -95,7 +95,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Jumbo Loans",
     nav: "Jumbo",
     description:
-      "Start with the loan amount after your down payment. Compare it with the 2027 limit for the county where you’re buying.",
+      "A jumbo loan is bigger than the limit for its county. See the 2027 limits, ways to stay under them and what to ask a lender.",
     kind: "loan",
     calculators: ["payment", "home-affordability"],
   },
@@ -107,7 +107,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Real Estate Investor Loans",
     nav: "Real Estate Investors",
     description:
-      "How much of the rent will a lender count? That depends in part on whether you’ll live in one of the units.",
+      "Loans for buying and refinancing rental property: down payments, reserves, how lenders count rent, and DSCR loans.",
     kind: "loan",
     calculators: ["dscr", "payment"],
   },

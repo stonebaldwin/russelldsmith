@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AUTHOR, CONTACT, COMPLIANCE } from "@/lib/site";
 import { weekdayName } from "@/lib/ask-russell";
 import { Arrow } from "@/components/Arrow";
+import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "Contact Russell Smith",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const ways = [
+    { label: "Call or text", action: CONTACT.phone, href: CONTACT.phoneHref },
     ...(CONTACT.email && CONTACT.emailHref
       ? [{ label: "Email", action: CONTACT.email, href: CONTACT.emailHref }]
       : []),
@@ -22,7 +24,7 @@ export default function ContactPage() {
       href: "/ask-russell/",
     },
     {
-      label: "Check a payment",
+      label: "Estimate a payment yourself",
       action: "Mortgage calculators",
       href: "/mortgage-calculators/",
     },
@@ -30,19 +32,13 @@ export default function ContactPage() {
 
   return (
     <div className="wrap pb-16 lg:pb-28">
-      <div className="profile-intro contact-intro">
-        <div>
-          <h1 className="h-page">Contact Russell</h1>
-          <p className="mt-5 max-w-[31rem] text-[1.125rem] leading-relaxed">
-            My number is{" "}
-            <a className="link whitespace-nowrap" href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
-            If you’ve found a house, send me the listing. Still looking? Tell me where
-            you’d like to live and what you’d like to pay each month.
-          </p>
-          <div className="mt-6 mb-8 flex flex-wrap gap-3">
-            <a className="btn btn-primary btn-large" href={CONTACT.phoneHref}>Call Russell</a>
-            <a className="btn btn-key btn-large" href={CONTACT.phoneHref.replace("tel:", "sms:")}>Send a text</a>
-          </div>
+      <PageHead
+        title="Contact Russell"
+        intro="Call or text about a home loan in North Carolina, South Carolina or Virginia."
+      />
+
+      <div className="cols mt-6 gap-y-10!">
+        <div className="lg:order-2 lg:col-span-2">
           <ul className="rows border-t border-line">
             {ways.map((w) => (
               <li key={w.href}>
@@ -63,21 +59,24 @@ export default function ContactPage() {
             Please don&rsquo;t text or email your Social Security number, bank statements or tax
             returns. Regular text and email aren&rsquo;t secure.
           </p>
+          {/* Individual NMLS #78989 disclosure, pending compliance sign-off (see lib/site.ts). */}
+          <p className="mt-4 max-w-[35rem] text-sm text-ink-dim">
+            {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.disclaimer}
+          </p>
         </div>
+
+        {/* A face on the page someone is deciding whether to call from. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- local portrait */}
         <img
-          src="/media/site/russell-smith-portrait-bw-720.webp"
-          srcSet="/media/site/russell-smith-portrait-bw-720.webp 720w, /media/site/russell-smith-portrait-bw-1200.webp 1200w"
-          sizes="(min-width: 960px) 480px, 100vw"
-          width={1985}
-          height={1650}
+          src="/media/site/russell-smith-office-bw-720.webp"
+          srcSet="/media/site/russell-smith-office-bw-720.webp 720w, /media/site/russell-smith-office-bw.webp 1080w"
+          sizes="(min-width: 1024px) 604px, 100vw"
+          width={1080}
+          height={1080}
           alt={AUTHOR.name}
-          className="office-photo object-[100%_center]!"
+          className="aspect-square w-full rounded-sm object-cover lg:col-span-2"
         />
       </div>
-      <p className="border-t border-line pt-6 text-sm text-ink-dim">
-        {AUTHOR.name}, {AUTHOR.role}, NMLS #{COMPLIANCE.nmlsId}. {COMPLIANCE.disclaimer}
-      </p>
     </div>
   );
 }

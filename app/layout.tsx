@@ -8,7 +8,7 @@ import { ChromeGate } from "@/components/ChromeGate";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { SITE } from "@/lib/site";
 
-// The primary typeface, a variable font, downloaded and self-hosted at build time.
+// The one typeface on the site: a variable font, downloaded and self-hosted at build time.
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],

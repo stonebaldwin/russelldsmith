@@ -70,7 +70,7 @@ export default function CalculatorsHub() {
 
       <PageHead
         title="Mortgage calculators"
-        intro="Start with the asking price. Then change the down payment to see how much difference it makes each month."
+        intro="Estimate monthly payments, VA loans, affordability, refinancing, rental cash flow and seller proceeds. Free, with no sign-up."
       />
 
       <section aria-labelledby="payment-h" className="mt-10! lg:mt-16!">
@@ -79,7 +79,7 @@ export default function CalculatorsHub() {
           title="Monthly payment"
           action={
             <Link href={calculatorPath(primary.slug)} className="btn btn-key">
-              Payment calculator
+              Open on its own page
               <Arrow />
             </Link>
           }
@@ -92,8 +92,8 @@ export default function CalculatorsHub() {
       <SectionRail title="Guides" href="/blog/" posts={getPostsBySlugs(GUIDES)} />
 
       <CtaBlock
-        title="Want to go over the numbers?"
-        body="Send me the listing and the estimate you came up with."
+        title="Check your numbers with Russell"
+        body="Call or text Russell to go over your numbers."
       />
     </div>
   );

@@ -33,8 +33,8 @@ export function TopicVideos({
   const title =
     heading ??
     (playlists.length > 1
-      ? "Video series"
-      : shortName(playlists[0].title));
+      ? "Watch: Russell’s video series"
+      : `Watch: ${shortName(playlists[0].title)}`);
 
   return (
     <section className={className}>
@@ -43,7 +43,7 @@ export function TopicVideos({
         sub={
           dek ??
           (playlists.length > 1
-            ? `${videoCount} videos across ${playlists.length} playlists`
+            ? `${videoCount} videos across ${playlists.length} of Russell’s series`
             : `${videoCount} short videos`)
         }
         action={

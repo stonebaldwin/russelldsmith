@@ -33,7 +33,7 @@ export default function EventsPage() {
     <div id="events" className="wrap stack pb-16 lg:pb-28">
       <PageHead
         title="Events"
-        intro={`I post class dates here. You can also join me online every ${weekdayName()} for Ask Russell.`}
+        intro={`Free in-person classes when scheduled, and Ask Russell online every ${weekdayName()}.`}
       >
         {upcoming.length > 0 ? (
           <a href="#register" className="btn btn-primary">
@@ -109,7 +109,8 @@ export default function EventsPage() {
             </h3>
             <div className="mt-auto pt-12">
               <p className="text-ink-dim">
-                There aren’t any in-person classes on the calendar. You’re welcome to join the next call.
+                No in-person events are scheduled right now. Ask Russell is free and open to
+                anyone.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href="/ask-russell/" className="btn btn-primary">

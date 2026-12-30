@@ -19,8 +19,6 @@ export function QuickPayment() {
   const [downPct, setDownPct] = useState(DEFAULTS.downPct);
   const [rate, setRate] = useState(DEFAULTS.rate);
 
-  // Keep the comparison on this page only, in the same whole dollars as the output.
-  const [baseline, setBaseline] = useState<{ monthly: number; price: number; downPct: number; rate: number } | null>(null);
   const down = (price * downPct) / 100;
   const r = computePayment({
     program: "conventional",
@@ -32,8 +30,6 @@ export function QuickPayment() {
     insuranceAnnual: DEFAULTS.insuranceAnnual,
     hoaMonthly: DEFAULTS.hoaMonthly,
   });
-  const monthly = Math.round(r.total);
-  const difference = baseline === null ? 0 : monthly - baseline.monthly;
   const parts = [
     { label: "Principal and interest", value: r.principalAndInterest, fill: "bg-brand" },
     { label: "Property tax", value: r.propertyTax, fill: "bg-ink" },
@@ -60,42 +56,11 @@ export function QuickPayment() {
         </div>
         <output className="kpi mt-4 block">
           <span className="text-ink-dim">$</span>
-          {monthly.toLocaleString("en-US")}
+          {Math.round(r.total).toLocaleString("en-US")}
           <span className="ml-1.5 text-[1.25rem] font-normal tracking-normal text-ink-dim">/mo</span>
         </output>
 
-        <div className="mt-2 flex min-h-11 flex-wrap items-center justify-between gap-x-3 text-sm">
-          <p aria-live="polite" className="min-w-[min(100%,17rem)] text-ink-dim">
-            {baseline === null
-              ? "Want to try a different down payment?"
-              : difference === 0
-                ? `Starting payment: ${usd(baseline.monthly)}/mo`
-                : `${usd(Math.abs(difference))} ${difference > 0 ? "more" : "less"} than ${usd(baseline.monthly)}/mo`}
-          </p>
-          <div className="flex gap-4">
-            {baseline && (
-              <button
-                type="button"
-                className="link min-h-11 cursor-pointer font-medium"
-                onClick={() => {
-                  setPrice(baseline.price);
-                  setDownPct(baseline.downPct);
-                  setRate(baseline.rate);
-                }}
-              >
-                Restore
-              </button>
-            )}
-            <button
-              type="button"
-              className="link min-h-11 cursor-pointer font-medium"
-              onClick={() => setBaseline(baseline ? null : { monthly, price, downPct, rate })}
-            >
-              {baseline ? "Clear comparison" : "Compare payments"}
-            </button>
-          </div>
-        </div>
-        <div className="mt-3 flex h-2 gap-px" aria-hidden="true">
+        <div className="mt-8 flex h-2 gap-px" aria-hidden="true">
           {parts.map((p) => (
             <span
               key={p.label}
@@ -153,7 +118,7 @@ export function QuickPayment() {
           An estimate for a {DEFAULTS.termYears}-year conventional loan. It is not a rate quote or a
           commitment to lend.
         </p>
-        <Link href={href} className="btn btn-primary">
+        <Link href={href} className="btn btn-key">
           Full breakdown
           <Arrow />
         </Link>

@@ -22,7 +22,7 @@ export const AUTHOR = {
   photo: "/media/site/russell-smith-headshot.webp",
   /** Black and white, for article bylines. */
   photoBw: "/media/site/russell-smith-headshot-bw.webp",
-  bio: "Russell Smith is a mortgage loan officer in Whiteville, North Carolina. He works with homebuyers in the Carolinas and Virginia, including people buying land or building a house.",
+  bio: "Russell Smith is a mortgage loan officer who lives in Whiteville, North Carolina. He has been in the business 32 years and works with buyers in North Carolina, South Carolina and Virginia. He is known for financing farmland, large acreage and unusual properties.",
 } as const;
 
 /**
